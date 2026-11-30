@@ -1,6 +1,6 @@
 {
-  "schema_version": "2.1.0",
-  "last_synced": "2026-11-27",
+  "schema_version": "2.2.0",
+  "last_synced": "2026-11-30",
   "profile": {
     "username": "asad-ali-sajjad",
     "display_name": "Asad Ali Sajjad",
@@ -14,14 +14,15 @@
     },
     "stats": {
       "total_github_repositories": 21,
-      "extracted_repositories_count": 17,
+      "extracted_repositories_count": 18,
       "profile_stars": 3,
       "contributions_last_year": 100,
-      "public_repos": 17,
+      "public_repos": 18,
       "followers": 0,
       "following": 0,
       "total_stars": 0,
-      "total_forks": 0
+      "total_forks": 0,
+      "active_repositories_count": 5
     },
     "pinned_repositories": [
       "mediai-care",
@@ -31,23 +32,24 @@
       "library-management-system-sql"
     ],
     "repository_index": [
-      "reviseloop",
       "mediai-care",
       "plant-disease-diagnostic-system",
+      "reviseloop",
       "clinic-appointment-system",
-      "glimpse",
       "bank-management-system",
+      "json-reader",
       "library-management-system-sql",
-      "recipe-app",
-      "weather-app-vanilla-js",
-      "git-guide",
-      "docs",
-      "business-nexus-backend",
+      "glimpse",
       "business-nexus-frontend",
-      "ecommerce-frontend-design",
-      "todo-app",
+      "business-nexus-backend",
       "asad-ali-sajjad.github.io",
-      "fittrack-app"
+      "docs",
+      "ecommerce-frontend-design",
+      "fittrack-app",
+      "git-guide",
+      "recipe-app",
+      "todo-app",
+      "weather-app-vanilla-js"
     ],
     "roles": [
       "Full-Stack Web Developer",
@@ -58,190 +60,27 @@
   },
   "repositories": [
     {
-      "name": "reviseloop",
-      "full_name": "asad-ali-sajjad/reviseloop",
-      "owner": "asad-ali-sajjad",
-      "visibility": "public",
-      "is_pinned": false,
+      "name": "mediai-care",
       "status": "active",
-      "category": "EdTech / Web Application / Exam Preparation",
-      "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/reviseloop",
-        "live_demo_url": "http://asad-ali-sajjad.me/reviseloop/",
-        "docs_url": "https://github.com/asad-ali-sajjad/reviseloop#readme",
-        "clone_url": "https://github.com/asad-ali-sajjad/reviseloop.git",
-        "has_pages": true
-      },
-      "overview": {
-        "tagline": "Study Smarter. Revise Faster. An interactive, offline-friendly MCQ workspace for Computer Science exam preparation.",
-        "description": "A fast, zero-backend interactive MCQ practice, mock exam, and mistake-review platform built with vanilla HTML, CSS, and JavaScript, designed to run seamlessly both locally (file://) and on static hosts like GitHub Pages.",
-        "problem_solved": "Eliminates backend and CORS friction in Computer Science exam revision by providing an offline-capable, browser-based testing, mock exam, and mistake-tracking workspace.",
-        "target_users": "Computer Science students preparing for semester exams and technical assessments.",
-        "highlights": []
-      },
-      "tech_stack": {
-        "primary_language": "JavaScript",
-        "languages": [
-          "JavaScript",
-          "HTML5",
-          "CSS3"
-        ],
-        "frameworks_and_libraries": [
-          "Vanilla JavaScript (classic scripts, zero external runtime dependencies)"
-        ],
-        "databases_and_storage": [
-          "Browser localStorage (isolated per-subject state)",
-          "Static JS/JSON question banks"
-        ],
-        "apis_and_services": [
-          "Web Storage API",
-          "FileReader API (custom bank upload)"
-        ],
-        "tools_and_deployment": [
-          "GitHub Pages",
-          "Git"
-        ],
-        "language_breakdown": {
-          "JavaScript": {
-            "bytes": 129741,
-            "pct": 52.2
-          },
-          "CSS": {
-            "bytes": 71894,
-            "pct": 28.9
-          },
-          "HTML": {
-            "bytes": 46765,
-            "pct": 18.8
-          }
-        }
-      },
-      "key_features": [
-        "Dynamic URL-driven multi-subject loading (quiz.html?subject=<id>) via classic script injection without CORS errors",
-        "Isolated per-subject localStorage persistence for progress, missed answers, and bookmarked questions",
-        "In-browser custom .json and .js question bank uploader with schema validation, syntax checking, and downloadable starter templates",
-        "Five study and exam modes: Study Bank, Sequential Quiz (with option shuffling and undoable reset), Mock Exam (10/25/50/100 questions, Instant Feedback vs. Exam Mode), Missed/Wrong Review (auto-clearing on retry), and Saved Review",
-        "Automatic difficulty classification (Easy, Medium, Hard) based on computational/structural complexity when explicit tags are omitted",
-        "Structured explanation callouts normalizing exp, explanation, and feedback fields",
-        "Comprehensive keyboard shortcuts (N/J/Down, K/Up, A-D/1-4, T, S, E, /, [, ?, Esc) and mobile floating quick-nav dock",
-        "Responsive collapsible sidebar with live completion/accuracy telemetry and persistent Light/Dark theme switching"
-      ],
-      "architecture": {
-        "pattern": "Zero-backend Multi-Page Application (MPA) with centralized global configuration (window.SITE_CONFIG) and dynamic script injection",
-        "folder_structure": [
-          "index.html (Subject catalog & semester filter hub)",
-          "quiz.html (Universal interactive quiz, mock exam & review workspace)",
-          "coming-soon.html (Placeholder view for upcoming subjects)",
-          "README.md (Project documentation)",
-          "assets/css/global.css (Shared design tokens, typography, themes & ambient background)",
-          "assets/css/home.css (Subject catalog grid & card styles)",
-          "assets/css/quiz.css (Sidebar, MCQ cards, modals & floating dock styles)",
-          "assets/css/coming-soon.css (Coming-soon page styles)",
-          "assets/js/config.js (Central site branding, links, catalog & quiz settings)",
-          "assets/js/subjects-data.js (Central subject registry with IDs, metadata, readiness & file paths)",
-          "assets/js/home.js (Catalog rendering, search & semester filtering)",
-          "assets/js/quiz-engine.js (Universal quiz engine, mock generator, upload validator & shortcuts)",
-          "assets/js/coming-soon.js (Dynamic metadata loader for unreleased subjects)",
-          "assets/js/theme.js (Persistent Light/Dark theme switcher)",
-          "data/core-cs/ (Core Computer Science subject banks)",
-          "data/sem-7/ (automata.js, cloud-computing.js, deep-learning.js, pdc.js)",
-          "data/sem-8/ (8th Semester subject banks)"
-        ],
-        "entry_points": [
-          "index.html",
-          "quiz.html",
-          "coming-soon.html",
-          "assets/js/config.js"
-        ],
-        "database_models_or_schema": [
-          "Subject Registry Item: { id, title, semester, status, icon, description, ready, dataFile }",
-          "MCQ Question Item: { num, q, A, B, C, D, ans, exp, difficulty?, topic?, week? }"
-        ]
-      },
-      "setup_and_usage": {
-        "prerequisites": [
-          "Any modern web browser (no build tools, server, or runtime dependencies required)"
-        ],
-        "env_variables": [],
-        "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/reviseloop.git"
-        ],
-        "run_commands": [
-          "Open index.html directly in a browser (file://) or host statically via GitHub Pages"
-        ]
-      },
-      "github_metadata": {
-        "default_branch": "main",
-        "topics": [
-          "computer-science",
-          "exam-preparation",
-          "github-pages",
-          "html-css-javascript",
-          "interactive-learning",
-          "mcq",
-          "quiz-app",
-          "study-guide",
-          "study-notes",
-          "study-tool"
-        ],
-        "license": null,
-        "stars": 0,
-        "forks": 0,
-        "commits_count": 9,
-        "latest_version": null,
-        "last_updated": "2026-11-27",
-        "github_id": 1467953458,
-        "aliases": [],
-        "node_id": "R_kgDOV38xMg",
-        "full_name": "asad-ali-sajjad/reviseloop",
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 244,
-        "created_at": "2026-11-22",
-        "latest_release": null
-      },
-      "portfolio_highlights": {
-        "challenges_solved": [
-          "Eliminated browser file:// CORS issues without a bundler or server by using classic script injection and a global window.SITE_CONFIG registry",
-          "Prevented cross-course state collisions in browser storage via versioned, per-subject localStorage namespacing",
-          "Built heuristic auto-difficulty tagging to classify untagged MCQ banks into Easy, Medium, and Hard tiers"
-        ],
-        "resume_bullets": [
-          "Engineered a zero-backend, offline-compatible Computer Science MCQ and mock exam web platform using vanilla JavaScript, HTML5, and CSS3, deployed on GitHub Pages.",
-          "Architected a dynamic script-injection loader and schema-validated local file uploader supporting custom .json and .js question banks without CORS dependencies.",
-          "Built five interactive study workflows—including timed mock exams, mistake-tracking review, keyboard-driven navigation, and isolated localStorage persistence—for multi-semester CS coursework."
-        ]
-      },
+      "is_pinned": true,
       "portfolio": {
         "featured": true,
-        "order": 3,
-        "badge": "Featured",
-        "category": "web",
-        "language": "HTML / JS",
-        "langColor": "#e34c26",
+        "order": 1,
+        "badge": "Pinned",
+        "category": "AI",
+        "language": "TypeScript",
+        "langColor": "#3178c6",
         "tags": [
-          "Computer Science",
-          "Interactive Quiz",
-          "Study Guide"
+          "Next.js 15 (App Router)",
+          "React (Server Components & Server Actions)",
+          "Tailwind CSS",
+          "Prisma 6"
         ],
         "highlights": []
       },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 4,
-        "days_since_push": 0,
-        "status": "active"
-      }
-    },
-    {
-      "name": "mediai-care",
       "full_name": "asad-ali-sajjad/mediai-care",
       "owner": "asad-ali-sajjad",
       "visibility": "public",
-      "is_pinned": true,
-      "status": "active",
       "category": "HealthTech / SaaS / Multi-Clinic & Telemedicine Platform",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/mediai-care",
@@ -422,37 +261,37 @@
           "Implemented Edge-enforced Role-Based Access Control (Auth.js v5) supporting 5 distinct clinical roles, dual email/E.164-phone authentication, brute-force lockouts, and a FastAPI sidecar architecture for human-in-the-loop AI skin-lesion screening."
         ]
       },
-      "portfolio": {
-        "featured": true,
-        "order": 1,
-        "badge": "Pinned",
-        "category": "AI",
-        "language": "TypeScript",
-        "langColor": "#3178c6",
-        "tags": [
-          "Next.js 15 (App Router)",
-          "React (Server Components & Server Actions)",
-          "Tailwind CSS",
-          "Prisma 6"
-        ],
-        "highlights": []
-      },
       "lifecycle": {
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 23,
-        "days_since_push": 17,
+        "age_days": 26,
+        "days_since_push": 20,
         "status": "active"
       }
     },
     {
       "name": "plant-disease-diagnostic-system",
+      "status": "completed",
+      "is_pinned": true,
+      "portfolio": {
+        "featured": true,
+        "order": 2,
+        "badge": "Pinned",
+        "category": "ai",
+        "language": "Jupyter Notebook",
+        "langColor": "#da5b0b",
+        "tags": [
+          "PyTorch",
+          "Streamlit",
+          "Deep Learning",
+          "Computer Vision"
+        ],
+        "highlights": []
+      },
       "full_name": "asad-ali-sajjad/plant-disease-diagnostic-system",
       "owner": "asad-ali-sajjad",
       "visibility": "public",
-      "is_pinned": true,
-      "status": "completed",
       "category": "AI / Computer Vision / AgriTech Web Application",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/plant-disease-diagnostic-system",
@@ -610,37 +449,215 @@
           "Architected a modular, hot-reloadable ML inference pipeline with Git LFS and Hugging Face Hub weight distribution, downloadable diagnostic reports, and an accompanying Vercel showcase site."
         ]
       },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 35,
+        "days_since_push": 26,
+        "status": "active"
+      }
+    },
+    {
+      "name": "reviseloop",
+      "status": "active",
+      "is_pinned": false,
       "portfolio": {
         "featured": true,
-        "order": 2,
-        "badge": "Pinned",
-        "category": "ai",
-        "language": "Jupyter Notebook",
-        "langColor": "#da5b0b",
+        "order": 3,
+        "badge": "Featured",
+        "category": "web",
+        "language": "HTML / JS",
+        "langColor": "#e34c26",
         "tags": [
-          "PyTorch",
-          "Streamlit",
-          "Deep Learning",
-          "Computer Vision"
+          "Computer Science",
+          "Interactive Quiz",
+          "Study Guide"
         ],
         "highlights": []
+      },
+      "full_name": "asad-ali-sajjad/reviseloop",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "EdTech / Web Application / Exam Preparation",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/reviseloop",
+        "live_demo_url": "http://asad-ali-sajjad.me/reviseloop/",
+        "docs_url": "https://github.com/asad-ali-sajjad/reviseloop#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/reviseloop.git",
+        "has_pages": true
+      },
+      "overview": {
+        "tagline": "Study Smarter. Revise Faster. An interactive, offline-friendly MCQ workspace for Computer Science exam preparation.",
+        "description": "A fast, zero-backend interactive MCQ practice, mock exam, and mistake-review platform built with vanilla HTML, CSS, and JavaScript, designed to run seamlessly both locally (file://) and on static hosts like GitHub Pages.",
+        "problem_solved": "Eliminates backend and CORS friction in Computer Science exam revision by providing an offline-capable, browser-based testing, mock exam, and mistake-tracking workspace.",
+        "target_users": "Computer Science students preparing for semester exams and technical assessments.",
+        "highlights": []
+      },
+      "tech_stack": {
+        "primary_language": "JavaScript",
+        "languages": [
+          "JavaScript",
+          "HTML5",
+          "CSS3"
+        ],
+        "frameworks_and_libraries": [
+          "Vanilla JavaScript (classic scripts, zero external runtime dependencies)"
+        ],
+        "databases_and_storage": [
+          "Browser localStorage (isolated per-subject state)",
+          "Static JS/JSON question banks"
+        ],
+        "apis_and_services": [
+          "Web Storage API",
+          "FileReader API (custom bank upload)"
+        ],
+        "tools_and_deployment": [
+          "GitHub Pages",
+          "Git"
+        ],
+        "language_breakdown": {
+          "JavaScript": {
+            "bytes": 130319,
+            "pct": 48.7
+          },
+          "CSS": {
+            "bytes": 85969,
+            "pct": 32.1
+          },
+          "HTML": {
+            "bytes": 51212,
+            "pct": 19.1
+          }
+        }
+      },
+      "key_features": [
+        "Dynamic URL-driven multi-subject loading (quiz.html?subject=<id>) via classic script injection without CORS errors",
+        "Isolated per-subject localStorage persistence for progress, missed answers, and bookmarked questions",
+        "In-browser custom .json and .js question bank uploader with schema validation, syntax checking, and downloadable starter templates",
+        "Five study and exam modes: Study Bank, Sequential Quiz (with option shuffling and undoable reset), Mock Exam (10/25/50/100 questions, Instant Feedback vs. Exam Mode), Missed/Wrong Review (auto-clearing on retry), and Saved Review",
+        "Automatic difficulty classification (Easy, Medium, Hard) based on computational/structural complexity when explicit tags are omitted",
+        "Structured explanation callouts normalizing exp, explanation, and feedback fields",
+        "Comprehensive keyboard shortcuts (N/J/Down, K/Up, A-D/1-4, T, S, E, /, [, ?, Esc) and mobile floating quick-nav dock",
+        "Responsive collapsible sidebar with live completion/accuracy telemetry and persistent Light/Dark theme switching"
+      ],
+      "architecture": {
+        "pattern": "Zero-backend Multi-Page Application (MPA) with centralized global configuration (window.SITE_CONFIG) and dynamic script injection",
+        "folder_structure": [
+          "index.html (Subject catalog & semester filter hub)",
+          "quiz.html (Universal interactive quiz, mock exam & review workspace)",
+          "coming-soon.html (Placeholder view for upcoming subjects)",
+          "README.md (Project documentation)",
+          "assets/css/global.css (Shared design tokens, typography, themes & ambient background)",
+          "assets/css/home.css (Subject catalog grid & card styles)",
+          "assets/css/quiz.css (Sidebar, MCQ cards, modals & floating dock styles)",
+          "assets/css/coming-soon.css (Coming-soon page styles)",
+          "assets/js/config.js (Central site branding, links, catalog & quiz settings)",
+          "assets/js/subjects-data.js (Central subject registry with IDs, metadata, readiness & file paths)",
+          "assets/js/home.js (Catalog rendering, search & semester filtering)",
+          "assets/js/quiz-engine.js (Universal quiz engine, mock generator, upload validator & shortcuts)",
+          "assets/js/coming-soon.js (Dynamic metadata loader for unreleased subjects)",
+          "assets/js/theme.js (Persistent Light/Dark theme switcher)",
+          "data/core-cs/ (Core Computer Science subject banks)",
+          "data/sem-7/ (automata.js, cloud-computing.js, deep-learning.js, pdc.js)",
+          "data/sem-8/ (8th Semester subject banks)"
+        ],
+        "entry_points": [
+          "index.html",
+          "quiz.html",
+          "coming-soon.html",
+          "assets/js/config.js"
+        ],
+        "database_models_or_schema": [
+          "Subject Registry Item: { id, title, semester, status, icon, description, ready, dataFile }",
+          "MCQ Question Item: { num, q, A, B, C, D, ans, exp, difficulty?, topic?, week? }"
+        ]
+      },
+      "setup_and_usage": {
+        "prerequisites": [
+          "Any modern web browser (no build tools, server, or runtime dependencies required)"
+        ],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/reviseloop.git"
+        ],
+        "run_commands": [
+          "Open index.html directly in a browser (file://) or host statically via GitHub Pages"
+        ]
+      },
+      "github_metadata": {
+        "default_branch": "main",
+        "topics": [
+          "computer-science",
+          "exam-preparation",
+          "github-pages",
+          "html-css-javascript",
+          "interactive-learning",
+          "mcq",
+          "quiz-app",
+          "study-guide",
+          "study-notes",
+          "study-tool"
+        ],
+        "license": null,
+        "stars": 0,
+        "forks": 0,
+        "commits_count": 9,
+        "latest_version": null,
+        "last_updated": "2026-11-29",
+        "github_id": 1467953458,
+        "aliases": [],
+        "node_id": "R_kgDOV38xMg",
+        "full_name": "asad-ali-sajjad/reviseloop",
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 300,
+        "created_at": "2026-11-22",
+        "latest_release": null
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [
+          "Eliminated browser file:// CORS issues without a bundler or server by using classic script injection and a global window.SITE_CONFIG registry",
+          "Prevented cross-course state collisions in browser storage via versioned, per-subject localStorage namespacing",
+          "Built heuristic auto-difficulty tagging to classify untagged MCQ banks into Easy, Medium, and Hard tiers"
+        ],
+        "resume_bullets": [
+          "Engineered a zero-backend, offline-compatible Computer Science MCQ and mock exam web platform using vanilla JavaScript, HTML5, and CSS3, deployed on GitHub Pages.",
+          "Architected a dynamic script-injection loader and schema-validated local file uploader supporting custom .json and .js question banks without CORS dependencies.",
+          "Built five interactive study workflows—including timed mock exams, mistake-tracking review, keyboard-driven navigation, and isolated localStorage persistence—for multi-semester CS coursework."
+        ]
       },
       "lifecycle": {
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 32,
-        "days_since_push": 23,
+        "age_days": 7,
+        "days_since_push": 0,
         "status": "active"
       }
     },
     {
       "name": "clinic-appointment-system",
+      "status": "completed",
+      "is_pinned": true,
+      "portfolio": {
+        "featured": true,
+        "order": 4,
+        "badge": "Pinned",
+        "category": "web",
+        "language": "PHP",
+        "langColor": "#4F5D95",
+        "tags": [
+          "PHP",
+          "MySQL",
+          "Healthcare",
+          "Booking"
+        ],
+        "highlights": []
+      },
       "full_name": "asad-ali-sajjad/clinic-appointment-system",
       "owner": "asad-ali-sajjad",
       "visibility": "public",
-      "is_pinned": true,
-      "status": "completed",
       "category": "HealthTech / Web Application / Clinic Management System",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/clinic-appointment-system",
@@ -803,37 +820,460 @@
           "Integrated PHPMailer and automated cron jobs for instant booking/cancellation notifications and 24-hour appointment reminders, securing database operations with MySQLi prepared statements."
         ]
       },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 375,
+        "days_since_push": 355,
+        "status": "dormant"
+      }
+    },
+    {
+      "name": "bank-management-system",
+      "status": "completed",
+      "is_pinned": true,
       "portfolio": {
         "featured": true,
-        "order": 4,
+        "order": 5,
         "badge": "Pinned",
-        "category": "web",
-        "language": "PHP",
-        "langColor": "#4F5D95",
+        "category": "systems",
+        "language": "C++",
+        "langColor": "#f34b7d",
         "tags": [
-          "PHP",
-          "MySQL",
-          "Healthcare",
-          "Booking"
+          "C++",
+          "Data Structures",
+          "CLI",
+          "RBAC"
         ],
         "highlights": []
+      },
+      "full_name": "asad-ali-sajjad/bank-management-system",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "FinTech / CLI Application / Data Structures & Algorithms",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/bank-management-system",
+        "live_demo_url": null,
+        "docs_url": "https://github.com/asad-ali-sajjad/bank-management-system#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/bank-management-system.git",
+        "has_pages": false
+      },
+      "overview": {
+        "tagline": "A modular, role-based banking system with data persistence, built with C++ and data structures.",
+        "description": "A C++17 command-line banking application featuring role-based access control (Admin and User), flat-file data persistence, input validation, and custom implementations of Linked Lists, Binary Search Trees (BST), and Stacks.",
+        "problem_solved": "Demonstrates structured financial account management, sorted customer lookups, and chronological transaction tracking in C++ without relying on external database engines.",
+        "target_users": "Computer Science students, instructors, and developers studying applied C++ data structures and modular CLI software design.",
+        "highlights": []
+      },
+      "tech_stack": {
+        "primary_language": "C++",
+        "languages": [
+          "C++"
+        ],
+        "frameworks_and_libraries": [
+          "C++17 Standard Library"
+        ],
+        "databases_and_storage": [
+          "Flat-file text persistence (accounts.txt, transactions.txt)"
+        ],
+        "apis_and_services": [],
+        "tools_and_deployment": [
+          "g++ / MinGW (C++17 Compiler)",
+          "Git"
+        ],
+        "language_breakdown": {
+          "C++": {
+            "bytes": 56106,
+            "pct": 100.0
+          }
+        }
+      },
+      "key_features": [
+        "Role-based access control separating Admin operations (create/modify/delete accounts, view raw or sorted customer records) from User operations (deposit/withdraw funds, balance inquiries, transaction history)",
+        "Custom Linked List (AccountNode) for dynamic in-memory account management and CRUD operations",
+        "Custom Binary Search Tree (AccountsBST) for alphabetically sorted account display by customer name",
+        "Custom LIFO Stack (TransactionStack) for tracking and displaying user transaction history",
+        "File-based data persistence automatically serializing and loading state from accounts.txt and transactions.txt",
+        "Built-in input validation guarding against invalid password lengths, negative balances/amounts, and malformed menu selections"
+      ],
+      "architecture": {
+        "pattern": "Modular Object-Oriented C++17 CLI Application with Custom Data Structure Modules and File-Backed Persistence",
+        "folder_structure": [
+          "src/Main.cpp (Application entry point)",
+          "src/Bank.h / src/Bank.cpp (Core banking business logic and file I/O persistence)",
+          "src/Menu.h / src/Menu.cpp (Role-based CLI menus for Admin and User workflows)",
+          "src/AccountNode.h / src/AccountNode.cpp (Linked list node structure for account management)",
+          "src/AccountsBST.h / src/AccountsBST.cpp (Binary Search Tree for name-sorted account traversal)",
+          "src/TransactionStack.h / src/TransactionStack.cpp (LIFO stack for transaction history tracking)",
+          "src/Utils.h / src/Utils.cpp (Helper utilities including timestamp generation and validation)",
+          "data/accounts_sample.txt (Sample account dataset)",
+          "data/transactions_sample.txt (Sample transaction dataset)",
+          "output/ (Compiled binary output directory, gitignored)",
+          "accounts.txt (Runtime account storage file, gitignored)",
+          "transactions.txt (Runtime transaction storage file, gitignored)",
+          "LICENSE (MIT License)",
+          "README.md (Build, usage, and architecture documentation)"
+        ],
+        "entry_points": [
+          "src/Main.cpp"
+        ],
+        "database_models_or_schema": [
+          "AccountNode (Linked List node storing account credentials, holder name, and balance)",
+          "AccountsBST (Binary Search Tree indexed by account holder name for sorted O(n) in-order display)",
+          "TransactionStack (LIFO stack storing timestamped deposit and withdrawal records)",
+          "Flat-file schemas: accounts.txt and transactions.txt"
+        ]
+      },
+      "setup_and_usage": {
+        "prerequisites": [
+          "C++17 compatible compiler (e.g., g++ on Linux/macOS or MinGW on Windows)"
+        ],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/bank-management-system.git",
+          "cd bank-management-system",
+          "g++ src/*.cpp -o output/Main -std=c++17"
+        ],
+        "run_commands": [
+          "./output/Main",
+          "output\\Main.exe"
+        ]
+      },
+      "github_metadata": {
+        "default_branch": "main",
+        "topics": [],
+        "license": "MIT",
+        "stars": 0,
+        "forks": 0,
+        "commits_count": 3,
+        "latest_version": null,
+        "last_updated": "2025-07-29",
+        "github_id": 1016326857,
+        "aliases": [],
+        "node_id": "R_kgDOPJPqyQ",
+        "full_name": "asad-ali-sajjad/bank-management-system",
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 15,
+        "created_at": "2025-07-08",
+        "latest_release": null
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [
+          "Designed and integrated three custom data structures—a Linked List, Binary Search Tree, and Stack—into a cohesive multi-file C++17 codebase without external database libraries",
+          "Engineered reliable flat-file serialization and deserialization across accounts.txt and transactions.txt while keeping sensitive runtime data gitignored"
+        ],
+        "resume_bullets": [
+          "Engineered a modular, role-based Bank Management System in C++17 featuring separate Admin and User workflows, input validation, and flat-file data persistence.",
+          "Implemented custom Linked List, Binary Search Tree (BST), and LIFO Stack modules from scratch to manage dynamic account CRUD operations, alphabetical account sorting, and timestamped transaction histories."
+        ]
       },
       "lifecycle": {
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 372,
-        "days_since_push": 352,
+        "age_days": 509,
+        "days_since_push": 489,
+        "status": "dormant"
+      }
+    },
+    {
+      "name": "json-reader",
+      "status": "wip",
+      "is_pinned": false,
+      "portfolio": {
+        "featured": true,
+        "order": 6,
+        "badge": "Project",
+        "category": "systems",
+        "language": "JavaScript",
+        "langColor": "#f1e05a",
+        "tags": [
+          "data-visualization",
+          "developer-tools",
+          "github-pages",
+          "json"
+        ]
+      },
+      "full_name": "asad-ali-sajjad/json-reader",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "JavaScript",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/json-reader",
+        "live_demo_url": "http://asad-ali-sajjad.me/json-reader/",
+        "docs_url": "https://github.com/asad-ali-sajjad/json-reader#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/json-reader.git",
+        "has_pages": true
+      },
+      "overview": {
+        "tagline": "",
+        "description": "Schema-adaptive, 100% client-side JSON document viewer that turns raw JSON into KPI cards, responsive tables, filterable accordions, and semantic views—zero dependencies, zero server uploads.",
+        "problem_solved": "",
+        "target_users": ""
+      },
+      "tech_stack": {
+        "primary_language": "JavaScript",
+        "languages": [
+          "JavaScript"
+        ],
+        "frameworks_and_libraries": [
+          "data-visualization",
+          "developer-tools",
+          "github-pages",
+          "json",
+          "json-parse",
+          "json-parser"
+        ],
+        "databases_and_storage": [],
+        "apis_and_services": [],
+        "tools_and_deployment": [
+          "Git"
+        ],
+        "language_breakdown": {
+          "JavaScript": {
+            "bytes": 46033,
+            "pct": 46.7
+          },
+          "CSS": {
+            "bytes": 37348,
+            "pct": 37.9
+          },
+          "HTML": {
+            "bytes": 15218,
+            "pct": 15.4
+          }
+        }
+      },
+      "key_features": [],
+      "architecture": {
+        "pattern": "",
+        "folder_structure": [],
+        "entry_points": [],
+        "database_models_or_schema": []
+      },
+      "setup_and_usage": {
+        "prerequisites": [],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/json-reader.git"
+        ],
+        "run_commands": []
+      },
+      "github_metadata": {
+        "github_id": 1475875683,
+        "node_id": "R_kgDOV_gTYw",
+        "full_name": "asad-ali-sajjad/json-reader",
+        "aliases": [],
+        "default_branch": "main",
+        "topics": [
+          "data-visualization",
+          "developer-tools",
+          "github-pages",
+          "json",
+          "json-parse",
+          "json-parser",
+          "json-parser-online",
+          "json-parsing",
+          "json-reader",
+          "json-render",
+          "json-view",
+          "json-viewer",
+          "responsive-design",
+          "responsive-layout",
+          "responsive-web-design",
+          "responsive-website",
+          "vanilla-javascript",
+          "vanilla-js",
+          "zero-dependencies",
+          "zero-dependency"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 60,
+        "license": "MIT",
+        "latest_release": null,
+        "created_at": "2026-11-28",
+        "last_updated": "2026-11-29"
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [],
+        "resume_bullets": []
+      },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 1,
+        "days_since_push": 1,
+        "status": "active"
+      }
+    },
+    {
+      "name": "library-management-system-sql",
+      "status": "completed",
+      "is_pinned": true,
+      "portfolio": {
+        "featured": true,
+        "order": 7,
+        "badge": "Pinned",
+        "category": "systems",
+        "language": "TSQL",
+        "langColor": "#e38c00",
+        "tags": [
+          "MS SQL Server",
+          "T-SQL",
+          "Triggers",
+          "Stored Procedures"
+        ],
+        "highlights": []
+      },
+      "full_name": "asad-ali-sajjad/library-management-system-sql",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "Database Engineering / Relational Database / Library Management System",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/library-management-system-sql",
+        "live_demo_url": null,
+        "docs_url": "https://github.com/asad-ali-sajjad/library-management-system-sql#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/library-management-system-sql.git",
+        "has_pages": false
+      },
+      "overview": {
+        "tagline": "A complete relational Library Management System engineered in MS SQL Server using T-SQL.",
+        "description": "An end-to-end relational database design and implementation project built with Microsoft SQL Server and T-SQL, covering normalized schema modeling, DDL & DML operations, reporting views, scalar and table-valued functions, stored procedures, automated triggers, and ACID transactions.",
+        "problem_solved": "Automates core library workflows—including book borrowing, returns, overdue tracking, fine calculations, and audit logging—directly at the database engine level while enforcing strict referential integrity and transactional consistency.",
+        "target_users": "Database administrators, backend engineers, and Computer Science students studying enterprise T-SQL and MS SQL Server database design.",
+        "highlights": []
+      },
+      "tech_stack": {
+        "primary_language": "T-SQL",
+        "languages": [
+          "T-SQL (Transact-SQL)",
+          "SQL"
+        ],
+        "frameworks_and_libraries": [],
+        "databases_and_storage": [
+          "Microsoft SQL Server"
+        ],
+        "apis_and_services": [],
+        "tools_and_deployment": [
+          "SQL Server Management Studio (SSMS)",
+          "Git"
+        ],
+        "language_breakdown": {
+          "TSQL": {
+            "bytes": 9068,
+            "pct": 100.0
+          }
+        }
+      },
+      "key_features": [
+        "Normalized multi-table relational schema enforcing data integrity with primary keys, foreign keys, constraints, and identity columns",
+        "Reusable reporting Views (04_Views.sql) for tracking overdue books and category-wise book inventories",
+        "Parameter-based Scalar and Table-Valued Functions (05_Functions.sql) for modular business calculations and queries",
+        "Stored Procedures (06_Procedures.sql) encapsulating core operations such as book borrowing, returns, and book/member registration",
+        "Automated DML Triggers (07_Triggers.sql) handling event-driven workflows such as automatic late-fine calculation and activity logging",
+        "Explicit ACID transaction management (08_Transactions.sql) utilizing BEGIN, COMMIT, and ROLLBACK to guarantee data consistency"
+      ],
+      "architecture": {
+        "pattern": "Modular Sequential SQL Script Pipeline (Schema DDL -> Seed DML -> Views -> Functions -> Stored Procedures -> Triggers -> Transactions)",
+        "folder_structure": [
+          "LMS-SQL-Project/01_Create_Database.sql (Database creation and context selection)",
+          "LMS-SQL-Project/02_Create_Tables.sql (DDL table definitions for Books, Authors, Members, and relationships)",
+          "LMS-SQL-Project/03_Insert_Data.sql (Sample DML seed records across all tables)",
+          "LMS-SQL-Project/04_Views.sql (Reporting views including overdue books and category-wise listings)",
+          "LMS-SQL-Project/05_Functions.sql (Scalar and Table-Valued Functions)",
+          "LMS-SQL-Project/06_Procedures.sql (Stored procedures for borrowing, returning, and inserting books/members)",
+          "LMS-SQL-Project/07_Triggers.sql (Automated triggers for fine calculation and logging)",
+          "LMS-SQL-Project/08_Transactions.sql (Transaction control demonstrations with BEGIN, COMMIT, and ROLLBACK)",
+          "LMS-SQL-Project/images/ (SSMS execution and schema screenshots)",
+          "README.md (Project overview, script breakdown, and execution guide)"
+        ],
+        "entry_points": [
+          "LMS-SQL-Project/01_Create_Database.sql",
+          "LMS-SQL-Project/02_Create_Tables.sql"
+        ],
+        "database_models_or_schema": [
+          "Core Entities: Books, Authors, Members, and borrowing/circulation tables linked via foreign keys and constraints",
+          "Programmability Objects: Reporting Views, Scalar & Table-Valued Functions, CRUD/Workflow Stored Procedures, and Automated Triggers"
+        ]
+      },
+      "setup_and_usage": {
+        "prerequisites": [
+          "Microsoft SQL Server instance",
+          "SQL Server Management Studio (SSMS)"
+        ],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/library-management-system-sql.git"
+        ],
+        "run_commands": [
+          "Execute scripts sequentially in SSMS from 01_Create_Database.sql through 08_Transactions.sql"
+        ]
+      },
+      "github_metadata": {
+        "default_branch": "main",
+        "topics": [],
+        "license": null,
+        "stars": 0,
+        "forks": 0,
+        "commits_count": 1,
+        "latest_version": null,
+        "last_updated": "2025-06-16",
+        "github_id": 1002349350,
+        "aliases": [],
+        "node_id": "R_kgDOO76jJg",
+        "full_name": "asad-ali-sajjad/library-management-system-sql",
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 162,
+        "created_at": "2025-06-15",
+        "latest_release": null
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [
+          "Encapsulated complex library circulation rules—borrowing, returns, and overdue fine calculations—inside database-level stored procedures, functions, and triggers",
+          "Guaranteed multi-step data consistency and rollback safety across concurrent circulation operations using explicit T-SQL transaction blocks"
+        ],
+        "resume_bullets": [
+          "Designed and implemented a relational Library Management System in Microsoft SQL Server using T-SQL, structured into an 8-stage modular deployment pipeline.",
+          "Engineered normalized tables with foreign-key constraints, reporting views, scalar/table-valued functions, stored procedures, automated fine-calculation triggers, and ACID-compliant transactions."
+        ]
+      },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 533,
+        "days_since_push": 532,
         "status": "dormant"
       }
     },
     {
       "name": "glimpse",
+      "status": "wip",
+      "is_pinned": false,
+      "portfolio": {
+        "featured": true,
+        "order": 8,
+        "badge": "Full-Stack",
+        "category": "web",
+        "language": "JavaScript",
+        "langColor": "#f1e05a",
+        "tags": [
+          "Next.js",
+          "Supabase",
+          "Social App"
+        ],
+        "highlights": []
+      },
       "full_name": "asad-ali-sajjad/glimpse",
       "owner": "asad-ali-sajjad",
       "visibility": "public",
-      "is_pinned": false,
-      "status": "wip",
       "category": "Social Media / Full-Stack Web Application",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/glimpse",
@@ -977,1014 +1417,36 @@
           "Implemented email/password authentication, multimedia post creation (captions, images, and videos) with Supabase Storage Buckets, and Row-Level Security (RLS) policies."
         ]
       },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 92,
+        "days_since_push": 91,
+        "status": "maintained"
+      }
+    },
+    {
+      "name": "business-nexus-frontend",
+      "status": "completed",
+      "is_pinned": false,
       "portfolio": {
         "featured": true,
-        "order": 7,
+        "order": 9,
         "badge": "Full-Stack",
         "category": "web",
         "language": "JavaScript",
         "langColor": "#f1e05a",
         "tags": [
-          "Next.js",
-          "Supabase",
-          "Social App"
+          "Frontend",
+          "Dashboards",
+          "Real-Time Chat"
         ],
         "highlights": []
       },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 89,
-        "days_since_push": 88,
-        "status": "maintained"
-      }
-    },
-    {
-      "name": "bank-management-system",
-      "full_name": "asad-ali-sajjad/bank-management-system",
-      "owner": "asad-ali-sajjad",
-      "visibility": "public",
-      "is_pinned": true,
-      "status": "completed",
-      "category": "FinTech / CLI Application / Data Structures & Algorithms",
-      "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/bank-management-system",
-        "live_demo_url": null,
-        "docs_url": "https://github.com/asad-ali-sajjad/bank-management-system#readme",
-        "clone_url": "https://github.com/asad-ali-sajjad/bank-management-system.git",
-        "has_pages": false
-      },
-      "overview": {
-        "tagline": "A modular, role-based banking system with data persistence, built with C++ and data structures.",
-        "description": "A C++17 command-line banking application featuring role-based access control (Admin and User), flat-file data persistence, input validation, and custom implementations of Linked Lists, Binary Search Trees (BST), and Stacks.",
-        "problem_solved": "Demonstrates structured financial account management, sorted customer lookups, and chronological transaction tracking in C++ without relying on external database engines.",
-        "target_users": "Computer Science students, instructors, and developers studying applied C++ data structures and modular CLI software design.",
-        "highlights": []
-      },
-      "tech_stack": {
-        "primary_language": "C++",
-        "languages": [
-          "C++"
-        ],
-        "frameworks_and_libraries": [
-          "C++17 Standard Library"
-        ],
-        "databases_and_storage": [
-          "Flat-file text persistence (accounts.txt, transactions.txt)"
-        ],
-        "apis_and_services": [],
-        "tools_and_deployment": [
-          "g++ / MinGW (C++17 Compiler)",
-          "Git"
-        ],
-        "language_breakdown": {
-          "C++": {
-            "bytes": 56106,
-            "pct": 100.0
-          }
-        }
-      },
-      "key_features": [
-        "Role-based access control separating Admin operations (create/modify/delete accounts, view raw or sorted customer records) from User operations (deposit/withdraw funds, balance inquiries, transaction history)",
-        "Custom Linked List (AccountNode) for dynamic in-memory account management and CRUD operations",
-        "Custom Binary Search Tree (AccountsBST) for alphabetically sorted account display by customer name",
-        "Custom LIFO Stack (TransactionStack) for tracking and displaying user transaction history",
-        "File-based data persistence automatically serializing and loading state from accounts.txt and transactions.txt",
-        "Built-in input validation guarding against invalid password lengths, negative balances/amounts, and malformed menu selections"
-      ],
-      "architecture": {
-        "pattern": "Modular Object-Oriented C++17 CLI Application with Custom Data Structure Modules and File-Backed Persistence",
-        "folder_structure": [
-          "src/Main.cpp (Application entry point)",
-          "src/Bank.h / src/Bank.cpp (Core banking business logic and file I/O persistence)",
-          "src/Menu.h / src/Menu.cpp (Role-based CLI menus for Admin and User workflows)",
-          "src/AccountNode.h / src/AccountNode.cpp (Linked list node structure for account management)",
-          "src/AccountsBST.h / src/AccountsBST.cpp (Binary Search Tree for name-sorted account traversal)",
-          "src/TransactionStack.h / src/TransactionStack.cpp (LIFO stack for transaction history tracking)",
-          "src/Utils.h / src/Utils.cpp (Helper utilities including timestamp generation and validation)",
-          "data/accounts_sample.txt (Sample account dataset)",
-          "data/transactions_sample.txt (Sample transaction dataset)",
-          "output/ (Compiled binary output directory, gitignored)",
-          "accounts.txt (Runtime account storage file, gitignored)",
-          "transactions.txt (Runtime transaction storage file, gitignored)",
-          "LICENSE (MIT License)",
-          "README.md (Build, usage, and architecture documentation)"
-        ],
-        "entry_points": [
-          "src/Main.cpp"
-        ],
-        "database_models_or_schema": [
-          "AccountNode (Linked List node storing account credentials, holder name, and balance)",
-          "AccountsBST (Binary Search Tree indexed by account holder name for sorted O(n) in-order display)",
-          "TransactionStack (LIFO stack storing timestamped deposit and withdrawal records)",
-          "Flat-file schemas: accounts.txt and transactions.txt"
-        ]
-      },
-      "setup_and_usage": {
-        "prerequisites": [
-          "C++17 compatible compiler (e.g., g++ on Linux/macOS or MinGW on Windows)"
-        ],
-        "env_variables": [],
-        "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/bank-management-system.git",
-          "cd bank-management-system",
-          "g++ src/*.cpp -o output/Main -std=c++17"
-        ],
-        "run_commands": [
-          "./output/Main",
-          "output\\Main.exe"
-        ]
-      },
-      "github_metadata": {
-        "default_branch": "main",
-        "topics": [],
-        "license": "MIT",
-        "stars": 0,
-        "forks": 0,
-        "commits_count": 3,
-        "latest_version": null,
-        "last_updated": "2025-07-29",
-        "github_id": 1016326857,
-        "aliases": [],
-        "node_id": "R_kgDOPJPqyQ",
-        "full_name": "asad-ali-sajjad/bank-management-system",
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 15,
-        "created_at": "2025-07-08",
-        "latest_release": null
-      },
-      "portfolio_highlights": {
-        "challenges_solved": [
-          "Designed and integrated three custom data structures—a Linked List, Binary Search Tree, and Stack—into a cohesive multi-file C++17 codebase without external database libraries",
-          "Engineered reliable flat-file serialization and deserialization across accounts.txt and transactions.txt while keeping sensitive runtime data gitignored"
-        ],
-        "resume_bullets": [
-          "Engineered a modular, role-based Bank Management System in C++17 featuring separate Admin and User workflows, input validation, and flat-file data persistence.",
-          "Implemented custom Linked List, Binary Search Tree (BST), and LIFO Stack modules from scratch to manage dynamic account CRUD operations, alphabetical account sorting, and timestamped transaction histories."
-        ]
-      },
-      "portfolio": {
-        "featured": true,
-        "order": 5,
-        "badge": "Pinned",
-        "category": "systems",
-        "language": "C++",
-        "langColor": "#f34b7d",
-        "tags": [
-          "C++",
-          "Data Structures",
-          "CLI",
-          "RBAC"
-        ],
-        "highlights": []
-      },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 506,
-        "days_since_push": 486,
-        "status": "dormant"
-      }
-    },
-    {
-      "name": "library-management-system-sql",
-      "full_name": "asad-ali-sajjad/library-management-system-sql",
-      "owner": "asad-ali-sajjad",
-      "visibility": "public",
-      "is_pinned": true,
-      "status": "completed",
-      "category": "Database Engineering / Relational Database / Library Management System",
-      "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/library-management-system-sql",
-        "live_demo_url": null,
-        "docs_url": "https://github.com/asad-ali-sajjad/library-management-system-sql#readme",
-        "clone_url": "https://github.com/asad-ali-sajjad/library-management-system-sql.git",
-        "has_pages": false
-      },
-      "overview": {
-        "tagline": "A complete relational Library Management System engineered in MS SQL Server using T-SQL.",
-        "description": "An end-to-end relational database design and implementation project built with Microsoft SQL Server and T-SQL, covering normalized schema modeling, DDL & DML operations, reporting views, scalar and table-valued functions, stored procedures, automated triggers, and ACID transactions.",
-        "problem_solved": "Automates core library workflows—including book borrowing, returns, overdue tracking, fine calculations, and audit logging—directly at the database engine level while enforcing strict referential integrity and transactional consistency.",
-        "target_users": "Database administrators, backend engineers, and Computer Science students studying enterprise T-SQL and MS SQL Server database design.",
-        "highlights": []
-      },
-      "tech_stack": {
-        "primary_language": "T-SQL",
-        "languages": [
-          "T-SQL (Transact-SQL)",
-          "SQL"
-        ],
-        "frameworks_and_libraries": [],
-        "databases_and_storage": [
-          "Microsoft SQL Server"
-        ],
-        "apis_and_services": [],
-        "tools_and_deployment": [
-          "SQL Server Management Studio (SSMS)",
-          "Git"
-        ],
-        "language_breakdown": {
-          "TSQL": {
-            "bytes": 9068,
-            "pct": 100.0
-          }
-        }
-      },
-      "key_features": [
-        "Normalized multi-table relational schema enforcing data integrity with primary keys, foreign keys, constraints, and identity columns",
-        "Reusable reporting Views (04_Views.sql) for tracking overdue books and category-wise book inventories",
-        "Parameter-based Scalar and Table-Valued Functions (05_Functions.sql) for modular business calculations and queries",
-        "Stored Procedures (06_Procedures.sql) encapsulating core operations such as book borrowing, returns, and book/member registration",
-        "Automated DML Triggers (07_Triggers.sql) handling event-driven workflows such as automatic late-fine calculation and activity logging",
-        "Explicit ACID transaction management (08_Transactions.sql) utilizing BEGIN, COMMIT, and ROLLBACK to guarantee data consistency"
-      ],
-      "architecture": {
-        "pattern": "Modular Sequential SQL Script Pipeline (Schema DDL -> Seed DML -> Views -> Functions -> Stored Procedures -> Triggers -> Transactions)",
-        "folder_structure": [
-          "LMS-SQL-Project/01_Create_Database.sql (Database creation and context selection)",
-          "LMS-SQL-Project/02_Create_Tables.sql (DDL table definitions for Books, Authors, Members, and relationships)",
-          "LMS-SQL-Project/03_Insert_Data.sql (Sample DML seed records across all tables)",
-          "LMS-SQL-Project/04_Views.sql (Reporting views including overdue books and category-wise listings)",
-          "LMS-SQL-Project/05_Functions.sql (Scalar and Table-Valued Functions)",
-          "LMS-SQL-Project/06_Procedures.sql (Stored procedures for borrowing, returning, and inserting books/members)",
-          "LMS-SQL-Project/07_Triggers.sql (Automated triggers for fine calculation and logging)",
-          "LMS-SQL-Project/08_Transactions.sql (Transaction control demonstrations with BEGIN, COMMIT, and ROLLBACK)",
-          "LMS-SQL-Project/images/ (SSMS execution and schema screenshots)",
-          "README.md (Project overview, script breakdown, and execution guide)"
-        ],
-        "entry_points": [
-          "LMS-SQL-Project/01_Create_Database.sql",
-          "LMS-SQL-Project/02_Create_Tables.sql"
-        ],
-        "database_models_or_schema": [
-          "Core Entities: Books, Authors, Members, and borrowing/circulation tables linked via foreign keys and constraints",
-          "Programmability Objects: Reporting Views, Scalar & Table-Valued Functions, CRUD/Workflow Stored Procedures, and Automated Triggers"
-        ]
-      },
-      "setup_and_usage": {
-        "prerequisites": [
-          "Microsoft SQL Server instance",
-          "SQL Server Management Studio (SSMS)"
-        ],
-        "env_variables": [],
-        "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/library-management-system-sql.git"
-        ],
-        "run_commands": [
-          "Execute scripts sequentially in SSMS from 01_Create_Database.sql through 08_Transactions.sql"
-        ]
-      },
-      "github_metadata": {
-        "default_branch": "main",
-        "topics": [],
-        "license": null,
-        "stars": 0,
-        "forks": 0,
-        "commits_count": 1,
-        "latest_version": null,
-        "last_updated": "2025-06-16",
-        "github_id": 1002349350,
-        "aliases": [],
-        "node_id": "R_kgDOO76jJg",
-        "full_name": "asad-ali-sajjad/library-management-system-sql",
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 162,
-        "created_at": "2025-06-15",
-        "latest_release": null
-      },
-      "portfolio_highlights": {
-        "challenges_solved": [
-          "Encapsulated complex library circulation rules—borrowing, returns, and overdue fine calculations—inside database-level stored procedures, functions, and triggers",
-          "Guaranteed multi-step data consistency and rollback safety across concurrent circulation operations using explicit T-SQL transaction blocks"
-        ],
-        "resume_bullets": [
-          "Designed and implemented a relational Library Management System in Microsoft SQL Server using T-SQL, structured into an 8-stage modular deployment pipeline.",
-          "Engineered normalized tables with foreign-key constraints, reporting views, scalar/table-valued functions, stored procedures, automated fine-calculation triggers, and ACID-compliant transactions."
-        ]
-      },
-      "portfolio": {
-        "featured": true,
-        "order": 6,
-        "badge": "Pinned",
-        "category": "systems",
-        "language": "TSQL",
-        "langColor": "#e38c00",
-        "tags": [
-          "MS SQL Server",
-          "T-SQL",
-          "Triggers",
-          "Stored Procedures"
-        ],
-        "highlights": []
-      },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 530,
-        "days_since_push": 529,
-        "status": "dormant"
-      }
-    },
-    {
-      "name": "recipe-app",
-      "full_name": "asad-ali-sajjad/recipe-app",
-      "owner": "asad-ali-sajjad",
-      "visibility": "public",
-      "is_pinned": false,
-      "status": "completed",
-      "category": "Frontend Web Application / Food & Lifestyle",
-      "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/recipe-app",
-        "live_demo_url": "https://asad-ali-sajjad.github.io/recipe-app/",
-        "docs_url": "https://github.com/asad-ali-sajjad/recipe-app#readme",
-        "clone_url": "https://github.com/asad-ali-sajjad/recipe-app.git",
-        "has_pages": true
-      },
-      "overview": {
-        "tagline": "A clean, responsive web application for finding and exploring recipes with smooth animations and detailed views.",
-        "description": "A responsive frontend web application built with HTML5, CSS3, and ES6+ JavaScript that integrates with TheMealDB API to let users search recipes by keyword, browse animated recipe cards, and inspect ingredients and cooking instructions in a modal.",
-        "problem_solved": "Simplifies recipe discovery and meal preparation by providing instant keyword search, clean visual cards, and structured ingredient and instruction breakdowns without requiring user accounts or page reloads.",
-        "target_users": "Home cooks, food enthusiasts, and anyone looking for quick recipe ideas and step-by-step cooking instructions.",
-        "highlights": []
-      },
-      "tech_stack": {
-        "primary_language": "JavaScript",
-        "languages": [
-          "JavaScript",
-          "HTML5",
-          "CSS3"
-        ],
-        "frameworks_and_libraries": [
-          "Vanilla JavaScript (ES6+)"
-        ],
-        "databases_and_storage": [],
-        "apis_and_services": [
-          "TheMealDB API",
-          "GitHub Pages"
-        ],
-        "tools_and_deployment": [
-          "GitHub Pages",
-          "Live Server",
-          "Git"
-        ],
-        "language_breakdown": {
-          "CSS": {
-            "bytes": 4760,
-            "pct": 38.2
-          },
-          "JavaScript": {
-            "bytes": 4687,
-            "pct": 37.6
-          },
-          "HTML": {
-            "bytes": 3009,
-            "pct": 24.2
-          }
-        }
-      },
-      "key_features": [
-        "Keyword-based recipe search powered by asynchronous integration with TheMealDB API",
-        "Responsive grid of styled recipe cards with smooth CSS hover effects and animations",
-        "Interactive Recipe Details Modal dynamically displaying full ingredient lists, measurements, and step-by-step preparation instructions",
-        "Custom loading animation providing visual feedback during asynchronous API fetch states",
-        "Responsive design optimized across mobile, tablet, and desktop screen sizes"
-      ],
-      "architecture": {
-        "pattern": "Client-Side Single-Page Frontend Application (Vanilla HTML5/CSS3/ES6+ JavaScript consuming external REST API)",
-        "folder_structure": [
-          "index.html (Main application markup, search bar, recipe card grid, and modal container)",
-          "style.css (Responsive layout rules, card hover animations, custom loader styles, and modal styling)",
-          "script.js (ES6+ fetch logic for TheMealDB API, dynamic DOM rendering, search handling, and modal controls)",
-          "images/ (Application screenshots used in documentation)",
-          "README.md (Project overview, live demo link, and local setup instructions)"
-        ],
-        "entry_points": [
-          "index.html",
-          "script.js"
-        ],
-        "database_models_or_schema": [
-          "External REST JSON payload from TheMealDB API (meals objects containing strMeal, strMealThumb, strInstructions, strIngredient1..20, strMeasure1..20)"
-        ]
-      },
-      "setup_and_usage": {
-        "prerequisites": [
-          "Any modern web browser (optional: local HTTP server such as VS Code Live Server)"
-        ],
-        "env_variables": [],
-        "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/recipe-app.git",
-          "cd recipe-app"
-        ],
-        "run_commands": [
-          "Open index.html directly in a web browser or serve locally using live-server"
-        ]
-      },
-      "github_metadata": {
-        "default_branch": "main",
-        "topics": [],
-        "license": null,
-        "stars": 0,
-        "forks": 0,
-        "commits_count": 8,
-        "latest_version": null,
-        "last_updated": "2025-08-03",
-        "github_id": 994891340,
-        "aliases": [],
-        "node_id": "R_kgDOO0zWTA",
-        "full_name": "asad-ali-sajjad/recipe-app",
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 719,
-        "created_at": "2025-06-02",
-        "latest_release": null
-      },
-      "portfolio_highlights": {
-        "challenges_solved": [
-          "Handled asynchronous REST API requests and dynamic DOM rendering with custom loading states and interactive modal overlays",
-          "Normalized dynamic ingredient and measurement fields from TheMealDB JSON responses into clean, readable recipe detail views"
-        ],
-        "resume_bullets": [
-          "Built and deployed a responsive Recipe Finder web application using HTML5, CSS3, and ES6+ JavaScript integrated with TheMealDB REST API on GitHub Pages.",
-          "Implemented real-time keyword search, custom API loading animations, smooth CSS card transitions, and dynamic recipe detail modals displaying ingredients and cooking instructions."
-        ]
-      },
-      "portfolio": {
-        "featured": false,
-        "order": 99,
-        "badge": "Project",
-        "category": "web",
-        "language": "JavaScript",
-        "langColor": "#f1e05a",
-        "tags": [
-          "Vanilla JavaScript (ES6+)"
-        ],
-        "highlights": []
-      },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 543,
-        "days_since_push": 480,
-        "status": "dormant"
-      }
-    },
-    {
-      "name": "weather-app-vanilla-js",
-      "full_name": "asad-ali-sajjad/weather-app-vanilla-js",
-      "owner": "asad-ali-sajjad",
-      "visibility": "public",
-      "is_pinned": false,
-      "status": "completed",
-      "category": "Frontend Web Application / Utilities & Weather",
-      "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/weather-app-vanilla-js",
-        "live_demo_url": "https://asad-ali-sajjad.github.io/weather-app-vanilla-js/",
-        "docs_url": "https://github.com/asad-ali-sajjad/weather-app-vanilla-js#readme",
-        "clone_url": "https://github.com/asad-ali-sajjad/weather-app-vanilla-js.git",
-        "has_pages": true
-      },
-      "overview": {
-        "tagline": "A responsive weather application built with HTML, CSS, and JavaScript featuring real-time, location-based weather data.",
-        "description": "A responsive client-side weather web application built with vanilla HTML5, CSS3, and JavaScript that integrates with the OpenWeather API to fetch and display real-time weather conditions for searched locations with weather-appropriate imagery.",
-        "problem_solved": "Provides instant, accessible real-time weather lookups by city or location name through a lightweight, zero-dependency browser interface.",
-        "target_users": "Everyday users, travelers, and commuters checking real-time local or global weather conditions.",
-        "highlights": []
-      },
-      "tech_stack": {
-        "primary_language": "JavaScript",
-        "languages": [
-          "JavaScript",
-          "HTML5",
-          "CSS3"
-        ],
-        "frameworks_and_libraries": [
-          "Vanilla JavaScript"
-        ],
-        "databases_and_storage": [],
-        "apis_and_services": [
-          "OpenWeather API",
-          "GitHub Pages"
-        ],
-        "tools_and_deployment": [
-          "GitHub Pages",
-          "Git"
-        ],
-        "language_breakdown": {
-          "CSS": {
-            "bytes": 4738,
-            "pct": 45.2
-          },
-          "JavaScript": {
-            "bytes": 3377,
-            "pct": 32.2
-          },
-          "HTML": {
-            "bytes": 2360,
-            "pct": 22.5
-          }
-        }
-      },
-      "key_features": [
-        "Real-time weather data retrieval powered by asynchronous OpenWeather API integration",
-        "Location-based weather search allowing users to query current conditions via an interactive search bar",
-        "Dynamic UI displaying weather-appropriate imagery matched to current atmospheric conditions",
-        "Responsive layout engineered with vanilla HTML5 and CSS3 across desktop and mobile screen sizes",
-        "Decoupled API configuration module (config.js) separating settings from core fetch and DOM logic (script.js)"
-      ],
-      "architecture": {
-        "pattern": "Client-Side Single-Page Frontend Application (Vanilla HTML5/CSS3/JavaScript consuming OpenWeather REST API)",
-        "folder_structure": [
-          "index.html (Main application markup, location search bar, and weather display container)",
-          "style.css (Responsive layout styling and weather-themed UI presentation)",
-          "config.js (API configuration and OpenWeather endpoint/key settings)",
-          "script.js (Asynchronous OpenWeather API fetch logic, search handling, and dynamic DOM updates)",
-          "images/ (Weather-appropriate UI assets and README screenshots)",
-          "README.md (Project overview, live demo link, and usage instructions)"
-        ],
-        "entry_points": [
-          "index.html",
-          "config.js",
-          "script.js"
-        ],
-        "database_models_or_schema": [
-          "External REST JSON payload from OpenWeather API (weather conditions, temperature metrics, and location metadata)"
-        ]
-      },
-      "setup_and_usage": {
-        "prerequisites": [
-          "Any modern web browser",
-          "OpenWeather API key (configured in config.js)"
-        ],
-        "env_variables": [
-          "OpenWeather API key (configured in config.js)"
-        ],
-        "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/weather-app-vanilla-js.git",
-          "cd weather-app-vanilla-js"
-        ],
-        "run_commands": [
-          "Open index.html directly in a web browser or deploy statically via GitHub Pages"
-        ]
-      },
-      "github_metadata": {
-        "default_branch": "main",
-        "topics": [],
-        "license": null,
-        "stars": 0,
-        "forks": 0,
-        "commits_count": 5,
-        "latest_version": null,
-        "last_updated": "2025-08-03",
-        "github_id": 979504947,
-        "aliases": [],
-        "node_id": "R_kgDOOmIPMw",
-        "full_name": "asad-ali-sajjad/weather-app-vanilla-js",
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 5042,
-        "created_at": "2025-05-07",
-        "latest_release": null
-      },
-      "portfolio_highlights": {
-        "challenges_solved": [
-          "Integrated asynchronous OpenWeather REST API requests with dynamic DOM updates and condition-matched visual assets",
-          "Separated API configuration (config.js) from UI and fetch logic (script.js) to keep static GitHub Pages deployments modular and maintainable"
-        ],
-        "resume_bullets": [
-          "Built and deployed a responsive Weather Application using vanilla HTML5, CSS3, and JavaScript integrated with the OpenWeather API on GitHub Pages.",
-          "Implemented real-time location search, dynamic weather-matched UI rendering, and modular API configuration (config.js) with zero external runtime dependencies."
-        ]
-      },
-      "portfolio": {
-        "featured": false,
-        "order": 99,
-        "badge": "Project",
-        "category": "web",
-        "language": "JavaScript",
-        "langColor": "#f1e05a",
-        "tags": [
-          "Vanilla JavaScript"
-        ],
-        "highlights": []
-      },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 569,
-        "days_since_push": 481,
-        "status": "dormant"
-      }
-    },
-    {
-      "name": "git-guide",
-      "full_name": "asad-ali-sajjad/git-guide",
-      "owner": "asad-ali-sajjad",
-      "visibility": "public",
-      "is_pinned": false,
-      "status": "completed",
-      "category": "Developer Documentation / Reference Guide / Version Control",
-      "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/git-guide",
-        "live_demo_url": null,
-        "docs_url": "https://github.com/asad-ali-sajjad/git-guide#readme",
-        "clone_url": "https://github.com/asad-ali-sajjad/git-guide.git",
-        "has_pages": false
-      },
-      "overview": {
-        "tagline": "A practical, example-driven Git & GitHub commands reference guide to make version control straightforward.",
-        "description": "A comprehensive Markdown documentation repository covering essential Git commands, syntax, real-world usage scenarios, version-control best practices, and a quick-reference cheat sheet for solo and collaborative software development.",
-        "problem_solved": "Reduces version-control friction and command lookup overhead by organizing everyday, branching, and history-recovery Git workflows with clear explanations and practical examples.",
-        "target_users": "Developers, Computer Science students, and engineering teams learning or referencing Git and GitHub workflows.",
-        "highlights": []
-      },
-      "tech_stack": {
-        "primary_language": "Markdown",
-        "languages": [
-          "Markdown"
-        ],
-        "frameworks_and_libraries": [],
-        "databases_and_storage": [],
-        "apis_and_services": [
-          "GitHub"
-        ],
-        "tools_and_deployment": [
-          "Git",
-          "GitHub",
-          "CLI / Bash / PowerShell"
-        ],
-        "language_breakdown": {}
-      },
-      "key_features": [
-        "Structured 14-part command reference covering setup (git config), initialization (git init, git clone), status/staging/commits (git status, git add, git commit), and history inspection (git log)",
-        "Branching and remote collaboration workflows detailing git branch, git checkout, git merge, git remote, git push, git pull, and git fetch",
-        "History recovery, stashing, and diffing guides covering git reset (--soft/--hard), git revert, git stash, git diff, git tag, and full repository history resets",
-        "Consistent per-command format featuring Purpose, Usage syntax, concrete CLI Examples, and 'When to Use' real-world scenarios",
-        "Actionable version-control Best Practices checklist and a consolidated Quick Reference cheat-sheet table"
-      ],
-      "architecture": {
-        "pattern": "Structured Markdown Knowledge Base & CLI Reference Repository",
-        "folder_structure": [
-          "README.md (Comprehensive 14-section Git commands guide, best practices, and quick-reference table)",
-          "Git&Github.md (Comprehensive Git & GitHub reference guide)"
-        ],
-        "entry_points": [
-          "README.md",
-          "Git&Github.md"
-        ],
-        "database_models_or_schema": []
-      },
-      "setup_and_usage": {
-        "prerequisites": [
-          "Git CLI installed locally",
-          "Any Markdown viewer or web browser"
-        ],
-        "env_variables": [],
-        "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/git-guide.git"
-        ],
-        "run_commands": [
-          "Read README.md or Git&Github.md directly on GitHub or in any Markdown editor"
-        ]
-      },
-      "github_metadata": {
-        "default_branch": "main",
-        "topics": [],
-        "license": null,
-        "stars": 0,
-        "forks": 0,
-        "commits_count": 2,
-        "latest_version": null,
-        "last_updated": "2025-08-02",
-        "github_id": 1029631361,
-        "aliases": [],
-        "node_id": "R_kgDOPV7tgQ",
-        "full_name": "asad-ali-sajjad/git-guide",
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 7,
-        "created_at": "2025-07-31",
-        "latest_release": null
-      },
-      "portfolio_highlights": {
-        "challenges_solved": [
-          "Distilled 14 core version-control workflows—from basic staging and branching to safe commit reverts, stashing, and full repository history resets—into an accessible, scenario-backed reference guide"
-        ],
-        "resume_bullets": [
-          "Authored a comprehensive Git & GitHub developer reference guide covering 14 core version-control workflows, branching strategies, history-recovery commands, and team collaboration best practices."
-        ]
-      },
-      "portfolio": {
-        "featured": false,
-        "order": 99,
-        "badge": "Project",
-        "category": "web",
-        "language": "Markdown",
-        "langColor": "#083fa1",
-        "tags": [],
-        "highlights": []
-      },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 484,
-        "days_since_push": 482,
-        "status": "dormant"
-      }
-    },
-    {
-      "name": "docs",
-      "full_name": "asad-ali-sajjad/docs",
-      "owner": "asad-ali-sajjad",
-      "visibility": "public",
-      "is_pinned": false,
-      "status": "completed",
-      "category": "Developer Documentation / Knowledge Base / Coding Guides",
-      "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/docs",
-        "live_demo_url": null,
-        "docs_url": "https://github.com/asad-ali-sajjad/docs#readme",
-        "clone_url": "https://github.com/asad-ali-sajjad/docs.git",
-        "has_pages": false
-      },
-      "overview": {
-        "tagline": "A centralized collection of coding guides and reference materials for quick lookup and workflow streamlining.",
-        "description": "A structured Markdown documentation repository housing step-by-step developer guides across Tailwind CSS project setup, cross-language programming naming conventions, and Git/GitHub/VS Code workflows.",
-        "problem_solved": "Centralizes frequently referenced developer setup instructions, code-style naming standards, and version-control workflows into a single, navigable knowledge base for rapid lookup.",
-        "target_users": "Software developers, Computer Science students, and open-source contributors seeking concise technical reference guides.",
-        "highlights": []
-      },
-      "tech_stack": {
-        "primary_language": "Markdown",
-        "languages": [
-          "Markdown"
-        ],
-        "frameworks_and_libraries": [],
-        "databases_and_storage": [],
-        "apis_and_services": [
-          "GitHub"
-        ],
-        "tools_and_deployment": [
-          "Git",
-          "GitHub",
-          "VS Code"
-        ],
-        "language_breakdown": {}
-      },
-      "key_features": [
-        "Categorized developer knowledge base organized into modular topic directories (CSS Guides, Naming Conventions, Git Guides)",
-        "Step-by-step Tailwind CSS setup and configuration walkthrough (tailwindcss-setup-guide.md)",
-        "Comprehensive programming naming conventions reference (camelCase, snake_case, etc.) paired with practical multi-language examples",
-        "All-in-one guide covering Git, GitHub, and Visual Studio Code integration (allinonegitguide.md)",
-        "Structured Table of Contents navigation in README.md with clear open-source contribution guidelines"
-      ],
-      "architecture": {
-        "pattern": "Hierarchical Topic-Based Markdown Documentation Repository",
-        "folder_structure": [
-          "README.md (Central index with categorized Table of Contents and contribution guidelines)",
-          "guides/css-guides/tailwindcss-setup-guide.md (Step-by-step Tailwind CSS project setup guide)",
-          "guides/naming-conventions/naming-cases-guide.md (Guide to common programming naming cases such as camelCase and snake_case)",
-          "guides/naming-conventions/naming-cases-guide-examples.md (Practical examples illustrating naming conventions across programming languages)",
-          "guides/git-guides/allinonegitguide.md (Step-by-step guide to Git, GitHub, and VS Code integration)"
-        ],
-        "entry_points": [
-          "README.md"
-        ],
-        "database_models_or_schema": []
-      },
-      "setup_and_usage": {
-        "prerequisites": [
-          "Any Markdown viewer, text editor, or web browser"
-        ],
-        "env_variables": [],
-        "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/docs.git"
-        ],
-        "run_commands": [
-          "Browse README.md and the markdown files inside guides/ directly on GitHub or locally"
-        ]
-      },
-      "github_metadata": {
-        "default_branch": "main",
-        "topics": [],
-        "license": null,
-        "stars": 0,
-        "forks": 0,
-        "commits_count": 5,
-        "latest_version": null,
-        "last_updated": "2025-08-02",
-        "github_id": 1029842811,
-        "aliases": [],
-        "node_id": "R_kgDOPWInew",
-        "full_name": "asad-ali-sajjad/docs",
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 15,
-        "created_at": "2025-07-31",
-        "latest_release": null
-      },
-      "portfolio_highlights": {
-        "challenges_solved": [
-          "Consolidated scattered frontend setup instructions, naming standards, and Git/VS Code workflows into a structured, easily searchable Markdown knowledge base"
-        ],
-        "resume_bullets": [
-          "Curated and structured a centralized developer documentation repository covering Tailwind CSS setup, cross-language naming conventions, and Git/GitHub/VS Code integration workflows."
-        ]
-      },
-      "portfolio": {
-        "featured": false,
-        "order": 99,
-        "badge": "Project",
-        "category": "web",
-        "language": "Markdown",
-        "langColor": "#083fa1",
-        "tags": [],
-        "highlights": []
-      },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 484,
-        "days_since_push": 482,
-        "status": "dormant"
-      }
-    },
-    {
-      "name": "business-nexus-backend",
-      "full_name": "asad-ali-sajjad/business-nexus-backend",
-      "owner": "asad-ali-sajjad",
-      "visibility": "public",
-      "is_pinned": false,
-      "status": "active",
-      "category": "Backend API / FinTech & Startup Networking / Node.js & MongoDB",
-      "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/business-nexus-backend",
-        "live_demo_url": null,
-        "docs_url": "https://github.com/asad-ali-sajjad/business-nexus-backend#readme",
-        "clone_url": "https://github.com/asad-ali-sajjad/business-nexus-backend.git",
-        "has_pages": false
-      },
-      "overview": {
-        "tagline": "Empowering Connections Between Entrepreneurs and Investors — A RESTful API built with Express.js and MongoDB.",
-        "description": "A Node.js and Express.js RESTful backend service leveraging MongoDB (via Mongoose) and Socket.io to manage user profiles, connection requests, and real-time/REST messaging for an entrepreneur-investor matchmaking platform.",
-        "problem_solved": "Provides a decoupled, scalable backend API for managing entrepreneur and investor profiles, role-filtered discovery, networking requests, and messaging with full CRUD support.",
-        "target_users": "Entrepreneurs, startup founders, investors, and frontend web applications.",
-        "highlights": []
-      },
-      "tech_stack": {
-        "primary_language": "JavaScript",
-        "languages": [
-          "JavaScript"
-        ],
-        "frameworks_and_libraries": [
-          "Node.js",
-          "Express.js",
-          "Mongoose",
-          "Socket.io",
-          "CORS"
-        ],
-        "databases_and_storage": [
-          "MongoDB (MongoDB Atlas / Local)"
-        ],
-        "apis_and_services": [
-          "RESTful JSON API",
-          "Socket.io WebSockets",
-          "Render"
-        ],
-        "tools_and_deployment": [
-          "Render",
-          "npm",
-          "Git"
-        ],
-        "language_breakdown": {
-          "JavaScript": {
-            "bytes": 32475,
-            "pct": 100.0
-          }
-        }
-      },
-      "key_features": [
-        "Full CRUD User Management API (/users) supporting role-based filtering (investor vs. entrepreneur), email lookup (/users/email/:email), interests, and startup portfolios",
-        "Connection & Proposal Request Management API (/requests) supporting full CRUD lifecycle between entrepreneurs and investors",
-        "Messaging & Real-Time Chat System combining REST endpoints (/messages) with Socket.io WebSocket connections",
-        "Automated MongoDB database seeding script (import-data.js) loading initial sample datasets from data/data.json",
-        "Cross-Origin Resource Sharing (CORS) configured for Vite/React local development (localhost:5173) and Netlify frontend deployments"
-      ],
-      "architecture": {
-        "pattern": "Modular RESTful Backend API (Express.js + Mongoose ODM + Socket.io)",
-        "folder_structure": [
-          "server.js (Main Express & Socket.io server entry point)",
-          "import-data.js (Database seeding script importing data/data.json into MongoDB)",
-          "models/User.js (Mongoose schema for investor and entrepreneur user profiles)",
-          "models/Request.js (Mongoose schema for user connection/funding requests)",
-          "models/Message.js (Mongoose schema for user communication messages)",
-          "routes/users.js (REST CRUD endpoints and role/email queries for users)",
-          "routes/requests.js (REST CRUD endpoints for requests)",
-          "routes/messages.js (REST CRUD endpoints for messages)",
-          "data/data.json (Sample initial dataset for users, requests, and messages)",
-          ".env.example (Environment variable template for MONGODB_URI and PORT)",
-          "package.json (Project dependencies and scripts)",
-          "README.md (API endpoint reference, setup, and Render deployment guide)"
-        ],
-        "entry_points": [
-          "server.js",
-          "import-data.js"
-        ],
-        "database_models_or_schema": [
-          "User: { id, email, password, role ('investor' | 'entrepreneur'), name, bio, interests[], portfolio[] }",
-          "Request: Connection/networking request records between users",
-          "Message: Communication message records supporting REST and Socket.io chat",
-          "REST Routes: /users (GET, GET /:id, GET /email/:email, POST, PUT /:id, DELETE /:id), /requests (GET, POST, PUT /:id, DELETE /:id), /messages (GET, POST, PUT /:id, DELETE /:id)"
-        ]
-      },
-      "setup_and_usage": {
-        "prerequisites": [
-          "Node.js v14.x or higher",
-          "npm",
-          "MongoDB (local instance or MongoDB Atlas cluster)",
-          "Git"
-        ],
-        "env_variables": [
-          "MONGODB_URI",
-          "PORT"
-        ],
-        "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/business-nexus-backend.git",
-          "cd business-nexus-backend",
-          "npm install",
-          "node import-data.js"
-        ],
-        "run_commands": [
-          "node server.js"
-        ]
-      },
-      "github_metadata": {
-        "default_branch": "main",
-        "topics": [],
-        "license": null,
-        "stars": 0,
-        "forks": 0,
-        "commits_count": 10,
-        "latest_version": null,
-        "last_updated": "2025-07-25",
-        "github_id": 1019414360,
-        "aliases": [],
-        "node_id": "R_kgDOPMMHWA",
-        "full_name": "asad-ali-sajjad/business-nexus-backend",
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 30,
-        "created_at": "2025-07-14",
-        "latest_release": null
-      },
-      "portfolio_highlights": {
-        "challenges_solved": [
-          "Architected a decoupled RESTful API and Socket.io messaging layer enabling seamless matchmaking and real-time chat between entrepreneurs and investors",
-          "Built an automated JSON-to-MongoDB seeding utility (import-data.js) and modular Mongoose route controllers for rapid local testing and Render cloud deployment"
-        ],
-        "resume_bullets": [
-          "Engineered a RESTful backend API using Node.js, Express.js, MongoDB (Mongoose), and Socket.io to power an entrepreneur-investor networking and messaging platform.",
-          "Designed modular CRUD routes and schemas for role-based user discovery (investors and entrepreneurs), connection requests, real-time chat connections, and automated MongoDB data seeding."
-        ]
-      },
-      "portfolio": {
-        "featured": true,
-        "order": 9,
-        "badge": "Backend API",
-        "category": "web",
-        "language": "JavaScript",
-        "langColor": "#f1e05a",
-        "tags": [
-          "Express.js",
-          "MongoDB",
-          "REST API"
-        ],
-        "highlights": []
-      },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 501,
-        "days_since_push": 489,
-        "status": "dormant"
-      }
-    },
-    {
-      "name": "business-nexus-frontend",
       "full_name": "asad-ali-sajjad/business-nexus-frontend",
       "owner": "asad-ali-sajjad",
       "visibility": "public",
-      "is_pinned": false,
-      "status": "completed",
       "category": "Frontend Web Application / FinTech & Startup Networking / React",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/business-nexus-frontend",
@@ -2141,36 +1603,462 @@
           "Built role-based dashboards, protected routes, startup discovery filters (industry and funding stage), and full profile-editing workflows integrated with a Node.js/MongoDB REST API."
         ]
       },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 511,
+        "days_since_push": 493,
+        "status": "dormant"
+      }
+    },
+    {
+      "name": "business-nexus-backend",
+      "status": "active",
+      "is_pinned": false,
       "portfolio": {
         "featured": true,
-        "order": 8,
-        "badge": "Full-Stack",
+        "order": 10,
+        "badge": "Backend API",
         "category": "web",
         "language": "JavaScript",
         "langColor": "#f1e05a",
         "tags": [
-          "Frontend",
-          "Dashboards",
-          "Real-Time Chat"
+          "Express.js",
+          "MongoDB",
+          "REST API"
         ],
         "highlights": []
+      },
+      "full_name": "asad-ali-sajjad/business-nexus-backend",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "Backend API / FinTech & Startup Networking / Node.js & MongoDB",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/business-nexus-backend",
+        "live_demo_url": null,
+        "docs_url": "https://github.com/asad-ali-sajjad/business-nexus-backend#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/business-nexus-backend.git",
+        "has_pages": false
+      },
+      "overview": {
+        "tagline": "Empowering Connections Between Entrepreneurs and Investors — A RESTful API built with Express.js and MongoDB.",
+        "description": "A Node.js and Express.js RESTful backend service leveraging MongoDB (via Mongoose) and Socket.io to manage user profiles, connection requests, and real-time/REST messaging for an entrepreneur-investor matchmaking platform.",
+        "problem_solved": "Provides a decoupled, scalable backend API for managing entrepreneur and investor profiles, role-filtered discovery, networking requests, and messaging with full CRUD support.",
+        "target_users": "Entrepreneurs, startup founders, investors, and frontend web applications.",
+        "highlights": []
+      },
+      "tech_stack": {
+        "primary_language": "JavaScript",
+        "languages": [
+          "JavaScript"
+        ],
+        "frameworks_and_libraries": [
+          "Node.js",
+          "Express.js",
+          "Mongoose",
+          "Socket.io",
+          "CORS"
+        ],
+        "databases_and_storage": [
+          "MongoDB (MongoDB Atlas / Local)"
+        ],
+        "apis_and_services": [
+          "RESTful JSON API",
+          "Socket.io WebSockets",
+          "Render"
+        ],
+        "tools_and_deployment": [
+          "Render",
+          "npm",
+          "Git"
+        ],
+        "language_breakdown": {
+          "JavaScript": {
+            "bytes": 32475,
+            "pct": 100.0
+          }
+        }
+      },
+      "key_features": [
+        "Full CRUD User Management API (/users) supporting role-based filtering (investor vs. entrepreneur), email lookup (/users/email/:email), interests, and startup portfolios",
+        "Connection & Proposal Request Management API (/requests) supporting full CRUD lifecycle between entrepreneurs and investors",
+        "Messaging & Real-Time Chat System combining REST endpoints (/messages) with Socket.io WebSocket connections",
+        "Automated MongoDB database seeding script (import-data.js) loading initial sample datasets from data/data.json",
+        "Cross-Origin Resource Sharing (CORS) configured for Vite/React local development (localhost:5173) and Netlify frontend deployments"
+      ],
+      "architecture": {
+        "pattern": "Modular RESTful Backend API (Express.js + Mongoose ODM + Socket.io)",
+        "folder_structure": [
+          "server.js (Main Express & Socket.io server entry point)",
+          "import-data.js (Database seeding script importing data/data.json into MongoDB)",
+          "models/User.js (Mongoose schema for investor and entrepreneur user profiles)",
+          "models/Request.js (Mongoose schema for user connection/funding requests)",
+          "models/Message.js (Mongoose schema for user communication messages)",
+          "routes/users.js (REST CRUD endpoints and role/email queries for users)",
+          "routes/requests.js (REST CRUD endpoints for requests)",
+          "routes/messages.js (REST CRUD endpoints for messages)",
+          "data/data.json (Sample initial dataset for users, requests, and messages)",
+          ".env.example (Environment variable template for MONGODB_URI and PORT)",
+          "package.json (Project dependencies and scripts)",
+          "README.md (API endpoint reference, setup, and Render deployment guide)"
+        ],
+        "entry_points": [
+          "server.js",
+          "import-data.js"
+        ],
+        "database_models_or_schema": [
+          "User: { id, email, password, role ('investor' | 'entrepreneur'), name, bio, interests[], portfolio[] }",
+          "Request: Connection/networking request records between users",
+          "Message: Communication message records supporting REST and Socket.io chat",
+          "REST Routes: /users (GET, GET /:id, GET /email/:email, POST, PUT /:id, DELETE /:id), /requests (GET, POST, PUT /:id, DELETE /:id), /messages (GET, POST, PUT /:id, DELETE /:id)"
+        ]
+      },
+      "setup_and_usage": {
+        "prerequisites": [
+          "Node.js v14.x or higher",
+          "npm",
+          "MongoDB (local instance or MongoDB Atlas cluster)",
+          "Git"
+        ],
+        "env_variables": [
+          "MONGODB_URI",
+          "PORT"
+        ],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/business-nexus-backend.git",
+          "cd business-nexus-backend",
+          "npm install",
+          "node import-data.js"
+        ],
+        "run_commands": [
+          "node server.js"
+        ]
+      },
+      "github_metadata": {
+        "default_branch": "main",
+        "topics": [],
+        "license": null,
+        "stars": 0,
+        "forks": 0,
+        "commits_count": 10,
+        "latest_version": null,
+        "last_updated": "2025-07-25",
+        "github_id": 1019414360,
+        "aliases": [],
+        "node_id": "R_kgDOPMMHWA",
+        "full_name": "asad-ali-sajjad/business-nexus-backend",
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 30,
+        "created_at": "2025-07-14",
+        "latest_release": null
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [
+          "Architected a decoupled RESTful API and Socket.io messaging layer enabling seamless matchmaking and real-time chat between entrepreneurs and investors",
+          "Built an automated JSON-to-MongoDB seeding utility (import-data.js) and modular Mongoose route controllers for rapid local testing and Render cloud deployment"
+        ],
+        "resume_bullets": [
+          "Engineered a RESTful backend API using Node.js, Express.js, MongoDB (Mongoose), and Socket.io to power an entrepreneur-investor networking and messaging platform.",
+          "Designed modular CRUD routes and schemas for role-based user discovery (investors and entrepreneurs), connection requests, real-time chat connections, and automated MongoDB data seeding."
+        ]
       },
       "lifecycle": {
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 508,
-        "days_since_push": 490,
+        "age_days": 504,
+        "days_since_push": 492,
+        "status": "dormant"
+      }
+    },
+    {
+      "name": "asad-ali-sajjad.github.io",
+      "status": "active",
+      "is_pinned": false,
+      "portfolio": {
+        "featured": false,
+        "order": 99,
+        "badge": "Project",
+        "category": "web",
+        "language": "HTML",
+        "langColor": "#e34c26",
+        "tags": [
+          "Tailwind CSS (CDN)",
+          "Vanilla JavaScript"
+        ],
+        "highlights": []
+      },
+      "full_name": "asad-ali-sajjad/asad-ali-sajjad.github.io",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "Personal Portfolio / Frontend Web Application",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
+        "live_demo_url": "https://asad-ali-sajjad.me/",
+        "docs_url": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io.git",
+        "has_pages": true
+      },
+      "overview": {
+        "tagline": "Personal developer portfolio website showcasing full-stack web, AI/ML, and database projects.",
+        "description": "A responsive personal developer portfolio website built with HTML5, Tailwind CSS (CDN), and Vanilla JavaScript, hosted on GitHub Pages with automated HTTPS and a custom domain (asad-ali-sajjad.me) to showcase 8 flagship projects across AI/ML, full-stack web, C++, and SQL.",
+        "problem_solved": "Centralizes flagship engineering projects across multiple technical domains into an interactive, filterable portfolio hub with one-click contact actions and direct GitHub source links.",
+        "target_users": "Recruiters, hiring managers, technical collaborators, and freelance clients.",
+        "highlights": []
+      },
+      "tech_stack": {
+        "primary_language": "HTML",
+        "languages": [
+          "HTML5",
+          "JavaScript",
+          "CSS3"
+        ],
+        "frameworks_and_libraries": [
+          "Tailwind CSS (CDN)",
+          "Vanilla JavaScript"
+        ],
+        "databases_and_storage": [],
+        "apis_and_services": [
+          "GitHub Pages",
+          "Namecheap Education (Custom DNS/Domain)",
+          "Google Fonts (Inter & JetBrains Mono)",
+          "Browser Clipboard API"
+        ],
+        "tools_and_deployment": [
+          "GitHub Pages (Automated HTTPS)",
+          "Custom Domain (CNAME)",
+          "Git"
+        ],
+        "language_breakdown": {
+          "JavaScript": {
+            "bytes": 55731,
+            "pct": 42.1
+          },
+          "HTML": {
+            "bytes": 37528,
+            "pct": 28.3
+          },
+          "Python": {
+            "bytes": 33811,
+            "pct": 25.5
+          },
+          "CSS": {
+            "bytes": 5365,
+            "pct": 4.1
+          }
+        }
+      },
+      "key_features": [
+        "Modern dark-mode developer UI built with Tailwind CSS, glassmorphism navigation, Inter & JetBrains Mono typography, and a mobile-first responsive layout",
+        "Interactive project category filtering allowing visitors to dynamically filter featured repositories across AI & ML, Full-Stack Web, and C++ & SQL",
+        "Animated role typewriter cycling through core software engineering roles in real time",
+        "Curated showcase of 8 flagship projects (medai-care, plant-disease-diagnostic-system, reviseloop, clinic-appointment-system, bank-management-system, library-management-system-sql, glimpse, business-nexus) with tech-stack tags and direct repository links",
+        "One-click email copy button (imasad789@gmail.com) alongside direct GitHub and portfolio navigation links",
+        "Custom domain deployment (asad-ali-sajjad.me) configured via CNAME on GitHub Pages with automated SSL/HTTPS"
+      ],
+      "architecture": {
+        "pattern": "Single-File Static Portfolio Web Application (HTML5 + Tailwind CSS CDN + Embedded Vanilla JavaScript)",
+        "folder_structure": [
+          "index.html (Complete responsive portfolio markup, Tailwind styling, project cards, interactive category filters, typewriter animation, and clipboard scripts)",
+          "CNAME (Custom domain configuration pointing to asad-ali-sajjad.me)",
+          "README.md (Portfolio documentation, live deployment badges, and featured projects table)"
+        ],
+        "entry_points": [
+          "index.html"
+        ],
+        "database_models_or_schema": []
+      },
+      "setup_and_usage": {
+        "prerequisites": [
+          "Any modern desktop or mobile web browser"
+        ],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io.git",
+          "cd asad-ali-sajjad.github.io"
+        ],
+        "run_commands": [
+          "Open index.html directly in a web browser or serve via GitHub Pages"
+        ]
+      },
+      "github_metadata": {
+        "default_branch": "main",
+        "topics": [],
+        "license": null,
+        "stars": 0,
+        "forks": 0,
+        "commits_count": 4,
+        "latest_version": null,
+        "last_updated": "2026-11-27",
+        "github_id": 1468493960,
+        "aliases": [],
+        "node_id": "R_kgDOV4dwiA",
+        "full_name": "asad-ali-sajjad/asad-ali-sajjad.github.io",
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 93,
+        "created_at": "2026-11-23",
+        "latest_release": null
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [
+          "Delivered a zero-build, single-page developer portfolio featuring dynamic multi-domain project filtering, real-time typewriter animations, and one-click clipboard contact actions",
+          "Configured custom domain routing (asad-ali-sajjad.me) with automated SSL/HTTPS via GitHub Pages and CNAME DNS records"
+        ],
+        "resume_bullets": [
+          "Designed and deployed a responsive personal developer portfolio (asad-ali-sajjad.me) using HTML5, Tailwind CSS, and Vanilla JavaScript on GitHub Pages with custom domain SSL/HTTPS.",
+          "Engineered interactive project category filtering (AI & ML, Full-Stack Web, C++ & SQL), glassmorphism navigation, real-time role typewriter animations, and one-click email copy utilities showcasing 8 end-to-end engineering projects."
+        ]
+      },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 7,
+        "days_since_push": 2,
+        "status": "active"
+      }
+    },
+    {
+      "name": "docs",
+      "status": "completed",
+      "is_pinned": false,
+      "portfolio": {
+        "featured": false,
+        "order": 99,
+        "badge": "Project",
+        "category": "web",
+        "language": "Markdown",
+        "langColor": "#083fa1",
+        "tags": [],
+        "highlights": []
+      },
+      "full_name": "asad-ali-sajjad/docs",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "Developer Documentation / Knowledge Base / Coding Guides",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/docs",
+        "live_demo_url": null,
+        "docs_url": "https://github.com/asad-ali-sajjad/docs#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/docs.git",
+        "has_pages": false
+      },
+      "overview": {
+        "tagline": "A centralized collection of coding guides and reference materials for quick lookup and workflow streamlining.",
+        "description": "A structured Markdown documentation repository housing step-by-step developer guides across Tailwind CSS project setup, cross-language programming naming conventions, and Git/GitHub/VS Code workflows.",
+        "problem_solved": "Centralizes frequently referenced developer setup instructions, code-style naming standards, and version-control workflows into a single, navigable knowledge base for rapid lookup.",
+        "target_users": "Software developers, Computer Science students, and open-source contributors seeking concise technical reference guides.",
+        "highlights": []
+      },
+      "tech_stack": {
+        "primary_language": "Markdown",
+        "languages": [
+          "Markdown"
+        ],
+        "frameworks_and_libraries": [],
+        "databases_and_storage": [],
+        "apis_and_services": [
+          "GitHub"
+        ],
+        "tools_and_deployment": [
+          "Git",
+          "GitHub",
+          "VS Code"
+        ],
+        "language_breakdown": {}
+      },
+      "key_features": [
+        "Categorized developer knowledge base organized into modular topic directories (CSS Guides, Naming Conventions, Git Guides)",
+        "Step-by-step Tailwind CSS setup and configuration walkthrough (tailwindcss-setup-guide.md)",
+        "Comprehensive programming naming conventions reference (camelCase, snake_case, etc.) paired with practical multi-language examples",
+        "All-in-one guide covering Git, GitHub, and Visual Studio Code integration (allinonegitguide.md)",
+        "Structured Table of Contents navigation in README.md with clear open-source contribution guidelines"
+      ],
+      "architecture": {
+        "pattern": "Hierarchical Topic-Based Markdown Documentation Repository",
+        "folder_structure": [
+          "README.md (Central index with categorized Table of Contents and contribution guidelines)",
+          "guides/css-guides/tailwindcss-setup-guide.md (Step-by-step Tailwind CSS project setup guide)",
+          "guides/naming-conventions/naming-cases-guide.md (Guide to common programming naming cases such as camelCase and snake_case)",
+          "guides/naming-conventions/naming-cases-guide-examples.md (Practical examples illustrating naming conventions across programming languages)",
+          "guides/git-guides/allinonegitguide.md (Step-by-step guide to Git, GitHub, and VS Code integration)"
+        ],
+        "entry_points": [
+          "README.md"
+        ],
+        "database_models_or_schema": []
+      },
+      "setup_and_usage": {
+        "prerequisites": [
+          "Any Markdown viewer, text editor, or web browser"
+        ],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/docs.git"
+        ],
+        "run_commands": [
+          "Browse README.md and the markdown files inside guides/ directly on GitHub or locally"
+        ]
+      },
+      "github_metadata": {
+        "default_branch": "main",
+        "topics": [],
+        "license": null,
+        "stars": 0,
+        "forks": 0,
+        "commits_count": 5,
+        "latest_version": null,
+        "last_updated": "2025-08-02",
+        "github_id": 1029842811,
+        "aliases": [],
+        "node_id": "R_kgDOPWInew",
+        "full_name": "asad-ali-sajjad/docs",
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 15,
+        "created_at": "2025-07-31",
+        "latest_release": null
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [
+          "Consolidated scattered frontend setup instructions, naming standards, and Git/VS Code workflows into a structured, easily searchable Markdown knowledge base"
+        ],
+        "resume_bullets": [
+          "Curated and structured a centralized developer documentation repository covering Tailwind CSS setup, cross-language naming conventions, and Git/GitHub/VS Code integration workflows."
+        ]
+      },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 487,
+        "days_since_push": 485,
         "status": "dormant"
       }
     },
     {
       "name": "ecommerce-frontend-design",
+      "status": "completed",
+      "is_pinned": false,
+      "portfolio": {
+        "featured": false,
+        "order": 99,
+        "badge": "Project",
+        "category": "web",
+        "language": "JavaScript",
+        "langColor": "#f1e05a",
+        "tags": [
+          "Vanilla JavaScript (ES6+)",
+          "Bootstrap (Minimal layout helpers)"
+        ],
+        "highlights": []
+      },
       "full_name": "asad-ali-sajjad/ecommerce-frontend-design",
       "owner": "asad-ali-sajjad",
       "visibility": "public",
-      "is_pinned": false,
-      "status": "completed",
       "category": "Frontend Web Application / E-Commerce / UI Design",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/ecommerce-frontend-design",
@@ -2284,6 +2172,231 @@
           "Implemented Grid/List product view toggling, category and price-range filtering, interactive product detail zoom and spec tabs, dynamic shopping cart management, and custom 404/redirect utility pages."
         ]
       },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 539,
+        "days_since_push": 523,
+        "status": "dormant"
+      }
+    },
+    {
+      "name": "fittrack-app",
+      "status": "wip",
+      "is_pinned": false,
+      "portfolio": {
+        "featured": false,
+        "order": 99,
+        "badge": "Project",
+        "category": "web",
+        "language": "Java",
+        "langColor": "#b07219",
+        "tags": [],
+        "highlights": []
+      },
+      "full_name": "asad-ali-sajjad/fittrack-app",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "Java",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/fittrack-app",
+        "live_demo_url": null,
+        "clone_url": "https://github.com/asad-ali-sajjad/fittrack-app.git",
+        "has_pages": false,
+        "docs_url": "https://github.com/asad-ali-sajjad/fittrack-app#readme"
+      },
+      "overview": {
+        "tagline": "",
+        "description": "",
+        "highlights": [],
+        "problem_solved": "",
+        "target_users": ""
+      },
+      "tech_stack": {
+        "primary_language": "Java",
+        "language_breakdown": {
+          "Java": {
+            "bytes": 49119,
+            "pct": 100.0
+          }
+        },
+        "frameworks_and_libraries": [],
+        "languages": [
+          "Java"
+        ],
+        "databases_and_storage": [],
+        "apis_and_services": [],
+        "tools_and_deployment": [
+          "Git"
+        ]
+      },
+      "key_features": [],
+      "architecture": {
+        "pattern": "",
+        "folder_structure": [],
+        "entry_points": [],
+        "database_models_or_schema": []
+      },
+      "setup_and_usage": {
+        "prerequisites": [],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/fittrack-app.git"
+        ],
+        "run_commands": []
+      },
+      "github_metadata": {
+        "github_id": 1260620808,
+        "node_id": "R_kgDOSyOMCA",
+        "full_name": "asad-ali-sajjad/fittrack-app",
+        "aliases": [],
+        "default_branch": "main",
+        "topics": [],
+        "stars": 0,
+        "forks": 0,
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 109,
+        "license": null,
+        "latest_release": null,
+        "created_at": "2026-06-05",
+        "last_updated": "2026-06-11"
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [],
+        "resume_bullets": []
+      },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 178,
+        "days_since_push": 171,
+        "status": "maintained"
+      }
+    },
+    {
+      "name": "git-guide",
+      "status": "completed",
+      "is_pinned": false,
+      "portfolio": {
+        "featured": false,
+        "order": 99,
+        "badge": "Project",
+        "category": "web",
+        "language": "Markdown",
+        "langColor": "#083fa1",
+        "tags": [],
+        "highlights": []
+      },
+      "full_name": "asad-ali-sajjad/git-guide",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "Developer Documentation / Reference Guide / Version Control",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/git-guide",
+        "live_demo_url": null,
+        "docs_url": "https://github.com/asad-ali-sajjad/git-guide#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/git-guide.git",
+        "has_pages": false
+      },
+      "overview": {
+        "tagline": "A practical, example-driven Git & GitHub commands reference guide to make version control straightforward.",
+        "description": "A comprehensive Markdown documentation repository covering essential Git commands, syntax, real-world usage scenarios, version-control best practices, and a quick-reference cheat sheet for solo and collaborative software development.",
+        "problem_solved": "Reduces version-control friction and command lookup overhead by organizing everyday, branching, and history-recovery Git workflows with clear explanations and practical examples.",
+        "target_users": "Developers, Computer Science students, and engineering teams learning or referencing Git and GitHub workflows.",
+        "highlights": []
+      },
+      "tech_stack": {
+        "primary_language": "Markdown",
+        "languages": [
+          "Markdown"
+        ],
+        "frameworks_and_libraries": [],
+        "databases_and_storage": [],
+        "apis_and_services": [
+          "GitHub"
+        ],
+        "tools_and_deployment": [
+          "Git",
+          "GitHub",
+          "CLI / Bash / PowerShell"
+        ],
+        "language_breakdown": {}
+      },
+      "key_features": [
+        "Structured 14-part command reference covering setup (git config), initialization (git init, git clone), status/staging/commits (git status, git add, git commit), and history inspection (git log)",
+        "Branching and remote collaboration workflows detailing git branch, git checkout, git merge, git remote, git push, git pull, and git fetch",
+        "History recovery, stashing, and diffing guides covering git reset (--soft/--hard), git revert, git stash, git diff, git tag, and full repository history resets",
+        "Consistent per-command format featuring Purpose, Usage syntax, concrete CLI Examples, and 'When to Use' real-world scenarios",
+        "Actionable version-control Best Practices checklist and a consolidated Quick Reference cheat-sheet table"
+      ],
+      "architecture": {
+        "pattern": "Structured Markdown Knowledge Base & CLI Reference Repository",
+        "folder_structure": [
+          "README.md (Comprehensive 14-section Git commands guide, best practices, and quick-reference table)",
+          "Git&Github.md (Comprehensive Git & GitHub reference guide)"
+        ],
+        "entry_points": [
+          "README.md",
+          "Git&Github.md"
+        ],
+        "database_models_or_schema": []
+      },
+      "setup_and_usage": {
+        "prerequisites": [
+          "Git CLI installed locally",
+          "Any Markdown viewer or web browser"
+        ],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/git-guide.git"
+        ],
+        "run_commands": [
+          "Read README.md or Git&Github.md directly on GitHub or in any Markdown editor"
+        ]
+      },
+      "github_metadata": {
+        "default_branch": "main",
+        "topics": [],
+        "license": null,
+        "stars": 0,
+        "forks": 0,
+        "commits_count": 2,
+        "latest_version": null,
+        "last_updated": "2025-08-02",
+        "github_id": 1029631361,
+        "aliases": [],
+        "node_id": "R_kgDOPV7tgQ",
+        "full_name": "asad-ali-sajjad/git-guide",
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 7,
+        "created_at": "2025-07-31",
+        "latest_release": null
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [
+          "Distilled 14 core version-control workflows—from basic staging and branching to safe commit reverts, stashing, and full repository history resets—into an accessible, scenario-backed reference guide"
+        ],
+        "resume_bullets": [
+          "Authored a comprehensive Git & GitHub developer reference guide covering 14 core version-control workflows, branching strategies, history-recovery commands, and team collaboration best practices."
+        ]
+      },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 487,
+        "days_since_push": 484,
+        "status": "dormant"
+      }
+    },
+    {
+      "name": "recipe-app",
+      "status": "completed",
+      "is_pinned": false,
       "portfolio": {
         "featured": false,
         "order": 99,
@@ -2292,27 +2405,157 @@
         "language": "JavaScript",
         "langColor": "#f1e05a",
         "tags": [
-          "Vanilla JavaScript (ES6+)",
-          "Bootstrap (Minimal layout helpers)"
+          "Vanilla JavaScript (ES6+)"
         ],
         "highlights": []
+      },
+      "full_name": "asad-ali-sajjad/recipe-app",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "Frontend Web Application / Food & Lifestyle",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/recipe-app",
+        "live_demo_url": "https://asad-ali-sajjad.github.io/recipe-app/",
+        "docs_url": "https://github.com/asad-ali-sajjad/recipe-app#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/recipe-app.git",
+        "has_pages": true
+      },
+      "overview": {
+        "tagline": "A clean, responsive web application for finding and exploring recipes with smooth animations and detailed views.",
+        "description": "A responsive frontend web application built with HTML5, CSS3, and ES6+ JavaScript that integrates with TheMealDB API to let users search recipes by keyword, browse animated recipe cards, and inspect ingredients and cooking instructions in a modal.",
+        "problem_solved": "Simplifies recipe discovery and meal preparation by providing instant keyword search, clean visual cards, and structured ingredient and instruction breakdowns without requiring user accounts or page reloads.",
+        "target_users": "Home cooks, food enthusiasts, and anyone looking for quick recipe ideas and step-by-step cooking instructions.",
+        "highlights": []
+      },
+      "tech_stack": {
+        "primary_language": "JavaScript",
+        "languages": [
+          "JavaScript",
+          "HTML5",
+          "CSS3"
+        ],
+        "frameworks_and_libraries": [
+          "Vanilla JavaScript (ES6+)"
+        ],
+        "databases_and_storage": [],
+        "apis_and_services": [
+          "TheMealDB API",
+          "GitHub Pages"
+        ],
+        "tools_and_deployment": [
+          "GitHub Pages",
+          "Live Server",
+          "Git"
+        ],
+        "language_breakdown": {
+          "CSS": {
+            "bytes": 4760,
+            "pct": 38.2
+          },
+          "JavaScript": {
+            "bytes": 4687,
+            "pct": 37.6
+          },
+          "HTML": {
+            "bytes": 3009,
+            "pct": 24.2
+          }
+        }
+      },
+      "key_features": [
+        "Keyword-based recipe search powered by asynchronous integration with TheMealDB API",
+        "Responsive grid of styled recipe cards with smooth CSS hover effects and animations",
+        "Interactive Recipe Details Modal dynamically displaying full ingredient lists, measurements, and step-by-step preparation instructions",
+        "Custom loading animation providing visual feedback during asynchronous API fetch states",
+        "Responsive design optimized across mobile, tablet, and desktop screen sizes"
+      ],
+      "architecture": {
+        "pattern": "Client-Side Single-Page Frontend Application (Vanilla HTML5/CSS3/ES6+ JavaScript consuming external REST API)",
+        "folder_structure": [
+          "index.html (Main application markup, search bar, recipe card grid, and modal container)",
+          "style.css (Responsive layout rules, card hover animations, custom loader styles, and modal styling)",
+          "script.js (ES6+ fetch logic for TheMealDB API, dynamic DOM rendering, search handling, and modal controls)",
+          "images/ (Application screenshots used in documentation)",
+          "README.md (Project overview, live demo link, and local setup instructions)"
+        ],
+        "entry_points": [
+          "index.html",
+          "script.js"
+        ],
+        "database_models_or_schema": [
+          "External REST JSON payload from TheMealDB API (meals objects containing strMeal, strMealThumb, strInstructions, strIngredient1..20, strMeasure1..20)"
+        ]
+      },
+      "setup_and_usage": {
+        "prerequisites": [
+          "Any modern web browser (optional: local HTTP server such as VS Code Live Server)"
+        ],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/recipe-app.git",
+          "cd recipe-app"
+        ],
+        "run_commands": [
+          "Open index.html directly in a web browser or serve locally using live-server"
+        ]
+      },
+      "github_metadata": {
+        "default_branch": "main",
+        "topics": [],
+        "license": null,
+        "stars": 0,
+        "forks": 0,
+        "commits_count": 8,
+        "latest_version": null,
+        "last_updated": "2025-08-03",
+        "github_id": 994891340,
+        "aliases": [],
+        "node_id": "R_kgDOO0zWTA",
+        "full_name": "asad-ali-sajjad/recipe-app",
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 719,
+        "created_at": "2025-06-02",
+        "latest_release": null
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [
+          "Handled asynchronous REST API requests and dynamic DOM rendering with custom loading states and interactive modal overlays",
+          "Normalized dynamic ingredient and measurement fields from TheMealDB JSON responses into clean, readable recipe detail views"
+        ],
+        "resume_bullets": [
+          "Built and deployed a responsive Recipe Finder web application using HTML5, CSS3, and ES6+ JavaScript integrated with TheMealDB REST API on GitHub Pages.",
+          "Implemented real-time keyword search, custom API loading animations, smooth CSS card transitions, and dynamic recipe detail modals displaying ingredients and cooking instructions."
+        ]
       },
       "lifecycle": {
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 536,
-        "days_since_push": 520,
+        "age_days": 546,
+        "days_since_push": 483,
         "status": "dormant"
       }
     },
     {
       "name": "todo-app",
+      "status": "completed",
+      "is_pinned": false,
+      "portfolio": {
+        "featured": false,
+        "order": 99,
+        "badge": "Project",
+        "category": "web",
+        "language": "JavaScript",
+        "langColor": "#f1e05a",
+        "tags": [
+          "Vanilla JavaScript"
+        ],
+        "highlights": []
+      },
       "full_name": "asad-ali-sajjad/todo-app",
       "owner": "asad-ali-sajjad",
       "visibility": "public",
-      "is_pinned": false,
-      "status": "completed",
       "category": "Frontend Web Application / Productivity & Task Management",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/todo-app",
@@ -2429,6 +2672,19 @@
           "Implemented single-click inline task editing, visual completion state toggles, smooth UI animations, and fluid responsive scaling across 320px to 4K viewports."
         ]
       },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 556,
+        "days_since_push": 544,
+        "status": "dormant"
+      }
+    },
+    {
+      "name": "weather-app-vanilla-js",
+      "status": "completed",
+      "is_pinned": false,
       "portfolio": {
         "featured": false,
         "order": 99,
@@ -2441,110 +2697,98 @@
         ],
         "highlights": []
       },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 553,
-        "days_since_push": 541,
-        "status": "dormant"
-      }
-    },
-    {
-      "name": "asad-ali-sajjad.github.io",
-      "full_name": "asad-ali-sajjad/asad-ali-sajjad.github.io",
+      "full_name": "asad-ali-sajjad/weather-app-vanilla-js",
       "owner": "asad-ali-sajjad",
       "visibility": "public",
-      "is_pinned": false,
-      "status": "active",
-      "category": "Personal Portfolio / Frontend Web Application",
+      "category": "Frontend Web Application / Utilities & Weather",
       "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
-        "live_demo_url": "https://asad-ali-sajjad.me/",
-        "docs_url": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io#readme",
-        "clone_url": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io.git",
+        "repo_url": "https://github.com/asad-ali-sajjad/weather-app-vanilla-js",
+        "live_demo_url": "https://asad-ali-sajjad.github.io/weather-app-vanilla-js/",
+        "docs_url": "https://github.com/asad-ali-sajjad/weather-app-vanilla-js#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/weather-app-vanilla-js.git",
         "has_pages": true
       },
       "overview": {
-        "tagline": "Personal developer portfolio website showcasing full-stack web, AI/ML, and database projects.",
-        "description": "A responsive personal developer portfolio website built with HTML5, Tailwind CSS (CDN), and Vanilla JavaScript, hosted on GitHub Pages with automated HTTPS and a custom domain (asad-ali-sajjad.me) to showcase 8 flagship projects across AI/ML, full-stack web, C++, and SQL.",
-        "problem_solved": "Centralizes flagship engineering projects across multiple technical domains into an interactive, filterable portfolio hub with one-click contact actions and direct GitHub source links.",
-        "target_users": "Recruiters, hiring managers, technical collaborators, and freelance clients.",
+        "tagline": "A responsive weather application built with HTML, CSS, and JavaScript featuring real-time, location-based weather data.",
+        "description": "A responsive client-side weather web application built with vanilla HTML5, CSS3, and JavaScript that integrates with the OpenWeather API to fetch and display real-time weather conditions for searched locations with weather-appropriate imagery.",
+        "problem_solved": "Provides instant, accessible real-time weather lookups by city or location name through a lightweight, zero-dependency browser interface.",
+        "target_users": "Everyday users, travelers, and commuters checking real-time local or global weather conditions.",
         "highlights": []
       },
       "tech_stack": {
-        "primary_language": "HTML",
+        "primary_language": "JavaScript",
         "languages": [
-          "HTML5",
           "JavaScript",
+          "HTML5",
           "CSS3"
         ],
         "frameworks_and_libraries": [
-          "Tailwind CSS (CDN)",
           "Vanilla JavaScript"
         ],
         "databases_and_storage": [],
         "apis_and_services": [
-          "GitHub Pages",
-          "Namecheap Education (Custom DNS/Domain)",
-          "Google Fonts (Inter & JetBrains Mono)",
-          "Browser Clipboard API"
+          "OpenWeather API",
+          "GitHub Pages"
         ],
         "tools_and_deployment": [
-          "GitHub Pages (Automated HTTPS)",
-          "Custom Domain (CNAME)",
+          "GitHub Pages",
           "Git"
         ],
         "language_breakdown": {
-          "HTML": {
-            "bytes": 30112,
-            "pct": 45.8
+          "CSS": {
+            "bytes": 4738,
+            "pct": 45.2
           },
           "JavaScript": {
-            "bytes": 17690,
-            "pct": 26.9
+            "bytes": 3377,
+            "pct": 32.2
           },
-          "Python": {
-            "bytes": 12533,
-            "pct": 19.1
-          },
-          "CSS": {
-            "bytes": 5365,
-            "pct": 8.2
+          "HTML": {
+            "bytes": 2360,
+            "pct": 22.5
           }
         }
       },
       "key_features": [
-        "Modern dark-mode developer UI built with Tailwind CSS, glassmorphism navigation, Inter & JetBrains Mono typography, and a mobile-first responsive layout",
-        "Interactive project category filtering allowing visitors to dynamically filter featured repositories across AI & ML, Full-Stack Web, and C++ & SQL",
-        "Animated role typewriter cycling through core software engineering roles in real time",
-        "Curated showcase of 8 flagship projects (medai-care, plant-disease-diagnostic-system, reviseloop, clinic-appointment-system, bank-management-system, library-management-system-sql, glimpse, business-nexus) with tech-stack tags and direct repository links",
-        "One-click email copy button (imasad789@gmail.com) alongside direct GitHub and portfolio navigation links",
-        "Custom domain deployment (asad-ali-sajjad.me) configured via CNAME on GitHub Pages with automated SSL/HTTPS"
+        "Real-time weather data retrieval powered by asynchronous OpenWeather API integration",
+        "Location-based weather search allowing users to query current conditions via an interactive search bar",
+        "Dynamic UI displaying weather-appropriate imagery matched to current atmospheric conditions",
+        "Responsive layout engineered with vanilla HTML5 and CSS3 across desktop and mobile screen sizes",
+        "Decoupled API configuration module (config.js) separating settings from core fetch and DOM logic (script.js)"
       ],
       "architecture": {
-        "pattern": "Single-File Static Portfolio Web Application (HTML5 + Tailwind CSS CDN + Embedded Vanilla JavaScript)",
+        "pattern": "Client-Side Single-Page Frontend Application (Vanilla HTML5/CSS3/JavaScript consuming OpenWeather REST API)",
         "folder_structure": [
-          "index.html (Complete responsive portfolio markup, Tailwind styling, project cards, interactive category filters, typewriter animation, and clipboard scripts)",
-          "CNAME (Custom domain configuration pointing to asad-ali-sajjad.me)",
-          "README.md (Portfolio documentation, live deployment badges, and featured projects table)"
+          "index.html (Main application markup, location search bar, and weather display container)",
+          "style.css (Responsive layout styling and weather-themed UI presentation)",
+          "config.js (API configuration and OpenWeather endpoint/key settings)",
+          "script.js (Asynchronous OpenWeather API fetch logic, search handling, and dynamic DOM updates)",
+          "images/ (Weather-appropriate UI assets and README screenshots)",
+          "README.md (Project overview, live demo link, and usage instructions)"
         ],
         "entry_points": [
-          "index.html"
+          "index.html",
+          "config.js",
+          "script.js"
         ],
-        "database_models_or_schema": []
+        "database_models_or_schema": [
+          "External REST JSON payload from OpenWeather API (weather conditions, temperature metrics, and location metadata)"
+        ]
       },
       "setup_and_usage": {
         "prerequisites": [
-          "Any modern desktop or mobile web browser"
+          "Any modern web browser",
+          "OpenWeather API key (configured in config.js)"
         ],
-        "env_variables": [],
+        "env_variables": [
+          "OpenWeather API key (configured in config.js)"
+        ],
         "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io.git",
-          "cd asad-ali-sajjad.github.io"
+          "git clone https://github.com/asad-ali-sajjad/weather-app-vanilla-js.git",
+          "cd weather-app-vanilla-js"
         ],
         "run_commands": [
-          "Open index.html directly in a web browser or serve via GitHub Pages"
+          "Open index.html directly in a web browser or deploy statically via GitHub Pages"
         ]
       },
       "github_metadata": {
@@ -2553,244 +2797,265 @@
         "license": null,
         "stars": 0,
         "forks": 0,
-        "commits_count": 4,
+        "commits_count": 5,
         "latest_version": null,
-        "last_updated": "2026-11-27",
-        "github_id": 1468493960,
+        "last_updated": "2025-08-03",
+        "github_id": 979504947,
         "aliases": [],
-        "node_id": "R_kgDOV4dwiA",
-        "full_name": "asad-ali-sajjad/asad-ali-sajjad.github.io",
+        "node_id": "R_kgDOOmIPMw",
+        "full_name": "asad-ali-sajjad/weather-app-vanilla-js",
         "watchers": 0,
         "open_issues": 0,
-        "size_kb": 72,
-        "created_at": "2026-11-23",
+        "size_kb": 5042,
+        "created_at": "2025-05-07",
         "latest_release": null
       },
       "portfolio_highlights": {
         "challenges_solved": [
-          "Delivered a zero-build, single-page developer portfolio featuring dynamic multi-domain project filtering, real-time typewriter animations, and one-click clipboard contact actions",
-          "Configured custom domain routing (asad-ali-sajjad.me) with automated SSL/HTTPS via GitHub Pages and CNAME DNS records"
+          "Integrated asynchronous OpenWeather REST API requests with dynamic DOM updates and condition-matched visual assets",
+          "Separated API configuration (config.js) from UI and fetch logic (script.js) to keep static GitHub Pages deployments modular and maintainable"
         ],
         "resume_bullets": [
-          "Designed and deployed a responsive personal developer portfolio (asad-ali-sajjad.me) using HTML5, Tailwind CSS, and Vanilla JavaScript on GitHub Pages with custom domain SSL/HTTPS.",
-          "Engineered interactive project category filtering (AI & ML, Full-Stack Web, C++ & SQL), glassmorphism navigation, real-time role typewriter animations, and one-click email copy utilities showcasing 8 end-to-end engineering projects."
+          "Built and deployed a responsive Weather Application using vanilla HTML5, CSS3, and JavaScript integrated with the OpenWeather API on GitHub Pages.",
+          "Implemented real-time location search, dynamic weather-matched UI rendering, and modular API configuration (config.js) with zero external runtime dependencies."
         ]
-      },
-      "portfolio": {
-        "featured": false,
-        "order": 99,
-        "badge": "Project",
-        "category": "web",
-        "language": "HTML",
-        "langColor": "#e34c26",
-        "tags": [
-          "Tailwind CSS (CDN)",
-          "Vanilla JavaScript"
-        ],
-        "highlights": []
       },
       "lifecycle": {
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 4,
-        "days_since_push": 0,
-        "status": "active"
-      }
-    },
-    {
-      "name": "fittrack-app",
-      "visibility": "public",
-      "is_pinned": false,
-      "category": "Java",
-      "overview": {
-        "tagline": "",
-        "description": "",
-        "highlights": [],
-        "problem_solved": "",
-        "target_users": ""
-      },
-      "tech_stack": {
-        "primary_language": "Java",
-        "language_breakdown": {
-          "Java": {
-            "bytes": 49119,
-            "pct": 100.0
-          }
-        },
-        "frameworks_and_libraries": [],
-        "languages": [
-          "Java"
-        ],
-        "databases_and_storage": [],
-        "apis_and_services": [],
-        "tools_and_deployment": [
-          "Git"
-        ]
-      },
-      "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/fittrack-app",
-        "live_demo_url": null,
-        "clone_url": "https://github.com/asad-ali-sajjad/fittrack-app.git",
-        "has_pages": false,
-        "docs_url": "https://github.com/asad-ali-sajjad/fittrack-app#readme"
-      },
-      "github_metadata": {
-        "github_id": 1260620808,
-        "node_id": "R_kgDOSyOMCA",
-        "full_name": "asad-ali-sajjad/fittrack-app",
-        "aliases": [],
-        "default_branch": "main",
-        "topics": [],
-        "stars": 0,
-        "forks": 0,
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 109,
-        "license": null,
-        "latest_release": null,
-        "created_at": "2026-06-05",
-        "last_updated": "2026-06-11"
-      },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 175,
-        "days_since_push": 169,
-        "status": "maintained"
-      },
-      "portfolio": {
-        "featured": false,
-        "order": 99,
-        "badge": "Project",
-        "category": "web",
-        "language": "Java",
-        "langColor": "#b07219",
-        "tags": [],
-        "highlights": []
-      },
-      "full_name": "asad-ali-sajjad/fittrack-app",
-      "owner": "asad-ali-sajjad",
-      "status": "wip",
-      "key_features": [],
-      "architecture": {
-        "pattern": "",
-        "folder_structure": [],
-        "entry_points": [],
-        "database_models_or_schema": []
-      },
-      "setup_and_usage": {
-        "prerequisites": [],
-        "env_variables": [],
-        "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/fittrack-app.git"
-        ],
-        "run_commands": []
-      },
-      "portfolio_highlights": {
-        "challenges_solved": [],
-        "resume_bullets": []
+        "age_days": 572,
+        "days_since_push": 484,
+        "status": "dormant"
       }
     }
   ],
   "sync_history": [
     {
-      "date": "2026-11-27",
+      "timestamp": "2026-11-30T23:14:43+05:00",
+      "date": "2026-11-30",
+      "time": "23:14:43",
+      "day": "Monday",
+      "status": "success",
       "mode": "deep",
       "auth": "GITHUB_TOKEN",
-      "tracked_repos": 17,
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 25.06,
+      "api_calls": 38,
+      "api_retries": 0,
+      "rate_limit_remaining": 4977,
+      "tracked_repos": 18,
+      "featured_repos": 10,
+      "active_repos": 5,
       "total_stars": 0,
       "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
       "added": [],
-      "renamed": []
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
     },
     {
-      "date": "2026-11-27",
+      "timestamp": "2026-11-30T23:14:02+05:00",
+      "date": "2026-11-30",
+      "time": "23:14:02",
+      "day": "Monday",
+      "status": "offline",
       "mode": "offline",
       "auth": "offline",
-      "tracked_repos": 17,
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.07,
+      "api_calls": 0,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 18,
+      "featured_repos": 10,
+      "active_repos": 5,
       "total_stars": 0,
       "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
       "added": [],
-      "renamed": []
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
     },
     {
-      "date": "2026-11-27",
-      "mode": "offline",
-      "auth": "offline",
-      "tracked_repos": 17,
-      "total_stars": 0,
-      "star_delta": 0,
-      "added": [],
-      "renamed": []
-    },
-    {
-      "date": "2026-11-27",
-      "mode": "offline",
-      "auth": "offline",
-      "tracked_repos": 17,
-      "total_stars": 0,
-      "star_delta": 0,
-      "added": [],
-      "renamed": []
-    },
-    {
-      "date": "2026-11-27",
-      "mode": "offline",
-      "auth": "offline",
-      "tracked_repos": 17,
-      "total_stars": 0,
-      "star_delta": 0,
-      "added": [],
-      "renamed": []
-    },
-    {
-      "date": "2026-11-27",
-      "mode": "offline",
-      "auth": "GITHUB_TOKEN",
-      "tracked_repos": 17,
-      "total_stars": 0,
-      "star_delta": 0,
-      "added": [],
-      "renamed": []
-    },
-    {
-      "date": "2026-11-27",
-      "mode": "offline",
-      "auth": "GITHUB_TOKEN",
-      "tracked_repos": 17,
-      "total_stars": 0,
-      "star_delta": 0,
-      "added": [],
-      "renamed": []
-    },
-    {
-      "date": "2026-11-27",
-      "mode": "offline",
-      "tracked_repos": 17,
-      "total_stars": 0,
-      "star_delta": 0,
-      "added": [],
-      "renamed": []
-    },
-    {
-      "date": "2026-11-27",
-      "mode": "offline",
-      "tracked_repos": 17,
-      "total_stars": 0,
-      "star_delta": 0,
-      "added": [],
-      "renamed": []
-    },
-    {
-      "date": "2026-11-27",
+      "timestamp": "2026-11-30T23:06:21+05:00",
+      "date": "2026-11-30",
+      "time": "23:06:21",
+      "day": "Monday",
+      "status": "partial",
       "mode": "standard",
-      "tracked_repos": 17,
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 67.52,
+      "api_calls": 13,
+      "rate_limit_remaining": 4995,
+      "tracked_repos": 18,
+      "featured_repos": 10,
+      "active_repos": 5,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": [
+        "Deep enrichment paused at docs: <urlopen error _ssl.c:1063: The handshake operation timed out>"
+      ]
+    },
+    {
+      "timestamp": "2026-11-30T22:55:20+05:00",
+      "date": "2026-11-30",
+      "time": "22:55:20",
+      "day": "Monday",
+      "status": "success",
+      "mode": "deep",
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 37.37,
+      "api_calls": 38,
+      "rate_limit_remaining": 4964,
+      "tracked_repos": 18,
+      "featured_repos": 0,
+      "active_repos": 5,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-11-30T22:05:30+05:00",
+      "date": "2026-11-30",
+      "time": "22:05:30",
+      "day": "Monday",
+      "status": "success",
+      "mode": "deep",
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 34.38,
+      "api_calls": 38,
+      "rate_limit_remaining": 4982,
+      "tracked_repos": 18,
+      "featured_repos": 10,
+      "active_repos": 5,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-11-30T21:48:01+05:00",
+      "date": "2026-11-30",
+      "time": "21:48:01",
+      "day": "Monday",
+      "status": "success",
+      "mode": "deep",
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 56.1,
+      "api_calls": 38,
+      "rate_limit_remaining": 4929,
+      "tracked_repos": 18,
+      "active_repos": 5,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-11-30T21:20:10+05:00",
+      "date": "2026-11-30",
+      "time": "21:20:10",
+      "day": "Monday",
+      "status": "success",
+      "mode": "deep",
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 29.95,
+      "api_calls": 38,
+      "rate_limit_remaining": 4947,
+      "tracked_repos": 18,
+      "active_repos": 5,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "date": "2026-11-30",
+      "mode": "deep",
+      "auth": "GITHUB_TOKEN",
+      "tracked_repos": 18,
+      "total_stars": 0,
+      "star_delta": 0,
+      "added": [
+        "json-reader"
+      ],
+      "renamed": []
+    },
+    {
+      "date": "2026-11-30",
+      "mode": "deep",
+      "auth": "GITHUB_TOKEN",
+      "tracked_repos": 18,
       "total_stars": 0,
       "star_delta": 0,
       "added": [],
+      "renamed": []
+    },
+    {
+      "date": "2026-11-29",
+      "mode": "deep",
+      "auth": "GITHUB_TOKEN",
+      "tracked_repos": 18,
+      "total_stars": 0,
+      "star_delta": 0,
+      "added": [
+        "json-reader"
+      ],
       "renamed": []
     }
-  ]
+  ],
+  "last_synced_at": "2026-11-30T23:14:43+05:00"
 }

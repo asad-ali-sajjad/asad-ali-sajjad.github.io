@@ -1,0 +1,267 @@
+{
+  "_comment": "Single source of truth for portfolio curation. Edit this file and run `python scripts/sync_github.py --offline` (or online) to sync.",
+  "summary": {
+    "last_updated": "2026-11-30T23:14:43+05:00",
+    "total_repos": 18,
+    "featured_count": 10,
+    "completed_count": 11,
+    "total_stars": 0,
+    "total_forks": 0,
+    "by_category": {
+      "ai": 2,
+      "web": 13,
+      "systems": 3
+    },
+    "by_activity": {
+      "active": 5,
+      "maintained": 2,
+      "dormant": 11
+    }
+  },
+  "featured_order": [
+    "mediai-care",
+    "plant-disease-diagnostic-system",
+    "reviseloop",
+    "clinic-appointment-system",
+    "bank-management-system",
+    "json-reader",
+    "library-management-system-sql",
+    "glimpse",
+    "business-nexus-frontend",
+    "business-nexus-backend"
+  ],
+  "profile": {
+    "email": "imasad789@gmail.com",
+    "roles": [
+      "Full-Stack Web Developer",
+      "AI & Machine Learning Builder",
+      "C++ & Database Engineer",
+      "Open-Source Problem Solver"
+    ]
+  },
+  "aliases": {
+    "cs-mcq-hub": "reviseloop"
+  },
+  "repositories": {
+    "mediai-care": {
+      "status": "active",
+      "is_pinned": true,
+      "badge": "Pinned",
+      "category": "AI",
+      "language": "TypeScript",
+      "tags": [
+        "Next.js 15 (App Router)",
+        "React (Server Components & Server Actions)",
+        "Tailwind CSS",
+        "Prisma 6"
+      ],
+      "live_demo_url": "https://mediai-care-gamma.vercel.app"
+    },
+    "plant-disease-diagnostic-system": {
+      "status": "completed",
+      "is_pinned": true,
+      "badge": "Pinned",
+      "category": "ai",
+      "language": "Jupyter Notebook",
+      "tags": [
+        "PyTorch",
+        "Streamlit",
+        "Deep Learning",
+        "Computer Vision"
+      ],
+      "live_demo_url": "https://florascan-ai.vercel.app"
+    },
+    "reviseloop": {
+      "status": "active",
+      "is_pinned": false,
+      "badge": "Featured",
+      "category": "web",
+      "language": "HTML / JS",
+      "tags": [
+        "Computer Science",
+        "Interactive Quiz",
+        "Study Guide"
+      ],
+      "live_demo_url": "http://asad-ali-sajjad.me/reviseloop/"
+    },
+    "clinic-appointment-system": {
+      "status": "completed",
+      "is_pinned": true,
+      "badge": "Pinned",
+      "category": "web",
+      "language": "PHP",
+      "tags": [
+        "PHP",
+        "MySQL",
+        "Healthcare",
+        "Booking"
+      ],
+      "live_demo_url": null
+    },
+    "bank-management-system": {
+      "status": "completed",
+      "is_pinned": true,
+      "badge": "Pinned",
+      "category": "systems",
+      "language": "C++",
+      "tags": [
+        "C++",
+        "Data Structures",
+        "CLI",
+        "RBAC"
+      ],
+      "live_demo_url": null
+    },
+    "json-reader": {
+      "status": "wip",
+      "is_pinned": false,
+      "badge": "Project",
+      "category": "systems",
+      "language": "JavaScript",
+      "tags": [
+        "data-visualization",
+        "developer-tools",
+        "github-pages",
+        "json"
+      ],
+      "live_demo_url": "http://asad-ali-sajjad.me/json-reader/"
+    },
+    "library-management-system-sql": {
+      "status": "completed",
+      "is_pinned": true,
+      "badge": "Pinned",
+      "category": "systems",
+      "language": "TSQL",
+      "tags": [
+        "MS SQL Server",
+        "T-SQL",
+        "Triggers",
+        "Stored Procedures"
+      ],
+      "live_demo_url": null
+    },
+    "glimpse": {
+      "status": "wip",
+      "is_pinned": false,
+      "badge": "Full-Stack",
+      "category": "web",
+      "language": "JavaScript",
+      "tags": [
+        "Next.js",
+        "Supabase",
+        "Social App"
+      ],
+      "live_demo_url": "https://glimpse-tawny.vercel.app"
+    },
+    "business-nexus-frontend": {
+      "status": "completed",
+      "is_pinned": false,
+      "badge": "Full-Stack",
+      "category": "web",
+      "language": "JavaScript",
+      "tags": [
+        "Frontend",
+        "Dashboards",
+        "Real-Time Chat"
+      ],
+      "live_demo_url": "https://business-nexus-phi.vercel.app"
+    },
+    "business-nexus-backend": {
+      "status": "active",
+      "is_pinned": false,
+      "badge": "Backend API",
+      "category": "web",
+      "language": "JavaScript",
+      "tags": [
+        "Express.js",
+        "MongoDB",
+        "REST API"
+      ],
+      "live_demo_url": null
+    },
+    "asad-ali-sajjad.github.io": {
+      "status": "active",
+      "is_pinned": false,
+      "badge": "Project",
+      "category": "web",
+      "language": "HTML",
+      "tags": [
+        "Tailwind CSS (CDN)",
+        "Vanilla JavaScript"
+      ],
+      "live_demo_url": "https://asad-ali-sajjad.me/"
+    },
+    "docs": {
+      "status": "completed",
+      "is_pinned": false,
+      "badge": "Project",
+      "category": "web",
+      "language": "Markdown",
+      "tags": [],
+      "live_demo_url": null
+    },
+    "ecommerce-frontend-design": {
+      "status": "completed",
+      "is_pinned": false,
+      "badge": "Project",
+      "category": "web",
+      "language": "JavaScript",
+      "tags": [
+        "Vanilla JavaScript (ES6+)",
+        "Bootstrap (Minimal layout helpers)"
+      ],
+      "live_demo_url": "https://asad-ali-sajjad.github.io/ecommerce-frontend-design/"
+    },
+    "fittrack-app": {
+      "status": "wip",
+      "is_pinned": false,
+      "badge": "Project",
+      "category": "web",
+      "language": "Java",
+      "tags": [],
+      "live_demo_url": null
+    },
+    "git-guide": {
+      "status": "completed",
+      "is_pinned": false,
+      "badge": "Project",
+      "category": "web",
+      "language": "Markdown",
+      "tags": [],
+      "live_demo_url": null
+    },
+    "recipe-app": {
+      "status": "completed",
+      "is_pinned": false,
+      "badge": "Project",
+      "category": "web",
+      "language": "JavaScript",
+      "tags": [
+        "Vanilla JavaScript (ES6+)"
+      ],
+      "live_demo_url": "https://asad-ali-sajjad.github.io/recipe-app/"
+    },
+    "todo-app": {
+      "status": "completed",
+      "is_pinned": false,
+      "badge": "Project",
+      "category": "web",
+      "language": "JavaScript",
+      "tags": [
+        "Vanilla JavaScript"
+      ],
+      "live_demo_url": "https://asad-ali-sajjad.github.io/todo-app/"
+    },
+    "weather-app-vanilla-js": {
+      "status": "completed",
+      "is_pinned": false,
+      "badge": "Project",
+      "category": "web",
+      "language": "JavaScript",
+      "tags": [
+        "Vanilla JavaScript"
+      ],
+      "live_demo_url": "https://asad-ali-sajjad.github.io/weather-app-vanilla-js/"
+    }
+  }
+}

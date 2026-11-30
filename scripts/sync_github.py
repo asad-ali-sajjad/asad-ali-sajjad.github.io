@@ -1,26 +1,40 @@
 import argparse
 import json
 import os
+import socket
+import ssl
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 USERNAME = "asad-ali-sajjad"
-SCHEMA_VERSION = "2.1.0"
+SCHEMA_VERSION = "2.2.0"
 
 MASTER_FILE = ROOT_DIR / "data" / "github-profile.json"
+CONFIG_FILE = ROOT_DIR / "data" / "portfolio-config.json"
 INDIVIDUAL_DIR = ROOT_DIR / "data" / "individual-repos"
 PORTFOLIO_JS_OUT = ROOT_DIR / "js" / "data" / "portfolio-data.js"
 
-# Map old repository slugs -> new slugs so renames self-heal automatically
-REPO_ALIASES = {
+# Reuse a single SSL context so Windows certificate stores aren't reloaded per request
+SHARED_SSL_CONTEXT = ssl.create_default_context()
+
+# Fallback aliases used when bootstrapping portfolio-config.json
+DEFAULT_REPO_ALIASES = {
     "cs-mcq-hub": "reviseloop",
 }
+
+DEFAULT_ROLES = [
+    "Full-Stack Web Developer",
+    "AI & Machine Learning Builder",
+    "C++ & Database Engineer",
+    "Open-Source Problem Solver",
+]
 
 LANG_COLORS = {
     "TypeScript": "#3178c6",
@@ -122,6 +136,14 @@ DEFAULT_PORTFOLIO_PRESETS = {
     },
 }
 
+# Lightweight session telemetry for GitHub API calls and rate-limit headers
+API_METRICS = {
+    "calls": 0,
+    "retries": 0,
+    "rate_limit_remaining": None,
+    "rate_limit_limit": None,
+}
+
 
 class RateLimitError(Exception):
     def __init__(self, reset_time: str | None = None):
@@ -186,20 +208,64 @@ def format_reset_timestamp(reset_header: str | None) -> str | None:
     return dt.strftime("%I:%M:%S %p")
 
 
-def fetch_json(url: str, token: str, allow_not_found: bool = False):
-    req = urllib.request.Request(url, headers=build_headers(token))
-    try:
-        with urllib.request.urlopen(req, timeout=15) as response:
-            return json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as err:
-        if allow_not_found and err.code == 404:
-            return None
-        if err.code in (403, 429):
-            remaining = err.headers.get("X-RateLimit-Remaining", "")
-            if remaining == "0" or "rate limit" in str(err.reason).lower():
-                reset_str = format_reset_timestamp(err.headers.get("X-RateLimit-Reset"))
-                raise RateLimitError(reset_str) from err
-        raise
+def fetch_json(url: str, token: str, allow_not_found: bool = False, retries: int = 2):
+    """Fetch JSON from GitHub API using a shared SSL context and automatic transient retries."""
+    last_err = None
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(url, headers=build_headers(token))
+        API_METRICS["calls"] += 1
+        try:
+            with urllib.request.urlopen(req, timeout=20, context=SHARED_SSL_CONTEXT) as response:
+                rem = response.headers.get("X-RateLimit-Remaining")
+                lim = response.headers.get("X-RateLimit-Limit")
+                if rem and rem.isdigit():
+                    API_METRICS["rate_limit_remaining"] = int(rem)
+                if lim and lim.isdigit():
+                    API_METRICS["rate_limit_limit"] = int(lim)
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            rem = err.headers.get("X-RateLimit-Remaining", "")
+            if rem.isdigit():
+                API_METRICS["rate_limit_remaining"] = int(rem)
+            if allow_not_found and err.code == 404:
+                return None
+            if err.code in (403, 429):
+                if rem == "0" or "rate limit" in str(err.reason).lower():
+                    reset_str = format_reset_timestamp(err.headers.get("X-RateLimit-Reset"))
+                    raise RateLimitError(reset_str) from err
+            if err.code in (500, 502, 503, 504) and attempt < retries:
+                last_err = err
+                API_METRICS["retries"] += 1
+                time.sleep(0.8 * (attempt + 1))
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, ssl.SSLError) as err:
+            last_err = err
+            if attempt < retries:
+                API_METRICS["retries"] += 1
+                time.sleep(0.8 * (attempt + 1))
+                continue
+            raise last_err
+
+
+def write_json_atomic(path: Path, payload: dict):
+    """Write JSON atomically via a temporary file to prevent corruption on interruption."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(path.suffix + ".tmp")
+    with open(tmp_path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    os.replace(tmp_path, path)
+
+
+def format_file_size(path: Path) -> str:
+    """Return human-readable KB/MB size for a file."""
+    if not path.is_file():
+        return "0 KB"
+    size_bytes = path.stat().st_size
+    if size_bytes < 1024 * 1024:
+        return f"{size_bytes / 1024:.1f} KB"
+    return f"{size_bytes / (1024 * 1024):.2f} MB"
 
 
 def infer_category(repo: dict) -> str:
@@ -354,6 +420,153 @@ def ensure_uniform_repo_schema(repo: dict) -> dict:
     return repo
 
 
+def reorder_repo_keys(repo: dict) -> dict:
+    """Place identity & portfolio controls at the very top of each repo object for easy reading."""
+    priority_keys = [
+        "name",
+        "status",
+        "is_pinned",
+        "portfolio",
+        "full_name",
+        "owner",
+        "visibility",
+        "category",
+        "links",
+        "overview",
+        "tech_stack",
+        "key_features",
+        "architecture",
+        "setup_and_usage",
+        "github_metadata",
+        "portfolio_highlights",
+        "lifecycle",
+    ]
+    ordered = {}
+    for k in priority_keys:
+        if k in repo:
+            ordered[k] = repo[k]
+    for k, v in repo.items():
+        if k not in ordered:
+            ordered[k] = v
+    return ordered
+
+
+def make_repo_config_entry(repo: dict) -> dict:
+    """Extract compact control fields for a single repository (featured & order live in featured_order)."""
+    p = repo.get("portfolio", {})
+    primary_lang = repo.get("tech_stack", {}).get("primary_language") or "JavaScript"
+    return {
+        "status": repo.get("status", "wip"),
+        "is_pinned": bool(repo.get("is_pinned", False)),
+        "badge": p.get("badge") or ("Pinned" if repo.get("is_pinned") else "Project"),
+        "category": p.get("category") or infer_category(repo),
+        "language": p.get("language") or primary_lang,
+        "tags": p.get("tags", []),
+        "live_demo_url": repo.get("links", {}).get("live_demo_url"),
+    }
+
+
+def load_or_bootstrap_config(profile_data: dict) -> tuple[dict, bool]:
+    """Load portfolio-config.json or bootstrap it from existing github-profile.json."""
+    if CONFIG_FILE.is_file():
+        with open(CONFIG_FILE, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+        cfg.setdefault("summary", {})
+        cfg.setdefault("profile", {})
+        cfg["profile"].setdefault("email", profile_data.get("profile", {}).get("links", {}).get("email", "imasad789@gmail.com"))
+        cfg["profile"].setdefault("roles", profile_data.get("profile", {}).get("roles", DEFAULT_ROLES))
+        cfg.setdefault("aliases", DEFAULT_REPO_ALIASES.copy())
+        cfg.setdefault("featured_order", [])
+        cfg.setdefault("repositories", {})
+
+        # Auto-migrate if featured_order is empty while per-repo blocks still hold featured/order keys
+        if not cfg["featured_order"]:
+            migrated = []
+            for slug, entry in cfg["repositories"].items():
+                if isinstance(entry, dict) and entry.get("featured") is True:
+                    ord_val = entry.get("order") if isinstance(entry.get("order"), int) else 999
+                    migrated.append((ord_val, slug))
+            migrated.sort(key=lambda item: (item[0], item[1]))
+            cfg["featured_order"] = [slug for _, slug in migrated]
+
+        # Strip legacy per-repo featured/order keys so featured_order remains the single source of truth
+        for entry in cfg["repositories"].values():
+            if isinstance(entry, dict):
+                entry.pop("featured", None)
+                entry.pop("order", None)
+
+        return cfg, False
+
+    # Bootstrap config from current master file
+    repos = profile_data.get("repositories", [])
+    featured = [r for r in repos if r.get("portfolio", {}).get("featured") is True]
+    featured.sort(key=lambda r: r.get("portfolio", {}).get("order", 999))
+    featured_order = [r["name"] for r in featured]
+
+    featured_rank = {slug: idx for idx, slug in enumerate(featured_order)}
+    sorted_repos = sorted(
+        repos,
+        key=lambda r: (0, featured_rank[r["name"]]) if r["name"] in featured_rank else (1, r["name"]),
+    )
+
+    repo_controls = {}
+    for r in sorted_repos:
+        ensure_uniform_repo_schema(r)
+        repo_controls[r["name"]] = make_repo_config_entry(r)
+
+    profile = profile_data.get("profile", {})
+    cfg = {
+        "_comment": "Single source of truth for portfolio curation. Reorder `featured_order` or edit repository controls here, then run `python scripts/sync_github.py --offline`.",
+        "summary": {},
+        "featured_order": featured_order,
+        "profile": {
+            "email": profile.get("links", {}).get("email", "imasad789@gmail.com"),
+            "roles": profile.get("roles", DEFAULT_ROLES),
+        },
+        "aliases": DEFAULT_REPO_ALIASES.copy(),
+        "repositories": repo_controls,
+    }
+    return cfg, True
+
+
+def apply_config_to_repo(repo: dict, cfg: dict, featured_rank: dict[str, int]):
+    """Apply portfolio-config.json settings onto a repository record."""
+    name = repo["name"]
+    repo_cfg = cfg["repositories"].get(name)
+    if repo_cfg is None:
+        repo_cfg = make_repo_config_entry(repo)
+        cfg["repositories"][name] = repo_cfg
+
+    if "status" in repo_cfg and repo_cfg["status"]:
+        repo["status"] = repo_cfg["status"]
+
+    if "is_pinned" in repo_cfg:
+        repo["is_pinned"] = bool(repo_cfg["is_pinned"])
+
+    if "live_demo_url" in repo_cfg and repo_cfg["live_demo_url"] is not None:
+        repo.setdefault("links", {})["live_demo_url"] = repo_cfg["live_demo_url"] or None
+
+    p = repo.setdefault("portfolio", {})
+    is_featured = name in featured_rank
+    p["featured"] = is_featured
+    p["order"] = featured_rank[name] + 1 if is_featured else 99
+
+    if repo.get("is_pinned"):
+        p["badge"] = "Pinned"
+    elif repo_cfg.get("badge"):
+        p["badge"] = repo_cfg["badge"]
+
+    if repo_cfg.get("category"):
+        p["category"] = repo_cfg["category"]
+
+    display_lang = repo_cfg.get("language") or repo.get("tech_stack", {}).get("primary_language") or "JavaScript"
+    p["language"] = display_lang
+    p["langColor"] = LANG_COLORS.get(display_lang, p.get("langColor", "#38bdf8"))
+
+    if "tags" in repo_cfg and isinstance(repo_cfg["tags"], list):
+        p["tags"] = repo_cfg["tags"]
+
+
 def build_new_repo_record(live: dict) -> dict:
     name = live["name"]
     primary_lang = live.get("language") or "JavaScript"
@@ -425,7 +638,7 @@ def build_tech_summary(repos: list[dict]) -> dict:
     category_counts = {"ai": 0, "web": 0, "systems": 0}
 
     for repo in repos:
-        p_cat = repo.get("portfolio", {}).get("category") or infer_category(repo)
+        p_cat = (repo.get("portfolio", {}).get("category") or infer_category(repo)).lower()
         if p_cat in category_counts:
             category_counts[p_cat] += 1
 
@@ -469,15 +682,7 @@ def generate_portfolio_js(profile_data: dict, out_path: Path):
     links = profile.get("links", {})
     stats = profile.get("stats", {})
     email = links.get("email", "imasad789@gmail.com")
-    roles = profile.get(
-        "roles",
-        [
-            "Full-Stack Web Developer",
-            "AI & Machine Learning Builder",
-            "C++ & Database Engineer",
-            "Open-Source Problem Solver",
-        ],
-    )
+    roles = profile.get("roles", DEFAULT_ROLES)
 
     repos = profile_data.get("repositories", [])
     featured_repos = [
@@ -502,7 +707,7 @@ def generate_portfolio_js(profile_data: dict, out_path: Path):
         "activeRepos": active_count,
         "totalStars": total_stars,
         "totalForks": total_forks,
-        "lastSynced": profile_data.get("last_synced", date.today().isoformat()),
+        "lastSynced": profile_data.get("last_synced", datetime.now().strftime("%Y-%m-%d")),
     }
 
     tech_summary = build_tech_summary(repos)
@@ -525,7 +730,7 @@ def generate_portfolio_js(profile_data: dict, out_path: Path):
             "aliases": meta.get("aliases", []),
             "badge": badge,
             "projectStatus": repo.get("status", "completed"),
-            "category": p.get("category") or infer_category(repo),
+            "category": (p.get("category") or infer_category(repo)).lower(),
             "language": primary_lang,
             "langColor": lang_color,
             "languageBreakdown": tech.get("language_breakdown", {}),
@@ -554,7 +759,7 @@ def generate_portfolio_js(profile_data: dict, out_path: Path):
             "slug": r["name"],
             "featured": bool(r.get("portfolio", {}).get("featured")),
             "projectStatus": r.get("status", "wip"),
-            "category": r.get("portfolio", {}).get("category") or infer_category(r),
+            "category": (r.get("portfolio", {}).get("category") or infer_category(r)).lower(),
             "language": r.get("tech_stack", {}).get("primary_language"),
             "tagline": r.get("overview", {}).get("tagline", ""),
             "description": r.get("overview", {}).get("description", ""),
@@ -588,27 +793,167 @@ def generate_portfolio_js(profile_data: dict, out_path: Path):
     ]
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text("\n".join(lines), encoding="utf-8")
+    tmp_out = out_path.with_suffix(out_path.suffix + ".tmp")
+    tmp_out.write_text("\n".join(lines), encoding="utf-8")
+    os.replace(tmp_out, out_path)
+
+
+def format_delta(val: int) -> str:
+    if val > 0:
+        return f"+{val}"
+    if val < 0:
+        return str(val)
+    return "0"
+
+
+def build_quota_bar(remaining: int | None, limit: int | None, width: int = 12) -> str:
+    if remaining is None or not limit or limit <= 0:
+        return ""
+    ratio = max(0.0, min(1.0, remaining / limit))
+    filled = round(ratio * width)
+    bar = "█" * filled + "░" * (width - filled)
+    return f"[{bar}] {remaining}/{limit}"
+
+
+def print_repo_table(repos: list[dict], use_color: bool):
+    BOLD    = "\033[1m"  if use_color else ""
+    DIM     = "\033[2m"  if use_color else ""
+    GREEN   = "\033[92m" if use_color else ""
+    YELLOW  = "\033[93m" if use_color else ""
+    CYAN    = "\033[96m" if use_color else ""
+    MAGENTA = "\033[95m" if use_color else ""
+    RESET   = "\033[0m"  if use_color else ""
+
+    print(f"  {BOLD}All Tracked Repositories ({len(repos)} total){RESET}")
+    print(f"  {DIM}{'─' * 76}{RESET}")
+    print(f"  {DIM}{'#':<4} {'Repository':<33} {'Status':<11} {'Badge':<13} {'Cat':<7} {'★':>3}{RESET}")
+    print(f"  {DIM}{'─' * 76}{RESET}")
+
+    for r in repos:
+        p = r.get("portfolio", {})
+        is_feat = p.get("featured") is True
+        order_str = f"{p.get('order', 99):02d}" if is_feat else "--"
+        status = r.get("status", "wip")
+        status_col = GREEN if status == "completed" else YELLOW
+        badge = "Pinned" if r.get("is_pinned") else p.get("badge", "Project")
+        cat = (p.get("category") or "web").lower()
+        stars = r.get("github_metadata", {}).get("stars", 0)
+
+        name_txt = r["name"][:31] + ".." if len(r["name"]) > 33 else r["name"]
+        name_styled = f"{CYAN}{name_txt}{RESET}" if is_feat else f"{DIM}{name_txt}{RESET}"
+        pad = 33 + (len(CYAN) + len(RESET) if is_feat else len(DIM) + len(RESET))
+
+        cat_styled = f"{MAGENTA}{cat:<7}{RESET}" if cat == "ai" else f"{cat:<7}"
+        print(f"  {order_str:<4} {name_styled:<{pad}} {status_col}{status:<11}{RESET} {badge:<13} {cat_styled} {stars:>3}")
+
+    print(f"  {DIM}{'─' * 76}{RESET}")
+
+
+def apply_cli_mutation(cfg: dict, args) -> list[str]:
+    """Apply --set <repo> CLI flags directly into portfolio-config.json."""
+    target = args.set_repo
+    if not target:
+        return []
+
+    target = cfg.get("aliases", {}).get(target, target)
+    repo_cfg = cfg["repositories"].setdefault(
+        target,
+        {
+            "status": "wip",
+            "is_pinned": False,
+            "badge": "Project",
+            "category": "web",
+            "language": None,
+            "tags": [],
+            "live_demo_url": None,
+        },
+    )
+
+    changes = []
+    if args.status:
+        repo_cfg["status"] = args.status
+        changes.append(f"status={args.status}")
+    if args.badge:
+        repo_cfg["badge"] = args.badge
+        changes.append(f"badge={args.badge}")
+    if args.category:
+        repo_cfg["category"] = args.category
+        changes.append(f"category={args.category}")
+    if args.pin is not None:
+        repo_cfg["is_pinned"] = args.pin
+        changes.append(f"is_pinned={args.pin}")
+
+    featured_order: list[str] = cfg.setdefault("featured_order", [])
+    if args.unfeature:
+        if target in featured_order:
+            featured_order.remove(target)
+        changes.append("featured=False")
+    elif args.order is not None:
+        if target in featured_order:
+            featured_order.remove(target)
+        idx = max(0, min(args.order - 1, len(featured_order)))
+        featured_order.insert(idx, target)
+        changes.append(f"order=#{idx + 1}")
+    elif args.feature:
+        if target not in featured_order:
+            featured_order.append(target)
+            changes.append(f"order=#{len(featured_order)}")
+
+    return changes
 
 
 def main():
+    start_perf = time.perf_counter()
+
     parser = argparse.ArgumentParser(description="Sync GitHub metadata and regenerate structured portfolio data")
-    parser.add_argument(
+    mode_group = parser.add_mutually_exclusive_group()
+    mode_group.add_argument(
         "--offline",
         action="store_true",
-        help="Skip GitHub API network requests and regenerate files from local github-profile.json",
+        help="Skip GitHub API network requests and regenerate files from local config + github-profile.json",
     )
-    parser.add_argument(
+    mode_group.add_argument(
+        "--standard",
+        action="store_true",
+        help="Fast online sync (2 API requests total: user profile + repo list, skipping per-repo deep calls)",
+    )
+    mode_group.add_argument(
         "--deep",
         action="store_true",
-        help="Fetch per-repo language breakdowns and latest release tags (auto-enabled when a token is detected)",
+        help="Full online sync including per-repo language breakdowns and latest release tags (default when token is present)",
     )
     parser.add_argument(
         "--include-forks",
         action="store_true",
         help="Auto-discover forked repositories in addition to original repositories",
     )
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="Print a full table of all tracked repositories (featured + non-featured)",
+    )
+    parser.add_argument(
+        "--set",
+        dest="set_repo",
+        metavar="REPO",
+        help="Update a repository in portfolio-config.json (combine with --order, --status, --badge, --category, --pin/--unpin, --feature/--unfeature)",
+    )
+    parser.add_argument("--order", type=int, help="Set 1-based featured display position for --set REPO")
+    parser.add_argument("--status", type=str, help="Set project status (e.g. completed, wip) for --set REPO")
+    parser.add_argument("--badge", type=str, help="Set badge label for --set REPO")
+    parser.add_argument("--category", choices=["ai", "web", "systems"], help="Set portfolio category for --set REPO")
+    parser.add_argument("--pin", dest="pin", action="store_true", default=None, help="Pin --set REPO")
+    parser.add_argument("--unpin", dest="pin", action="store_false", help="Unpin --set REPO")
+    parser.add_argument("--feature", action="store_true", help="Add --set REPO to featured_order")
+    parser.add_argument("--unfeature", action="store_true", help="Remove --set REPO from featured_order")
     args = parser.parse_args()
+
+    # Ensure UTF-8 console output on Windows so checkmarks and box characters render cleanly
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
 
     # Terminal styling (auto-disabled in non-TTY environments like GitHub Actions)
     use_color = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
@@ -619,27 +964,43 @@ def main():
     CYAN   = "\033[96m" if use_color else ""
     RESET  = "\033[0m"  if use_color else ""
 
-    token, token_source = ("", "offline") if args.offline else resolve_github_token()
-    offline_mode = args.offline
-    deep_mode = args.deep or bool(token)
+    if not MASTER_FILE.is_file():
+        print(f"{YELLOW}✖ Master file not found:{RESET} {MASTER_FILE}")
+        sys.exit(1)
 
     with open(MASTER_FILE, "r", encoding="utf-8") as f:
         profile_data = json.load(f)
 
+    # Load or bootstrap portfolio-config.json
+    cfg, config_bootstrapped = load_or_bootstrap_config(profile_data)
+    cli_changes = apply_cli_mutation(cfg, args)
+
+    # Default --set and --list to fast offline regeneration unless --standard or --deep was explicitly requested
+    if (args.set_repo or args.list) and not (args.offline or args.standard or args.deep):
+        args.offline = True
+
+    repo_aliases: dict[str, str] = cfg.get("aliases", {})
+
+    token, token_source = ("", "offline") if args.offline else resolve_github_token()
+    offline_mode = args.offline
+    if offline_mode or args.standard:
+        deep_mode = False
+    else:
+        deep_mode = args.deep or bool(token)
+    warnings = []
+
     profile_data["schema_version"] = SCHEMA_VERSION
     profile = profile_data.setdefault("profile", {})
-    profile.setdefault(
-        "roles",
-        [
-            "Full-Stack Web Developer",
-            "AI & Machine Learning Builder",
-            "C++ & Database Engineer",
-            "Open-Source Problem Solver",
-        ],
-    )
+    profile["roles"] = cfg.get("profile", {}).get("roles", DEFAULT_ROLES)
+    if cfg.get("profile", {}).get("email"):
+        profile.setdefault("links", {})["email"] = cfg["profile"]["email"]
 
     prev_stars_total = sum(
         r.get("github_metadata", {}).get("stars", 0)
+        for r in profile_data.get("repositories", [])
+    )
+    prev_forks_total = sum(
+        r.get("github_metadata", {}).get("forks", 0)
         for r in profile_data.get("repositories", [])
     )
 
@@ -654,12 +1015,14 @@ def main():
             live_by_name = {repo["name"]: repo for repo in live_repos}
             live_by_id = {repo["id"]: repo for repo in live_repos if "id" in repo}
         except RateLimitError as err:
+            warnings.append(str(err))
             print(f"{YELLOW}⚠ {err}.{RESET} Falling back to offline mode ({MASTER_FILE.name}).")
             if not token:
                 print(f"{DIM}  Tip: Add GITHUB_TOKEN=... to .env or run `gh auth login` for 5,000 req/hr.{RESET}")
             offline_mode = True
             deep_mode = False
-        except urllib.error.URLError as err:
+        except (urllib.error.URLError, TimeoutError, ssl.SSLError) as err:
+            warnings.append(f"Network error: {err}")
             print(f"{YELLOW}⚠ Network error ({err}).{RESET} Falling back to offline mode.")
             offline_mode = True
             deep_mode = False
@@ -668,6 +1031,8 @@ def main():
     updated_count = 0
     renamed_repos = []
     added_repos = []
+    pushed_repos = []
+    unmatched_local = []
 
     for repo in profile_data.get("repositories", []):
         old_name = repo["name"]
@@ -675,15 +1040,16 @@ def main():
         meta = repo["github_metadata"]
         links = repo["links"]
         tech = repo["tech_stack"]
+        prev_last_updated = meta.get("last_updated")
 
-        # Resolve renamed repository via stored github_id or REPO_ALIASES
+        # Resolve renamed repository via stored github_id or config aliases
         live = None
         if not offline_mode:
             stored_id = meta.get("github_id")
             if stored_id and stored_id in live_by_id:
                 live = live_by_id[stored_id]
             else:
-                canonical_name = REPO_ALIASES.get(old_name, old_name)
+                canonical_name = repo_aliases.get(old_name, old_name)
                 live = live_by_name.get(canonical_name)
 
             if live:
@@ -695,8 +1061,10 @@ def main():
                     repo["name"] = live["name"]
                     repo["full_name"] = live.get("full_name") or f"{USERNAME}/{live['name']}"
                     renamed_repos.append(f"{old_name} -> {live['name']}")
-        elif old_name in REPO_ALIASES:
-            new_name = REPO_ALIASES[old_name]
+            else:
+                unmatched_local.append(old_name)
+        elif old_name in repo_aliases:
+            new_name = repo_aliases[old_name]
             if old_name not in meta["aliases"]:
                 meta["aliases"].append(old_name)
             repo["name"] = new_name
@@ -704,6 +1072,14 @@ def main():
             renamed_repos.append(f"{old_name} -> {new_name}")
 
         name = repo["name"]
+
+        # Migrate config key and featured_order entry if repo was renamed
+        if name != old_name:
+            if old_name in cfg["repositories"] and name not in cfg["repositories"]:
+                cfg["repositories"][name] = cfg["repositories"].pop(old_name)
+            if old_name in cfg["featured_order"]:
+                idx = cfg["featured_order"].index(old_name)
+                cfg["featured_order"][idx] = name
 
         # Sync live GitHub API metadata
         if live:
@@ -731,7 +1107,10 @@ def main():
             if live.get("created_at"):
                 meta["created_at"] = live["created_at"][:10]
             if live.get("pushed_at"):
-                meta["last_updated"] = live["pushed_at"][:10]
+                new_pushed = live["pushed_at"][:10]
+                if prev_last_updated and new_pushed != prev_last_updated:
+                    pushed_repos.append(name)
+                meta["last_updated"] = new_pushed
 
             license_info = live.get("license")
             if license_info and license_info.get("spdx_id") not in (None, "NOASSERTION"):
@@ -748,8 +1127,13 @@ def main():
             # Deep enrichment: language byte percentages & latest release tag
             if deep_mode:
                 try:
-                    raw_langs = fetch_json(f"https://api.github.com/repos/{USERNAME}/{name}/languages", token)
-                    tech["language_breakdown"] = format_language_breakdown(raw_langs)
+                    raw_langs = fetch_json(
+                        f"https://api.github.com/repos/{USERNAME}/{name}/languages",
+                        token,
+                        allow_not_found=True,
+                    )
+                    if raw_langs is not None:
+                        tech["language_breakdown"] = format_language_breakdown(raw_langs)
 
                     latest_rel = fetch_json(
                         f"https://api.github.com/repos/{USERNAME}/{name}/releases/latest",
@@ -765,9 +1149,12 @@ def main():
                         if latest_rel
                         else None
                     )
-                except (RateLimitError, urllib.error.URLError) as err:
+                except (RateLimitError, urllib.error.URLError, TimeoutError, ssl.SSLError) as err:
+                    warnings.append(f"Deep enrichment paused at {name}: {err}")
                     print(f"{YELLOW}⚠ Deep enrichment paused ({err});{RESET} keeping core repo sync.")
                     deep_mode = False
+                except urllib.error.HTTPError as err:
+                    warnings.append(f"HTTP {err.code} enriching {name}")
 
             updated_count += 1
         elif name != old_name:
@@ -785,17 +1172,67 @@ def main():
             new_record = build_new_repo_record(live)
             if deep_mode:
                 try:
-                    raw_langs = fetch_json(f"https://api.github.com/repos/{USERNAME}/{live_name}/languages", token)
-                    new_record["tech_stack"]["language_breakdown"] = format_language_breakdown(raw_langs)
-                except (RateLimitError, urllib.error.URLError):
+                    raw_langs = fetch_json(
+                        f"https://api.github.com/repos/{USERNAME}/{live_name}/languages",
+                        token,
+                        allow_not_found=True,
+                    )
+                    if raw_langs is not None:
+                        new_record["tech_stack"]["language_breakdown"] = format_language_breakdown(raw_langs)
+                except (RateLimitError, urllib.error.URLError, TimeoutError, ssl.SSLError):
                     deep_mode = False
+                except urllib.error.HTTPError as err:
+                    warnings.append(f"HTTP {err.code} enriching new repo {live_name}")
 
             profile_data["repositories"].append(new_record)
             added_repos.append(live_name)
 
-    # Update sync metadata & user profile stats
-    today_iso = date.today().isoformat()
+    # Deduplicate featured_order while preserving order
+    seen_featured = set()
+    clean_featured_order = []
+    for slug in cfg.get("featured_order", []):
+        if slug not in seen_featured:
+            seen_featured.add(slug)
+            clean_featured_order.append(slug)
+    cfg["featured_order"] = clean_featured_order
+
+    # Apply portfolio-config.json overrides & normalize key order across all repos
+    featured_rank = {slug: idx for idx, slug in enumerate(clean_featured_order)}
+    normalized_repos = []
+    for repo in profile_data.get("repositories", []):
+        apply_config_to_repo(repo, cfg, featured_rank)
+        normalized_repos.append(reorder_repo_keys(repo))
+
+    # Sort master repositories array: featured in display order first, then non-featured alphabetically
+    normalized_repos.sort(
+        key=lambda r: (
+            0 if r.get("portfolio", {}).get("featured") else 1,
+            r.get("portfolio", {}).get("order", 999),
+            r["name"],
+        )
+    )
+    profile_data["repositories"] = normalized_repos
+
+    # Keep config repositories map cleanly sorted to match
+    sorted_cfg_repos = {}
+    for r in normalized_repos:
+        slug = r["name"]
+        if slug in cfg["repositories"]:
+            sorted_cfg_repos[slug] = cfg["repositories"][slug]
+    for slug, val in cfg["repositories"].items():
+        if slug not in sorted_cfg_repos:
+            sorted_cfg_repos[slug] = val
+    cfg["repositories"] = sorted_cfg_repos
+
+    # Capture current local date, time, and day of week
+    now_local = datetime.now().astimezone()
+    today_iso = now_local.strftime("%Y-%m-%d")
+    time_str = now_local.strftime("%H:%M:%S")
+    day_name = now_local.strftime("%A")
+    timestamp_iso = now_local.isoformat(timespec="seconds")
+
     profile_data["last_synced"] = today_iso
+    profile_data["last_synced_at"] = timestamp_iso
     stats = profile.setdefault("stats", {})
 
     if live_user:
@@ -813,71 +1250,191 @@ def main():
             stats["public_repos"] = live_user["public_repos"]
 
     all_repos = profile_data.get("repositories", [])
+    featured_count = sum(1 for r in all_repos if r.get("portfolio", {}).get("featured"))
+    completed_count = sum(1 for r in all_repos if r.get("status") == "completed")
     new_stars_total = sum(r.get("github_metadata", {}).get("stars", 0) for r in all_repos)
+    new_forks_total = sum(r.get("github_metadata", {}).get("forks", 0) for r in all_repos)
+    active_repos_count = sum(1 for r in all_repos if r.get("lifecycle", {}).get("status") == "active")
+    maintained_count = sum(1 for r in all_repos if r.get("lifecycle", {}).get("status") == "maintained")
+    dormant_count = sum(1 for r in all_repos if r.get("lifecycle", {}).get("status") == "dormant")
+
+    cat_ai = sum(1 for r in all_repos if (r.get("portfolio", {}).get("category") or "").lower() == "ai")
+    cat_web = sum(1 for r in all_repos if (r.get("portfolio", {}).get("category") or "").lower() == "web")
+    cat_sys = sum(1 for r in all_repos if (r.get("portfolio", {}).get("category") or "").lower() == "systems")
+
+    # Store portfolio breakdown inside portfolio-config.json for quick reference while curating
+    cfg["summary"] = {
+        "last_updated": timestamp_iso,
+        "total_repos": len(all_repos),
+        "featured_count": featured_count,
+        "completed_count": completed_count,
+        "total_stars": new_stars_total,
+        "total_forks": new_forks_total,
+        "by_category": {
+            "ai": cat_ai,
+            "web": cat_web,
+            "systems": cat_sys,
+        },
+        "by_activity": {
+            "active": active_repos_count,
+            "maintained": maintained_count,
+            "dormant": dormant_count,
+        },
+    }
+
+    # Reorder top-level keys of portfolio-config.json so summary & featured_order sit at the top
+    ordered_cfg = {
+        "_comment": cfg.get("_comment", ""),
+        "summary": cfg["summary"],
+        "featured_order": cfg["featured_order"],
+        "profile": cfg["profile"],
+        "aliases": cfg["aliases"],
+        "repositories": cfg["repositories"],
+    }
+    write_json_atomic(CONFIG_FILE, ordered_cfg)
+
     stats["extracted_repositories_count"] = len(all_repos)
+    stats["active_repositories_count"] = active_repos_count
     stats["total_stars"] = new_stars_total
-    stats["total_forks"] = sum(r.get("github_metadata", {}).get("forks", 0) for r in all_repos)
+    stats["total_forks"] = new_forks_total
     profile["repository_index"] = [r["name"] for r in all_repos]
 
-    # Append rolling 10-entry audit log
-    history = profile_data.setdefault("sync_history", [])
-    history.insert(
-        0,
-        {
-            "date": today_iso,
-            "mode": "offline" if offline_mode else ("deep" if deep_mode else "standard"),
-            "auth": token_source,
-            "tracked_repos": len(all_repos),
-            "total_stars": new_stars_total,
-            "star_delta": new_stars_total - prev_stars_total,
-            "added": added_repos,
-            "renamed": renamed_repos,
-        },
-    )
-    del history[10:]
-
-    # 1. Save updated master JSON
-    with open(MASTER_FILE, "w", encoding="utf-8") as f:
-        json.dump(profile_data, f, indent=2, ensure_ascii=False)
-
-    # 2. Export individual JSONs & clean up orphaned files from renamed/removed repos
+    # 1. Export individual JSONs & clean up orphaned files from renamed/removed repos
     INDIVIDUAL_DIR.mkdir(parents=True, exist_ok=True)
     active_filenames = set()
     for repo in all_repos:
         filename = f"{repo['name']}.json"
         active_filenames.add(filename)
-        with open(INDIVIDUAL_DIR / filename, "w", encoding="utf-8") as f:
-            json.dump(repo, f, indent=2, ensure_ascii=False)
+        write_json_atomic(INDIVIDUAL_DIR / filename, repo)
 
-    removed_orphans = 0
+    removed_orphans = []
     for existing_file in INDIVIDUAL_DIR.glob("*.json"):
         if existing_file.name not in active_filenames:
             existing_file.unlink()
-            removed_orphans += 1
+            removed_orphans.append(existing_file.stem)
 
-    # 3. Generate portfolio-data.js for your website
+    # Calculate total execution duration and determine run status
+    duration_sec = round(time.perf_counter() - start_perf, 2)
+    run_status = "offline" if offline_mode else ("partial" if warnings else "success")
+    trigger_env = "github_actions" if os.environ.get("GITHUB_ACTIONS") == "true" else "manual"
+    sync_mode = "offline" if offline_mode else ("deep" if deep_mode else "standard")
+
+    # 2. Append rolling 10-entry audit log
+    history = profile_data.setdefault("sync_history", [])
+    history.insert(
+        0,
+        {
+            "timestamp": timestamp_iso,
+            "date": today_iso,
+            "time": time_str,
+            "day": day_name,
+            "status": run_status,
+            "mode": sync_mode,
+            "auth": token_source,
+            "trigger": trigger_env,
+            "host": socket.gethostname(),
+            "duration_sec": duration_sec,
+            "api_calls": API_METRICS["calls"],
+            "api_retries": API_METRICS["retries"],
+            "rate_limit_remaining": API_METRICS["rate_limit_remaining"],
+            "tracked_repos": len(all_repos),
+            "featured_repos": featured_count,
+            "active_repos": active_repos_count,
+            "total_stars": new_stars_total,
+            "star_delta": new_stars_total - prev_stars_total,
+            "total_forks": new_forks_total,
+            "fork_delta": new_forks_total - prev_forks_total,
+            "added": added_repos,
+            "renamed": renamed_repos,
+            "updated_repos": pushed_repos,
+            "removed_orphans": removed_orphans,
+            "unmatched_local": unmatched_local,
+            "warnings": warnings,
+        },
+    )
+    del history[10:]
+
+    # 3. Save updated master JSON atomically
+    write_json_atomic(MASTER_FILE, profile_data)
+
+    # 4. Generate portfolio-data.js for your website
     generate_portfolio_js(profile_data, PORTFOLIO_JS_OUT)
 
-    mode_label = (
-        f"{YELLOW}Offline mode{RESET}"
-        if offline_mode
-        else f"Synced {BOLD}{updated_count}{RESET} live repos {DIM}({token_source}){RESET}"
-    )
+    # 5. Print execution-focused terminal output
+    config_rel = CONFIG_FILE.relative_to(ROOT_DIR).as_posix()
+    master_rel = MASTER_FILE.relative_to(ROOT_DIR).as_posix()
     exports_rel = INDIVIDUAL_DIR.relative_to(ROOT_DIR).as_posix()
     bundle_rel = PORTFOLIO_JS_OUT.relative_to(ROOT_DIR).as_posix()
+    star_delta = new_stars_total - prev_stars_total
+    fork_delta = new_forks_total - prev_forks_total
 
-    print(f"\n{BOLD}{GREEN}✔ Portfolio Sync Complete{RESET}")
-    print(f"{DIM}{'─' * 50}{RESET}")
-    print(f"  {DIM}Mode:{RESET}      {mode_label}")
-    print(
-        f"  {DIM}Changes:{RESET}   "
-        f"{GREEN}+{len(added_repos)} added{RESET}  "
-        f"{DIM}•{RESET}  {len(renamed_repos)} renamed  "
-        f"{DIM}•{RESET}  {removed_orphans} cleaned"
+    status_pill = (
+        f"{YELLOW}[OFFLINE]{RESET}"
+        if offline_mode
+        else (f"{YELLOW}[PARTIAL]{RESET}" if warnings else f"{GREEN}[SYNCED]{RESET}")
     )
-    print(f"  {DIM}Exports:{RESET}   {CYAN}{len(active_filenames)}{RESET} files → {exports_rel}/")
-    print(f"  {DIM}Bundle:{RESET}    {bundle_rel} {DIM}(schema v{SCHEMA_VERSION}){RESET}")
-    print(f"{DIM}{'─' * 50}{RESET}\n")
+
+    print(f"\n  {BOLD}PORTFOLIO SYNC{RESET} {status_pill}  {DIM}{day_name}, {today_iso} • {time_str} ({duration_sec}s){RESET}")
+    print(f"  {DIM}{'═' * 76}{RESET}")
+
+    # Execution & API Telemetry
+    if offline_mode:
+        mode_detail = f"{YELLOW}Offline regeneration{RESET} {DIM}(no GitHub API requests){RESET}"
+    else:
+        quota_bar = build_quota_bar(API_METRICS["rate_limit_remaining"], API_METRICS["rate_limit_limit"])
+        quota_txt = f"  {DIM}Quota:{RESET} {quota_bar}" if quota_bar else ""
+        retry_txt = f", {API_METRICS['retries']} retries" if API_METRICS["retries"] else ""
+        mode_detail = (
+            f"{CYAN}{sync_mode.capitalize()}{RESET} • {BOLD}{updated_count}{RESET} live repos "
+            f"{DIM}({token_source}, {API_METRICS['calls']} reqs{retry_txt}){RESET}{quota_txt}"
+        )
+    print(f"  {DIM}Pipeline:{RESET}   {mode_detail}")
+
+    # Config status
+    if config_bootstrapped:
+        cfg_detail = f"{GREEN}Bootstrapped{RESET} → {CYAN}{config_rel}{RESET}"
+    elif cli_changes:
+        cfg_detail = f"{GREEN}Updated {args.set_repo}{RESET} ({', '.join(cli_changes)}) → {CYAN}{config_rel}{RESET}"
+    else:
+        cfg_detail = f"Applied {CYAN}{config_rel}{RESET} {DIM}({featured_count} featured){RESET}"
+    print(f"  {DIM}Control:{RESET}    {cfg_detail}")
+
+    # Run Deltas (only what changed during this execution)
+    print(
+        f"  {DIM}Deltas:{RESET}     "
+        f"{GREEN}+{len(added_repos)} added{RESET}  "
+        f"{DIM}•{RESET}  {CYAN}{len(pushed_repos)} pushed{RESET}  "
+        f"{DIM}•{RESET}  {YELLOW}{len(renamed_repos)} renamed{RESET}  "
+        f"{DIM}•{RESET}  {len(removed_orphans)} cleaned  "
+        f"{DIM}│{RESET}  ★ {format_delta(star_delta)}  "
+        f"{DIM}•{RESET}  ⑂ {format_delta(fork_delta)}"
+    )
+    if added_repos:
+        print(f"  {DIM}Added:{RESET}      {GREEN}{', '.join(added_repos)}{RESET}")
+    if renamed_repos:
+        print(f"  {DIM}Renamed:{RESET}    {YELLOW}{', '.join(renamed_repos)}{RESET}")
+    if pushed_repos:
+        print(f"  {DIM}Pushed:{RESET}     {CYAN}{', '.join(pushed_repos)}{RESET}")
+    if unmatched_local:
+        print(f"  {DIM}Unmatched:{RESET}  {YELLOW}{', '.join(unmatched_local)}{RESET} {DIM}(missing on GitHub){RESET}")
+    if warnings:
+        print(f"  {DIM}Warnings:{RESET}   {YELLOW}{len(warnings)} issue(s) recorded in sync_history{RESET}")
+
+    # Detailed Artifacts Breakdown with ✅ checkmarks
+    total_indiv_bytes = sum(f.stat().st_size for f in INDIVIDUAL_DIR.glob("*.json"))
+    indiv_size_str = f"{total_indiv_bytes / 1024:.1f} KB"
+    print(f"  {DIM}{'─' * 76}{RESET}")
+    print(f"  {BOLD}Artifacts{RESET}   {DIM}schema v{SCHEMA_VERSION}{RESET}")
+    print(f"    ✅  {CYAN}{config_rel:<30}{RESET} {DIM}({format_file_size(CONFIG_FILE):>8})  ├─ Curation control & summary{RESET}")
+    print(f"    ✅  {CYAN}{master_rel:<30}{RESET} {DIM}({format_file_size(MASTER_FILE):>8})  ├─ Master profile & audit log{RESET}")
+    print(f"    ✅  {CYAN}{exports_rel + '/':<30}{RESET} {DIM}({indiv_size_str:>8})  ├─ {len(active_filenames)} individual repo JSONs{RESET}")
+    print(f"    ✅  {CYAN}{bundle_rel:<30}{RESET} {DIM}({format_file_size(PORTFOLIO_JS_OUT):>8})  └─ ES module website bundle{RESET}")
+    print(f"  {DIM}{'═' * 76}{RESET}")
+
+    # Only print repository table when explicitly requested via --list
+    if args.list:
+        print_repo_table(all_repos, use_color)
+    print()
 
 
 if __name__ == "__main__":

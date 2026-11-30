@@ -52,13 +52,14 @@ asad-ali-sajjad.github.io/
 ├── 404.html                      # Custom fallback page for missing routes
 ├── CNAME                         # Custom domain configuration
 ├── README.md                     # Project overview and documentation
-├── context.json                  # Project context and metadata
+├── docs/                         # Project docs
 ├── index.html                    # Main portfolio landing page
 ├── css/                          # Stylesheets
 │   ├── base.css                  # Base styles, variables, and resets
 │   └── components.css            # Component-specific styles
 ├── data/                         # Structured JSON data sources
 │   └── github-profile.json       # Cached GitHub profile stats and details
+|   └── portfolio-config.json     # Configuaration file
 ├── js/                           # Client-side JavaScript
 │   ├── tailwind.config.js        # Tailwind CSS configuration
 │   ├── main.js                   # Main script entry point

@@ -2,80 +2,80 @@
 export const CONTACT_EMAIL = "imasad789@gmail.com";
 
 export const PROFILE_META = {
-  "schemaVersion": "2.1.0",
+  "schemaVersion": "2.2.0",
   "username": "asad-ali-sajjad",
   "bio": "Midnight commits, Python scripts & C++ architecture. Powered by cinema, dark mode & prompt engineering. // JS · React · SQL",
   "location": "",
   "followers": 0,
-  "publicRepos": 17,
-  "trackedRepos": 17,
-  "featuredCount": 9,
-  "activeRepos": 4,
+  "publicRepos": 18,
+  "trackedRepos": 18,
+  "featuredCount": 10,
+  "activeRepos": 5,
   "totalStars": 0,
   "totalForks": 0,
-  "lastSynced": "2026-11-27"
+  "lastSynced": "2026-11-30"
 };
 
 export const TECH_SUMMARY = {
   "byCategory": {
-    "ai": 1,
+    "ai": 2,
     "web": 13,
-    "systems": 2
+    "systems": 3
   },
   "byLanguage": [
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "bytes": 403227,
-      "pct": 22.3
+      "bytes": 487879,
+      "pct": 24.5
     },
     {
       "name": "Jupyter Notebook",
       "color": "#da5b0b",
       "bytes": 340378,
-      "pct": 18.9
+      "pct": 17.1
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 309544,
-      "pct": 17.2
+      "bytes": 336625,
+      "pct": 16.9
     },
     {
       "name": "PHP",
       "color": "#4F5D95",
       "bytes": 308575,
-      "pct": 17.1
+      "pct": 15.5
     },
     {
       "name": "CSS",
       "color": "#563d7c",
-      "bytes": 151471,
-      "pct": 8.4
+      "bytes": 202894,
+      "pct": 10.2
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
       "bytes": 107879,
-      "pct": 6.0
+      "pct": 5.4
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "bytes": 63906,
-      "pct": 3.5
+      "bytes": 85184,
+      "pct": 4.3
     },
     {
       "name": "C++",
       "color": "#f34b7d",
       "bytes": 56106,
-      "pct": 3.1
+      "pct": 2.8
     },
     {
       "name": "Java",
       "color": "#b07219",
       "bytes": 49119,
-      "pct": 2.7
+      "pct": 2.5
     },
     {
       "name": "TSQL",
@@ -87,7 +87,7 @@ export const TECH_SUMMARY = {
       "name": "PLpgSQL",
       "color": "#38bdf8",
       "bytes": 4643,
-      "pct": 0.3
+      "pct": 0.2
     },
     {
       "name": "Shell",
@@ -113,7 +113,7 @@ export const PROJECTS = [
     "aliases": [],
     "badge": "Pinned",
     "projectStatus": "active",
-    "category": "AI",
+    "category": "ai",
     "language": "TypeScript",
     "langColor": "#3178c6",
     "languageBreakdown": {
@@ -258,16 +258,16 @@ export const PROJECTS = [
     "langColor": "#e34c26",
     "languageBreakdown": {
       "JavaScript": {
-        "bytes": 129741,
-        "pct": 52.2
+        "bytes": 130319,
+        "pct": 48.7
       },
       "CSS": {
-        "bytes": 71894,
-        "pct": 28.9
+        "bytes": 85969,
+        "pct": 32.1
       },
       "HTML": {
-        "bytes": 46765,
-        "pct": 18.8
+        "bytes": 51212,
+        "pct": 19.1
       }
     },
     "tagline": "Study Smarter. Revise Faster. An interactive, offline-friendly MCQ workspace for Computer Science exam preparation.",
@@ -305,7 +305,7 @@ export const PROJECTS = [
     "license": null,
     "latestRelease": null,
     "createdAt": "2026-11-22",
-    "updatedAt": "2026-11-27",
+    "updatedAt": "2026-11-29",
     "activityStatus": "active"
   },
   {
@@ -412,6 +412,52 @@ export const PROJECTS = [
     "createdAt": "2025-07-08",
     "updatedAt": "2025-07-29",
     "activityStatus": "dormant"
+  },
+  {
+    "id": 1475875683,
+    "slug": "json-reader",
+    "title": "json-reader",
+    "aliases": [],
+    "badge": "Project",
+    "projectStatus": "wip",
+    "category": "systems",
+    "language": "JavaScript",
+    "langColor": "#f1e05a",
+    "languageBreakdown": {
+      "JavaScript": {
+        "bytes": 46033,
+        "pct": 46.7
+      },
+      "CSS": {
+        "bytes": 37348,
+        "pct": 37.9
+      },
+      "HTML": {
+        "bytes": 15218,
+        "pct": 15.4
+      }
+    },
+    "tagline": "",
+    "description": "Schema-adaptive, 100% client-side JSON document viewer that turns raw JSON into KPI cards, responsive tables, filterable accordions, and semantic views—zero dependencies, zero server uploads.",
+    "problemSolved": "",
+    "keyFeatures": [],
+    "challengesSolved": [],
+    "resumeBullets": [],
+    "tags": [
+      "data-visualization",
+      "developer-tools",
+      "github-pages",
+      "json"
+    ],
+    "repoUrl": "https://github.com/asad-ali-sajjad/json-reader",
+    "demoUrl": "http://asad-ali-sajjad.me/json-reader/",
+    "stars": 0,
+    "forks": 0,
+    "license": "MIT",
+    "latestRelease": null,
+    "createdAt": "2026-11-28",
+    "updatedAt": "2026-11-29",
+    "activityStatus": "active"
   },
   {
     "id": 1002349350,
@@ -639,10 +685,24 @@ export const ALL_REPOS = [
     "tagline": "Study Smarter. Revise Faster. An interactive, offline-friendly MCQ workspace for Computer Science exam preparation.",
     "description": "A fast, zero-backend interactive MCQ practice, mock exam, and mistake-review platform built with vanilla HTML, CSS, and JavaScript, designed to run seamlessly both locally (file://) and on static hosts like GitHub Pages.",
     "stars": 0,
-    "updatedAt": "2026-11-27",
+    "updatedAt": "2026-11-29",
     "activityStatus": "active",
     "repoUrl": "https://github.com/asad-ali-sajjad/reviseloop",
     "demoUrl": "http://asad-ali-sajjad.me/reviseloop/"
+  },
+  {
+    "slug": "json-reader",
+    "featured": true,
+    "projectStatus": "wip",
+    "category": "systems",
+    "language": "JavaScript",
+    "tagline": "",
+    "description": "Schema-adaptive, 100% client-side JSON document viewer that turns raw JSON into KPI cards, responsive tables, filterable accordions, and semantic views—zero dependencies, zero server uploads.",
+    "stars": 0,
+    "updatedAt": "2026-11-29",
+    "activityStatus": "active",
+    "repoUrl": "https://github.com/asad-ali-sajjad/json-reader",
+    "demoUrl": "http://asad-ali-sajjad.me/json-reader/"
   },
   {
     "slug": "asad-ali-sajjad.github.io",
@@ -662,7 +722,7 @@ export const ALL_REPOS = [
     "slug": "mediai-care",
     "featured": true,
     "projectStatus": "active",
-    "category": "AI",
+    "category": "ai",
     "language": "TypeScript",
     "tagline": "Enterprise Multi-Clinic & Telemedicine Platform with Calibrated Human-in-the-Loop AI Screening.",
     "description": "A multi-clinic appointment, operations, and clinical decision-support healthcare platform built with Next.js 15 and PostgreSQL, extended with a FastAPI AI sidecar for explainable skin-lesion screening and RAG health assistance.",
@@ -757,20 +817,6 @@ export const ALL_REPOS = [
     "demoUrl": "https://asad-ali-sajjad.github.io/weather-app-vanilla-js/"
   },
   {
-    "slug": "git-guide",
-    "featured": false,
-    "projectStatus": "completed",
-    "category": "web",
-    "language": "Markdown",
-    "tagline": "A practical, example-driven Git & GitHub commands reference guide to make version control straightforward.",
-    "description": "A comprehensive Markdown documentation repository covering essential Git commands, syntax, real-world usage scenarios, version-control best practices, and a quick-reference cheat sheet for solo and collaborative software development.",
-    "stars": 0,
-    "updatedAt": "2025-08-02",
-    "activityStatus": "dormant",
-    "repoUrl": "https://github.com/asad-ali-sajjad/git-guide",
-    "demoUrl": null
-  },
-  {
     "slug": "docs",
     "featured": false,
     "projectStatus": "completed",
@@ -782,6 +828,20 @@ export const ALL_REPOS = [
     "updatedAt": "2025-08-02",
     "activityStatus": "dormant",
     "repoUrl": "https://github.com/asad-ali-sajjad/docs",
+    "demoUrl": null
+  },
+  {
+    "slug": "git-guide",
+    "featured": false,
+    "projectStatus": "completed",
+    "category": "web",
+    "language": "Markdown",
+    "tagline": "A practical, example-driven Git & GitHub commands reference guide to make version control straightforward.",
+    "description": "A comprehensive Markdown documentation repository covering essential Git commands, syntax, real-world usage scenarios, version-control best practices, and a quick-reference cheat sheet for solo and collaborative software development.",
+    "stars": 0,
+    "updatedAt": "2025-08-02",
+    "activityStatus": "dormant",
+    "repoUrl": "https://github.com/asad-ali-sajjad/git-guide",
     "demoUrl": null
   },
   {
@@ -799,20 +859,6 @@ export const ALL_REPOS = [
     "demoUrl": null
   },
   {
-    "slug": "business-nexus-backend",
-    "featured": true,
-    "projectStatus": "active",
-    "category": "web",
-    "language": "JavaScript",
-    "tagline": "Empowering Connections Between Entrepreneurs and Investors — A RESTful API built with Express.js and MongoDB.",
-    "description": "A Node.js and Express.js RESTful backend service leveraging MongoDB (via Mongoose) and Socket.io to manage user profiles, connection requests, and real-time/REST messaging for an entrepreneur-investor matchmaking platform.",
-    "stars": 0,
-    "updatedAt": "2025-07-25",
-    "activityStatus": "dormant",
-    "repoUrl": "https://github.com/asad-ali-sajjad/business-nexus-backend",
-    "demoUrl": null
-  },
-  {
     "slug": "business-nexus-frontend",
     "featured": true,
     "projectStatus": "completed",
@@ -825,6 +871,20 @@ export const ALL_REPOS = [
     "activityStatus": "dormant",
     "repoUrl": "https://github.com/asad-ali-sajjad/business-nexus-frontend",
     "demoUrl": "https://business-nexus-phi.vercel.app"
+  },
+  {
+    "slug": "business-nexus-backend",
+    "featured": true,
+    "projectStatus": "active",
+    "category": "web",
+    "language": "JavaScript",
+    "tagline": "Empowering Connections Between Entrepreneurs and Investors — A RESTful API built with Express.js and MongoDB.",
+    "description": "A Node.js and Express.js RESTful backend service leveraging MongoDB (via Mongoose) and Socket.io to manage user profiles, connection requests, and real-time/REST messaging for an entrepreneur-investor matchmaking platform.",
+    "stars": 0,
+    "updatedAt": "2025-07-25",
+    "activityStatus": "dormant",
+    "repoUrl": "https://github.com/asad-ali-sajjad/business-nexus-backend",
+    "demoUrl": null
   },
   {
     "slug": "ecommerce-frontend-design",

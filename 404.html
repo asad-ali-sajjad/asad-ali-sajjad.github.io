@@ -1,289 +1,861 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — Page Not Found | Asad Ali Sajjad</title>
-  <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#090d16" />
-
-  <!-- Inline SVG Favicon (matches index.html) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090d16'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='28' fill='%2338bdf8'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>404 · Page Not Found | Asad Ali Sajjad</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
+    /* ===== Portfolio Design Tokens (Day & Night) ===== */
     :root {
-      --bg-dark: #090d16;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --text-primary: #f3f4f6;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --accent-primary: #38bdf8;
-      --accent-secondary: #818cf8;
+      --bg: #f6f5fd;
+      --card: #ffffff;
+      --raised: #eeebfb;
+      --ink: #17133d;
+      --soft: #57537c;
+      --line: #e3e0f2;
+      --violet: #5b3df5;
+      --sun: #ffca3a;
+      --mint: #3ed6a8;
+      --coral: #ff7059;
+      --sky: #55b8ff;
+      --pink: #ff7ab8;
+      --display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --body: 'Figtree', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --shadow: 0 24px 50px -28px rgba(23, 19, 61, 0.35);
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      color-scheme: light;
+    }
+
+    html.night {
+      --bg: #0f0c26;
+      --card: #1a163d;
+      --raised: #262154;
+      --ink: #f5f3ff;
+      --soft: #bab5dc;
+      --line: #322d61;
+      --shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.78);
       color-scheme: dark;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.15), transparent 58%),
-        radial-gradient(circle at 85% 85%, rgba(129, 140, 248, 0.12), transparent 50%);
-      color: var(--text-primary);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      position: relative;
+    html {
       overflow-x: hidden;
     }
 
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-size: 36px 36px;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 1.03rem/1.65 var(--body);
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
     }
 
-    .card {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 30rem;
-      text-align: center;
-      background: linear-gradient(145deg, rgba(17, 24, 39, 0.94), rgba(15, 23, 42, 0.84));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.06),
-        0 25px 50px -12px rgba(0, 0, 0, 0.65);
-      border-radius: 1.5rem;
-      padding: 2.25rem 2rem;
+    main {
+      flex: 1;
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #fff;
-      text-decoration: none;
-      margin-bottom: 1.5rem;
+    h1, h2, h3 {
+      font-family: var(--display);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      overflow-wrap: break-word;
     }
 
-    .brand-dot {
-      width: 0.55rem;
-      height: 0.55rem;
-      border-radius: 999px;
-      background: var(--accent-primary);
-    }
-
-    .brand span.accent {
-      color: var(--accent-primary);
-    }
-
-    .eyebrow {
-      margin: 0 0 0.4rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
-      color: var(--accent-primary);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .code-404 {
-      margin: 0 0 0.65rem;
-      font-size: clamp(3.5rem, 10vw, 4.75rem);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.04em;
-      background: linear-gradient(90deg, #ffffff 20%, var(--accent-primary) 65%, var(--accent-secondary) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .subtitle {
-      margin: 0 auto 1.25rem;
-      max-width: 36ch;
-      font-size: 0.925rem;
-      line-height: 1.6;
-      color: var(--text-muted);
-    }
-
-    .terminal-box {
-      margin: 0 0 1.4rem;
-      padding: 0.65rem 0.9rem;
-      border-radius: 0.75rem;
-      background: rgba(6, 9, 17, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.76rem;
-      color: var(--text-dim);
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: var(--raised);
+      padding: 0.14rem 0.5rem;
+      border-radius: 8px;
+      font-weight: 500;
       word-break: break-all;
     }
 
-    .terminal-box .path {
-      color: #fda4af;
+    .wrap {
+      width: min(1160px, calc(100% - 2rem));
+      margin-inline: auto;
     }
 
-    .alias-banner {
-      display: none;
-      margin: 0 0 1.4rem;
-      padding: 0.75rem 0.95rem;
-      border-radius: 0.75rem;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      font-size: 0.82rem;
-      color: #e0f2fe;
-      line-height: 1.5;
+    /* ===== Floating Pill Top Navbar ===== */
+    .top {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      left: 0;
+      right: 0;
+      margin-inline: auto;
+      z-index: 40;
+      width: min(1160px, calc(100% - 1.25rem));
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
     }
 
-    .alias-banner a {
-      color: var(--accent-primary);
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 600;
-      text-decoration: underline;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font: 800 1.02rem var(--display);
+      text-decoration: none;
+      color: inherit;
+      white-space: nowrap;
     }
 
-    .cta-primary {
+    .mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--violet);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.84rem;
+      rotate: -5deg;
+      transition: rotate 0.3s var(--ease);
+    }
+
+    .brand:hover .mark {
+      rotate: 4deg;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .links a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 99px;
+      transition: background 0.25s;
+    }
+
+    .links a:hover {
+      background: color-mix(in srgb, var(--violet) 16%, transparent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* ===== Shared Controls ===== */
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.45rem;
-      width: 100%;
-      padding: 0.85rem 1.4rem;
-      border-radius: 0.85rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.8rem;
-      font-weight: 600;
+      gap: 0.48rem;
+      min-height: 42px;
+      padding: 0.5rem 1.15rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 99px;
+      background: var(--ink);
+      color: var(--card);
+      font-weight: 700;
+      font-size: 0.92rem;
       text-decoration: none;
-      color: #090d16;
-      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-      box-shadow: 0 12px 26px -8px rgba(56, 189, 248, 0.35);
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s;
     }
 
-    .cta-primary:hover {
+    .btn:hover {
       transform: translateY(-2px);
-      opacity: 0.95;
+      box-shadow: var(--shadow);
     }
 
-    .quick-links {
-      margin-top: 1.25rem;
-      padding-top: 1.15rem;
-      border-top: 1px solid var(--border-subtle);
+    .btn.primary {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: #fff;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--ink);
+    }
+
+    .btn.sm {
+      min-height: 36px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.86rem;
+    }
+
+    /* ===== Hero 404 Section ===== */
+    .hero {
+      padding: 112px 0 3.25rem;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(color-mix(in srgb, var(--violet) 22%, transparent) 1.3px, transparent 1.3px);
+      background-size: 24px 24px;
+      -webkit-mask-image: linear-gradient(#000, transparent 86%);
+      mask-image: linear-gradient(#000, transparent 86%);
+    }
+
+    .hero .wrap {
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #ffefb8;
+      color: #4f3400;
+      border-radius: 99px;
+      padding: 0.36rem 0.95rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .status-pill i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e17000;
+      box-shadow: 0 0 0 4px rgba(225, 112, 0, 0.2);
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 5.8vw, 4.65rem);
+      font-weight: 800;
+      margin: 1rem 0 1.1rem;
+      letter-spacing: -0.035em;
+    }
+
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(transparent 62%, color-mix(in srgb, var(--sun) 65%, transparent) 62%);
+    }
+
+    .lede {
+      color: var(--soft);
+      font-size: 1.1rem;
+      max-width: 56ch;
+      margin-bottom: 1.4rem;
+    }
+
+    .lede strong {
+      color: var(--ink);
+    }
+
+    /* Smart Route Suggestion Callout */
+    .smart-hint {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      background: #d6f7eb;
+      color: #093b2c;
+      border-radius: 20px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.94rem;
+    }
+
+    .smart-hint.show {
+      display: flex;
+    }
+
+    .smart-hint a {
+      background: #093b2c;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+    }
+
+    .cta-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .kbd-tip {
+      margin-top: 1rem;
+      font: 500 0.82rem var(--mono);
+      color: var(--soft);
+    }
+
+    .kbd-tip kbd {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.1rem 0.42rem;
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* ===== Tactile Interactive 404 Guardrail Card (Right Column) ===== */
+    .stage-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 34px;
+      padding: 0.85rem;
+      box-shadow: var(--shadow);
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.22s var(--ease), border-color 0.25s;
+    }
+
+    .stage-card:hover {
+      border-color: var(--violet);
+    }
+
+    .stage-art {
+      border-radius: 24px;
+      background: linear-gradient(145deg, #ede9fe, #dff1ff);
+      color: #17133d;
+      padding: 1.35rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .win-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 0.5rem;
+      margin-bottom: 1.25rem;
     }
 
-    .quick-links a {
-      padding: 0.4rem 0.75rem;
-      border-radius: 0.6rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dots span:nth-child(1) { background: #ff7059; }
+    .dots span:nth-child(2) { background: #ffca3a; }
+    .dots span:nth-child(3) { background: #3ed6a8; }
+
+    .path-chip {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 99px;
+      padding: 0.22rem 0.75rem;
+      font: 700 0.75rem var(--mono);
+      color: #17133d;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .big-404 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin: 0.5rem 0 1.1rem;
+      user-select: none;
+    }
+
+    .digit {
+      font: 800 clamp(3.4rem, 7vw, 4.8rem)/1 var(--display);
+      background: #ffffff;
+      color: #17133d;
+      padding: 0.55rem 0.9rem;
+      border-radius: 22px;
+      box-shadow: 0 14px 28px -16px rgba(23, 19, 61, 0.35);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .digit.d1 { rotate: -5deg; background: #ffefb8; }
+    .digit.d2 { rotate: 4deg; background: #5b3df5; color: #ffffff; }
+    .digit.d3 { rotate: -3deg; background: #d6f7eb; }
+
+    .stage-card:hover .digit.d1 { transform: translateY(-4px) rotate(-2deg); }
+    .stage-card:hover .digit.d2 { transform: translateY(-7px) rotate(0deg); }
+    .stage-card:hover .digit.d3 { transform: translateY(-4px) rotate(2deg); }
+
+    .guard-log {
+      background: #17133d;
+      color: #f5f3ff;
+      border-radius: 16px;
+      padding: 0.8rem 1rem;
+      font: 500 0.8rem/1.5 var(--mono);
+    }
+
+    .guard-log b {
+      color: #3ed6a8;
+    }
+
+    .guard-log span.warn {
+      color: #ffca3a;
+    }
+
+    .stage-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 0.45rem 0.2rem;
+    }
+
+    .stage-foot small {
+      font: 700 0.78rem var(--mono);
+      color: var(--soft);
+    }
+
+    /* ===== Pastel Destination Grid ===== */
+    .dest-sec {
+      padding: 1rem 0 4.5rem;
+    }
+
+    .sec-label {
+      font: 700 0.78rem var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .dest-card {
       text-decoration: none;
-      transition: border-color 0.2s ease, color 0.2s ease;
+      color: #17133d;
+      background: var(--tint, #ede9fe);
+      border-radius: 26px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1rem;
+      min-height: 185px;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s;
     }
 
-    .quick-links a:hover {
-      color: var(--accent-primary);
-      border-color: rgba(56, 189, 248, 0.4);
+    .dest-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 42px -24px rgba(23, 19, 61, 0.42);
     }
 
-    :focus-visible {
-      outline: 2px solid var(--accent-primary);
-      outline-offset: 2px;
+    .dest-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 700 0.76rem var(--mono);
+    }
+
+    .dest-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .dest-card h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .dest-card p {
+      font-size: 0.91rem;
+      line-height: 1.48;
+      color: #2f2a59;
+    }
+
+    /* ===== Rounded Dark Footer ===== */
+    footer {
+      background: #17133d;
+      color: #ffffff;
+      border-radius: 40px 40px 0 0;
+      padding: 2.35rem 0 2rem;
+    }
+
+    html.night footer {
+      background: #080618;
+    }
+
+    .foot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .foot-links a,
+    .foot-links button {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      padding: 0.42rem 0.95rem;
+      font: 700 0.86rem var(--body);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .foot-links a:hover,
+    .foot-links button:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ===== Toast ===== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 140%);
+      z-index: 60;
+      background: var(--ink);
+      color: var(--card);
+      padding: 0.65rem 1.2rem;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s var(--ease);
+    }
+
+    .toast.on {
+      transform: translate(-50%, 0);
+    }
+
+    /* ===== Responsive Breakpoints ===== */
+    @media (max-width: 960px) {
+      .links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 580px) {
+      .hero { padding-top: 94px; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .brand .name { display: none; }
+      .cta-row .btn { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .cta-primary {
-        transition: none;
-        transform: none !important;
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-
-  <main class="card">
-    <a href="/" class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <span>asad-ali-sajjad<span class="accent">.me</span></span>
+  <header class="top">
+    <a class="brand" href="/">
+      <span class="mark">AS</span>
+      <span class="name">Asad Ali Sajjad</span>
     </a>
 
-    <p class="eyebrow">// Error 404 &bull; Route Not Found</p>
-    <h1 class="code-404">404</h1>
-    <p class="subtitle">
-      The page you're looking for doesn't exist, was renamed, or has been moved.
-    </p>
-
-    <div class="terminal-box" aria-label="Requested path">
-      <span>GET </span><span id="missing-path" class="path">/</span><span> &rarr; 404</span>
-    </div>
-
-    <div id="alias-banner" class="alias-banner" role="status">
-      Looking for the renamed project? Visit <a id="alias-link" href="/reviseloop/">/reviseloop/</a>.
-    </div>
-
-    <a href="/" class="cta-primary">
-      <span>&larr;</span>
-      <span>Back to asad-ali-sajjad.me</span>
-    </a>
-
-    <nav class="quick-links" aria-label="Quick navigation">
-      <a href="/#projects">Projects</a>
-      <a href="/#skills">Tech Stack</a>
-      <a href="/#contact">Contact</a>
-      <a href="https://github.com/asad-ali-sajjad" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <nav class="links" aria-label="Portfolio sections">
+      <a href="/#work">Work</a>
+      <a href="/#lab">Lab</a>
+      <a href="/#toolkit">Toolkit</a>
+      <a href="/#repos">Repos</a>
+      <a href="/#about">About</a>
     </nav>
+
+    <div class="nav-actions">
+      <button class="btn ghost sm" id="themeBtn" type="button" aria-label="Toggle theme">Night</button>
+      <a class="btn primary sm" href="/">Home</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <!-- Left Content -->
+        <div>
+          <span class="status-pill"><i></i>HTTP 404 · Confidence below threshold</span>
+          <h1>This route took a <em>wrong turn</em>.</h1>
+          <p class="lede">
+            The path <code id="badPathText">/unknown</code> doesn't exist on <strong>asad-ali-sajjad.me</strong>. Rather than guessing, the router safely abstained. Jump back to the main showcase or pick a verified destination below.
+          </p>
+
+          <!-- Automatic Smart Suggestion if URL matches a project/section keyword -->
+          <div class="smart-hint" id="smartHint" role="status">
+            <span id="smartHintText"></span>
+            <a id="smartHintLink" href="/">Open match →</a>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn primary" href="/">← Back to Home</a>
+            <a class="btn ghost" href="/#work">Explore Selected Work</a>
+            <button class="btn ghost" id="luckyBtn" type="button">Random Project ↗</button>
+          </div>
+
+          <p class="kbd-tip">Shortcut: press <kbd>H</kbd> to return home or <kbd>W</kbd> for Selected Work.</p>
+        </div>
+
+        <!-- Right Interactive Guardrail Card -->
+        <div class="stage-card" id="stageCard">
+          <div class="stage-art">
+            <div class="win-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <span class="path-chip" id="chipPath">GET /404</span>
+            </div>
+
+            <div class="big-404" aria-hidden="true">
+              <span class="digit d1">4</span>
+              <span class="digit d2">0</span>
+              <span class="digit d3">4</span>
+            </div>
+
+            <div class="guard-log">
+              <div><b>[router_guard]</b> status = <span class="warn">404_NOT_FOUND</span></div>
+              <div><b>[action]</b> abstained from dead render · fallback ready</div>
+            </div>
+          </div>
+
+          <div class="stage-foot">
+            <small id="statusLine">Status: 404 · Ready to reroute</small>
+            <button class="btn ghost sm" id="copyPathBtn" type="button">Copy URL</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Pastel Destination Cards -->
+    <section class="dest-sec" aria-label="Quick destinations">
+      <div class="wrap">
+        <span class="sec-label">Verified Destinations</span>
+        <div class="dest-grid">
+          <a class="dest-card" href="/" style="--tint:#ede9fe">
+            <div class="dest-top">
+              <span>01 · OVERVIEW</span>
+              <span class="dest-arrow">↗</span>
+            </div>
+            <div>
+              <h2>Home &amp; Card Deck</h2>
+              <p>Interactive stacked project showcase, live stats, and quick overview.</p>
+            </div>
+          </a>
+
+          <a class="dest-card" href="/#work" style="--tint:#d6f7eb">
+            <div class="dest-top">
+              <span>02 · FEATURED</span>
+              <span class="dest-arrow">↗</span>
+            </div>
+            <div>
+              <h2>Selected Work</h2>
+              <p>MediAI Care, FloraScan AI, ReviseLoop, and 7 full-stack &amp; systems builds.</p>
+            </div>
+          </a>
+
+          <a class="dest-card" href="/#lab" style="--tint:#ffefb8">
+            <div class="dest-top">
+              <span>03 · INTERACTIVE</span>
+              <span class="dest-arrow">↗</span>
+            </div>
+            <div>
+              <h2>Guardrail Lab</h2>
+              <p>Test the 65% AI abstention gate, SQL booking lock, and BST visualizer.</p>
+            </div>
+          </a>
+
+          <a class="dest-card" href="/#repos" style="--tint:#dff1ff">
+            <div class="dest-top">
+              <span>04 · DIRECTORY</span>
+              <span class="dest-arrow">↗</span>
+            </div>
+            <div>
+              <h2>All 18 Repositories</h2>
+              <p>Filter and search every public repository synced from GitHub.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    (function () {
-      const path = window.location.pathname || "/";
-      const pathEl = document.getElementById("missing-path");
-      if (pathEl) {
-        pathEl.textContent = path;
-      }
+  <footer>
+    <div class="wrap foot-row">
+      <div style="font:800 1.05rem var(--display);">Asad Ali Sajjad · <span style="opacity:0.75;font-weight:600;">asad-ali-sajjad.me</span></div>
+      <div class="foot-links">
+        <a href="https://github.com/asad-ali-sajjad" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/asad-ali-sajjad" target="_blank" rel="noopener">LinkedIn</a>
+        <button id="copyEmailBtn" type="button">Copy Email</button>
+      </div>
+    </div>
+  </footer>
 
-      // Helpful hint if visitor hits an old repository slug
-      const normalized = path.toLowerCase();
-      if (normalized.startsWith("/cs-mcq-hub")) {
-        const banner = document.getElementById("alias-banner");
-        const link = document.getElementById("alias-link");
-        if (banner && link) {
-          link.href = "/reviseloop/";
-          link.textContent = "/reviseloop/";
-          banner.style.display = "block";
-        }
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('on'), 2200);
+    }
+
+    /* Sync Day/Night theme with main portfolio */
+    const storedTheme = localStorage.getItem('theme') || localStorage.getItem('portfolio-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (storedTheme === 'night' || storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+      root.classList.add('night');
+      themeBtn.textContent = 'Day';
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isNight = root.classList.toggle('night');
+      themeBtn.textContent = isNight ? 'Day' : 'Night';
+      localStorage.setItem('theme', isNight ? 'night' : 'light');
+    });
+
+    /* Display actual broken path + Smart Route Suggestion */
+    const rawPath = window.location.pathname || '/404';
+    document.getElementById('badPathText').textContent = rawPath;
+    document.getElementById('chipPath').textContent = `GET ${rawPath}`;
+
+    const ROUTE_HINTS = [
+      { keys: ['mediai', 'clinic', 'health', 'telemedicine'], label: 'MediAI Care (Featured Project)', href: '/#work' },
+      { keys: ['plant', 'flora', 'disease', 'leaf', 'ai', 'ml'], label: 'FloraScan AI & Selected Work', href: '/#work' },
+      { keys: ['revise', 'quiz', 'mcq', 'exam', 'study'], label: 'ReviseLoop (Interactive CS Quiz App)', href: '/#work' },
+      { keys: ['bank', 'cpp', 'sql', 'library', 'json', 'glimpse', 'nexus'], label: 'Selected Work Showcase', href: '/#work' },
+      { keys: ['work', 'project', 'portfolio', 'case'], label: 'Selected Work (10 Featured Projects)', href: '/#work' },
+      { keys: ['lab', 'demo', 'bst', 'guard', 'sandbox'], label: 'Interactive Guardrail Lab', href: '/#lab' },
+      { keys: ['tool', 'stack', 'skill', 'lang'], label: 'Tech Stack & Toolkit', href: '/#toolkit' },
+      { keys: ['repo', 'github', 'code', 'git'], label: 'All 18 GitHub Repositories', href: '/#repos' },
+      { keys: ['about', 'bio', 'resume', 'cv'], label: 'About & Engineering Values', href: '/#about' },
+      { keys: ['contact', 'hire', 'email', 'mail'], label: 'Contact & Direct Message', href: '/#contact' }
+    ];
+
+    const lowerPath = rawPath.toLowerCase();
+    const matched = ROUTE_HINTS.find((r) => r.keys.some((k) => lowerPath.includes(k)));
+    if (matched) {
+      const hintBox = document.getElementById('smartHint');
+      document.getElementById('smartHintText').innerHTML = `Looks like you were looking for <strong>${matched.label}</strong>.`;
+      document.getElementById('smartHintLink').href = matched.href;
+      hintBox.classList.add('show');
+    }
+
+    /* Random Featured Project Jump */
+    const LIVE_DEMOS = [
+      'https://mediai-care-gamma.vercel.app',
+      'https://florascan-ai.vercel.app',
+      'https://asad-ali-sajjad.me/reviseloop/',
+      'https://asad-ali-sajjad.me/json-reader/',
+      'https://glimpse-tawny.vercel.app',
+      'https://business-nexus-phi.vercel.app'
+    ];
+    document.getElementById('luckyBtn').addEventListener('click', () => {
+      const pick = LIVE_DEMOS[Math.floor(Math.random() * LIVE_DEMOS.length)];
+      window.location.href = pick;
+    });
+
+    /* Copy Broken URL & Copy Email */
+    document.getElementById('copyPathBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Broken URL copied');
+      } catch {
+        showToast('Copy unavailable in this browser');
       }
-    })();
+    });
+
+    document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('imasad789@gmail.com');
+        showToast('imasad789@gmail.com copied');
+      } catch {
+        window.location.href = 'mailto:imasad789@gmail.com';
+      }
+    });
+
+    /* Subtle 3D Pointer Tilt on the 404 Card (matches projects.js) */
+    const card = document.getElementById('stageCard');
+    if (window.matchMedia('(pointer: fine)').matches) {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${(x * 7).toFixed(2)}deg`);
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.removeProperty('--rx');
+        card.style.removeProperty('--ry');
+      });
+    }
+
+    /* Keyboard Navigation Shortcuts */
+    window.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === 'h') window.location.href = '/';
+      if (k === 'w') window.location.href = '/#work';
+    });
   </script>
 </body>
 </html>

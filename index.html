@@ -1,455 +1,328 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Asad Ali Sajjad | Software & AI Developer</title>
-  <meta name="description" content="Portfolio of Asad Ali Sajjad — Full-Stack Web, AI/ML, and Systems Developer building practical web platforms, clinical AI assistants, and database architectures." />
-  <meta name="theme-color" content="#090d16" />
-  <link rel="canonical" href="https://asad-ali-sajjad.me/" />
-
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23090d16'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='28' fill='%2338bdf8'%3E%26lt;/%26gt;%3C/text%3E%3C/svg%3E" />
-
-  <!-- Open Graph & Social Preview Tags -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://asad-ali-sajjad.me/" />
-  <meta property="og:title" content="Asad Ali Sajjad | Software & AI Developer" />
-  <meta property="og:description" content="Full-Stack Web, AI/ML, and Systems Developer. Explore featured projects in Next.js, PyTorch, C++, and SQL." />
-  <meta property="og:image" content="https://github.com/asad-ali-sajjad.png" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Asad Ali Sajjad | Software & AI Developer" />
-  <meta name="twitter:description" content="Full-Stack Web, AI/ML, and Systems Developer." />
-  <meta name="twitter:image" content="https://github.com/asad-ali-sajjad.png" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS & Custom Config -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="js/tailwind.config.js"></script>
-
-  <!-- Custom Stylesheets -->
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/components.css" />
+  <meta name="description" content="Asad Ali Sajjad builds full-stack web apps, applied AI, databases and C++ tools with real guardrails. Projects, live demos and contact.">
+  <meta name="theme-color" content="#f6f5fd">
+  <link rel="canonical" href="https://asad-ali-sajjad.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://asad-ali-sajjad.me/">
+  <meta property="og:title" content="Asad Ali Sajjad | Software & AI Developer">
+  <meta property="og:description" content="Full-stack web, applied AI, databases and C++, built with guardrails.">
+  <meta property="og:image" content="https://github.com/asad-ali-sajjad.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%235b3df5'/%3E%3Ccircle cx='22' cy='24' r='9' fill='%23ffca3a'/%3E%3Ccircle cx='43' cy='30' r='9' fill='%23ff7ab8'/%3E%3Ccircle cx='28' cy='45' r='9' fill='%233ed6a8'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Asad Ali Sajjad",
+      "url": "https://asad-ali-sajjad.me/",
+      "jobTitle": "Software and AI Developer",
+      "sameAs": [
+        "https://github.com/asad-ali-sajjad",
+        "https://www.linkedin.com/in/asad-ali-sajjad"
+      ]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
 </head>
-<body class="antialiased selection:bg-sky-400 selection:text-slate-950">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Accessibility Skip Link -->
-  <a href="#main-content"
-     class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-sky-400 focus:text-slate-950 focus:font-mono focus:text-xs focus:font-semibold">
-    Skip to content
-  </a>
-
-  <!-- Navigation -->
-  <header class="fixed top-0 inset-x-0 z-50 glass-nav">
-    <div class="scroll-progress" aria-hidden="true"></div>
-
-    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#" class="font-mono text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
-        <span>asad-ali-sajjad<span class="text-sky-400">.me</span></span>
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="#projects" data-nav-link class="nav-link hover:text-sky-400 transition">Projects</a>
-        <a href="#skills" data-nav-link class="nav-link hover:text-sky-400 transition">Tech Stack</a>
-        <a href="#about" data-nav-link class="nav-link hover:text-sky-400 transition">About</a>
-        <a href="#contact" data-nav-link class="nav-link hover:text-sky-400 transition">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-2.5">
-        <a href="https://github.com/asad-ali-sajjad" target="_blank" rel="noopener noreferrer"
-           class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800/90 hover:bg-slate-700 text-white border border-slate-700 transition flex items-center gap-2">
-          <svg aria-hidden="true" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          <span>GitHub</span>
-        </a>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn"
-                type="button"
-                aria-label="Toggle navigation menu"
-                aria-expanded="false"
-                aria-controls="mobile-menu"
-                class="md:hidden p-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-          <svg id="menu-icon-open" aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menu-icon-close" aria-hidden="true" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
+  <header class="top" id="topNav">
+    <a class="brand" href="#home" aria-label="Asad Ali Sajjad, home">
+      <span class="mark">AAS</span>
+      <span class="name">Asad Ali Sajjad</span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#lab">Lab</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#repos">Repos</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="tools">
+      <button class="btn ghost" id="cmdBtn" type="button" aria-label="Open search">Search <kbd>Ctrl K</kbd></button>
+      <button class="btn ghost" id="themeBtn" type="button" aria-label="Switch to night theme">Night</button>
+      <a class="btn hide-sm" href="#contact">Contact</a>
     </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden mobile-drawer border-t border-slate-800/90 px-5 py-4">
-      <nav aria-label="Mobile Navigation" class="flex flex-col gap-3 text-sm font-medium text-slate-300">
-        <a href="#projects" data-mobile-link class="py-2 px-3 rounded-lg hover:bg-slate-800/70 hover:text-sky-400 transition">Projects</a>
-        <a href="#skills" data-mobile-link class="py-2 px-3 rounded-lg hover:bg-slate-800/70 hover:text-sky-400 transition">Tech Stack</a>
-        <a href="#about" data-mobile-link class="py-2 px-3 rounded-lg hover:bg-slate-800/70 hover:text-sky-400 transition">About</a>
-        <a href="#contact" data-mobile-link class="py-2 px-3 rounded-lg hover:bg-slate-800/70 hover:text-sky-400 transition">Contact</a>
-      </nav>
-    </div>
+    <div class="progress" id="progress"></div>
   </header>
 
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 hero-glow overflow-hidden">
-      <div class="bg-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+  <nav class="dock" id="bottomDock" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#lab">Lab</a>
+    <a href="#toolkit">Tools</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-      <div class="relative max-w-6xl mx-auto px-5">
-        <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
-          <div class="flex-1 text-center md:text-left">
-            <div class="status-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 font-mono text-xs mb-6">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              Available for Software &amp; AI Projects
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-4">
-              Hi, I'm <span class="hero-name-gradient bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent">Asad Ali Sajjad</span>
-            </h1>
-
-            <div class="font-mono text-lg sm:text-xl text-slate-300 mb-6 h-8" aria-live="polite">
-              <span class="text-sky-400">&gt;</span> <span id="typed-role">Full-Stack Web Developer</span><span class="cursor-blink text-sky-400" aria-hidden="true">|</span>
-            </div>
-
-            <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto md:mx-0 leading-relaxed mb-8">
-              Developer passionate about building practical full-stack web platforms, AI-powered diagnostic assistants, database architectures, and clean command-line tools. Turning ideas into working code.
-            </p>
-
-            <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
-              <a href="#projects"
-                 class="cta-primary-btn px-6 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 hover:opacity-95 transition shadow-lg shadow-sky-500/20">
-                Explore My Projects
-              </a>
-              <a href="#contact"
-                 class="px-6 py-3 rounded-xl font-semibold text-sm bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 transition">
-                Get in Touch
-              </a>
-            </div>
-
-            <!-- Quick Stats -->
-            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto md:mx-0 mt-10 pt-8 border-t border-slate-800/80">
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="rise">
+            <span class="available"><i></i>Open to software and AI roles</span>
+            <div class="who no-photo">
+              <img id="avatar" alt="Asad Ali Sajjad" width="52" height="52">
               <div>
-                <div class="text-2xl font-bold text-white tabular-nums" id="stat-repo-count">20+</div>
-                <div class="text-xs text-slate-400 font-mono">Repositories</div>
-              </div>
-              <div>
-                <div class="text-2xl font-bold text-sky-400">Full-Stack</div>
-                <div class="text-xs text-slate-400 font-mono">&amp; AI Systems</div>
-              </div>
-              <div>
-                <div class="text-2xl font-bold text-indigo-400">C++ / SQL</div>
-                <div class="text-xs text-slate-400 font-mono">Core CS</div>
+                <b>Asad Ali Sajjad</b>
+                <span>Software and AI developer</span>
               </div>
             </div>
+            <h1>I build software with <em>guardrails</em>.</h1>
+            <p class="lede">Full-stack web, applied AI, databases and C++. My clinic platform blocks double-bookings <strong>inside PostgreSQL</strong>, and my leaf classifier <strong>refuses to guess</strong> when it’s less than 65% sure.</p>
+            <div class="actions">
+              <a class="btn" href="#work">See my work</a>
+              <a class="btn ghost" href="#lab">Try the guardrail lab</a>
+            </div>
+            <div class="quick" id="quick"></div>
           </div>
 
-          <!-- Profile Card / Avatar -->
-          <div class="relative group">
-            <div class="absolute -inset-1 bg-gradient-to-r from-sky-400 to-indigo-500 rounded-3xl blur opacity-30 group-hover:opacity-55 transition duration-500"></div>
-            <div class="relative bg-slate-900/95 border border-slate-800 p-6 rounded-3xl w-72 sm:w-80 shadow-2xl">
-              <img
-                src="https://github.com/asad-ali-sajjad.png"
-                alt="Asad Ali Sajjad GitHub Avatar"
-                width="112"
-                height="112"
-                class="w-28 h-28 rounded-2xl mx-auto object-cover border-2 border-sky-400/40 shadow-lg mb-4"
-              />
-              <div class="text-center">
-                <h2 class="text-lg font-bold text-white">Asad Ali Sajjad</h2>
-                <p class="font-mono text-xs text-sky-400 mb-3">@asad-ali-sajjad</p>
-                <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs mb-4">
-                  💻 Trying to Code
-                </span>
-
-                <!-- IDE-Style Code Snippet -->
-                <div class="text-left bg-slate-950/95 rounded-xl overflow-hidden border border-slate-800/90">
-                  <div class="flex items-center justify-between px-3 py-1.5 bg-slate-900/90 border-b border-slate-800/80">
-                    <div class="flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-rose-500/80"></span>
-                      <span class="w-2 h-2 rounded-full bg-amber-400/80"></span>
-                      <span class="w-2 h-2 rounded-full bg-emerald-500/80"></span>
-                    </div>
-                    <span class="font-mono text-[10px] text-slate-500">developer.ts</span>
-                  </div>
-                  <div class="p-3 font-mono text-xs text-slate-400 space-y-1">
-                    <div class="flex gap-2.5"><span class="text-slate-600 select-none">1</span><span><span class="text-emerald-400">const</span> domain = <span class="text-amber-300">"asad-ali-sajjad.me"</span>;</span></div>
-                    <div class="flex gap-2.5"><span class="text-slate-600 select-none">2</span><span><span class="text-emerald-400">const</span> focus = [<span class="text-sky-300">"AI"</span>, <span class="text-sky-300">"Web"</span>, <span class="text-sky-300">"Systems"</span>];</span></div>
-                    <div class="flex gap-2.5"><span class="text-slate-600 select-none">3</span><span><span class="text-emerald-400">const</span> status = <span class="text-purple-300">"Building..."</span>;</span></div>
-                  </div>
-                </div>
-              </div>
+          <div class="showcase rise d2">
+            <div class="show-head">
+              <b>Featured projects</b>
+              <span>Swipe or tap Next</span>
+            </div>
+            <div class="deck" id="deck"></div>
+            <div class="deck-nav">
+              <button type="button" data-step="-1" aria-label="Previous project">Previous</button>
+              <span id="deckCount" aria-live="polite"></span>
+              <button type="button" data-step="1" aria-label="Next project">Next</button>
             </div>
           </div>
         </div>
+
+        <div class="stats" id="stats"></div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 border-t border-slate-800/70">
-      <div class="max-w-6xl mx-auto px-5">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-6">
-          <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">// Featured Work</p>
-            <h2 class="text-3xl sm:text-4xl font-bold text-white">Pinned &amp; Featured Projects</h2>
+    <!-- Work -->
+    <section id="work">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">01 · Selected work</span>
+          <h2>Projects that fail safely</h2>
+          <p>Healthcare platforms, computer vision, study tools and database systems. Each cover is an illustration of how the project works, not a screenshot.</p>
+        </div>
+        <div class="bar">
+          <div class="segment" id="segment" role="group" aria-label="Filter projects">
+            <span></span>
+            <button type="button" data-k="all" aria-pressed="true">All</button>
+            <button type="button" data-k="ai" aria-pressed="false">AI</button>
+            <button type="button" data-k="web" aria-pressed="false">Web</button>
+            <button type="button" data-k="sys" aria-pressed="false">Systems</button>
           </div>
-
-          <!-- Search & Interactive Category Filter -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <div class="relative">
-              <input
-                id="project-search"
-                type="search"
-                placeholder="Search tech or repo..."
-                aria-label="Search projects by name or technology"
-                class="search-input w-full sm:w-56 pl-9 pr-8 py-2 rounded-lg text-xs font-mono bg-slate-900 border border-slate-700 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-400 transition"
-              />
-              <svg aria-hidden="true" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-              </svg>
-              <kbd class="search-kbd hidden sm:inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-mono text-slate-500 bg-slate-800/90 border border-slate-700 rounded absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">/</kbd>
-            </div>
-
-            <div class="flex flex-wrap gap-2" id="filter-container" role="group" aria-label="Filter projects by category">
-              <button data-filter="all" aria-pressed="true" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-mono border border-slate-700 text-slate-300 hover:border-sky-400 transition">
-                All
-              </button>
-              <button data-filter="ai" aria-pressed="false" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono border border-slate-700 text-slate-300 hover:border-sky-400 transition">
-                AI &amp; ML
-              </button>
-              <button data-filter="web" aria-pressed="false" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono border border-slate-700 text-slate-300 hover:border-sky-400 transition">
-                Full-Stack Web
-              </button>
-              <button data-filter="systems" aria-pressed="false" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono border border-slate-700 text-slate-300 hover:border-sky-400 transition">
-                C++ &amp; SQL
-              </button>
-            </div>
-          </div>
+          <input class="field search" type="search" id="search" placeholder="Search projects or tools ( / )" aria-label="Search projects">
         </div>
-
-        <!-- Projects Grid -->
-        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Cards injected by js/modules/projects.js -->
-        </div>
-
-        <div class="text-center mt-12">
-          <a href="https://github.com/asad-ali-sajjad?tab=repositories" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-mono text-sm bg-slate-900 hover:bg-slate-800 text-sky-400 border border-slate-700 transition">
-            <span>View All 20+ Repositories on GitHub</span>
-            <span>&rarr;</span>
-          </a>
-        </div>
+        <div class="grid" id="grid" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- Tech Stack Section -->
-    <section id="skills" class="py-20 border-t border-slate-800/70 bg-slate-950/50">
-      <div class="max-w-6xl mx-auto px-5">
-        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-          <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">// Technical Arsenal</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-3">Languages &amp; Technologies</h2>
-          <p class="text-slate-400 text-sm sm:text-base">
-            Tools and frameworks used across my pinned healthcare, AI diagnostics, enterprise, and database engineering repositories.
-          </p>
+    <!-- Guardrail Lab -->
+    <section id="lab">
+      <div class="wrap reveal">
+        <div class="head">
+          <span class="eyebrow">02 · Guardrail lab</span>
+          <h2>Try the guardrails</h2>
+          <p>Three ideas from my projects as small browser simulations. They don’t run the real model, database or C++ code, but they follow the same logic.</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="project-card stack-card-sky p-6 rounded-2xl reveal">
-            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-xl mb-4">🌐</div>
-            <h3 class="font-bold text-white mb-2">Frontend &amp; Web</h3>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Responsive interfaces, interactive study workspaces, and modern web apps.</p>
-            <div class="flex flex-wrap gap-2 font-mono text-xs">
-              <span class="px-2.5 py-1 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20">TypeScript</span>
-              <span class="px-2.5 py-1 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20">Next.js</span>
-              <span class="px-2.5 py-1 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20">JavaScript</span>
-              <span class="px-2.5 py-1 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20">HTML5 / CSS3</span>
-            </div>
-          </div>
-
-          <div class="project-card stack-card-indigo p-6 rounded-2xl reveal">
-            <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-xl mb-4">🤖</div>
-            <h3 class="font-bold text-white mb-2">AI &amp; Machine Learning</h3>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Deep learning computer vision, RAG assistants, and clinical screening AI.</p>
-            <div class="flex flex-wrap gap-2 font-mono text-xs">
-              <span class="px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Python</span>
-              <span class="px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">PyTorch</span>
-              <span class="px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Streamlit</span>
-              <span class="px-2.5 py-1 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">RAG / LLMs</span>
-            </div>
-          </div>
-
-          <div class="project-card stack-card-emerald p-6 rounded-2xl reveal">
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-xl mb-4">🗄️</div>
-            <h3 class="font-bold text-white mb-2">Backend &amp; Databases</h3>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Relational schema design, stored procedures, triggers, and REST APIs.</p>
-            <div class="flex flex-wrap gap-2 font-mono text-xs">
-              <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">PostgreSQL</span>
-              <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">MS SQL / T-SQL</span>
-              <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">PHP / MySQL</span>
-              <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Express / MongoDB</span>
-            </div>
-          </div>
-
-          <div class="project-card stack-card-purple p-6 rounded-2xl reveal">
-            <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-xl mb-4">⚙️</div>
-            <h3 class="font-bold text-white mb-2">Systems &amp; Core CS</h3>
-            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Data structures, role-based access systems, and version control workflows.</p>
-            <div class="flex flex-wrap gap-2 font-mono text-xs">
-              <span class="px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">C++</span>
-              <span class="px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">Java</span>
-              <span class="px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">Data Structures</span>
-              <span class="px-2.5 py-1 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">Git &amp; GitHub</span>
-            </div>
-          </div>
+        <div class="chips" role="tablist" aria-label="Lab demos">
+          <button class="chip" type="button" role="tab" id="tab-gate" aria-controls="pane-gate" aria-selected="true">Confidence gate</button>
+          <button class="chip" type="button" role="tab" id="tab-book" aria-controls="pane-book" aria-selected="false">Booking lock</button>
+          <button class="chip" type="button" role="tab" id="tab-tree" aria-controls="pane-tree" aria-selected="false">Search tree</button>
         </div>
-      </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 border-t border-slate-800/70">
-      <div class="max-w-6xl mx-auto px-5">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
-          <div class="lg:col-span-7">
-            <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-2">// About Me</p>
-            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Engineering Practical Software From Database to UI</h2>
-            <p class="text-slate-400 leading-relaxed mb-4">
-              I focus on building software that solves concrete problems—ranging from multi-clinic healthcare platforms and human-in-the-loop AI diagnostic tools to normalized relational databases and low-level C++ systems.
-            </p>
-            <p class="text-slate-400 leading-relaxed">
-              My workflow emphasizes clean architecture, strong data integrity, and intuitive user interfaces—bridging core Computer Science fundamentals with modern web and machine learning stacks.
+        <div class="panel" role="tabpanel" id="pane-gate" aria-labelledby="tab-gate">
+          <div class="pad">
+            <h3>Should the model answer?</h3>
+            <p>FloraScan AI marks any prediction below 65% confidence as “Unrecognized” instead of guessing. Pick a top class, then move its confidence.</p>
+            <div class="chips" id="classes"></div>
+            <p>
+              <label for="conf">Top-class confidence: <strong id="confOut"></strong></label>
+              <input type="range" id="conf" min="20" max="100" value="82">
             </p>
           </div>
+          <div class="pad demo" style="--t:#d6f7eb">
+            <div class="verdict" id="verdict" aria-live="polite"></div>
+            <div class="gauge"><i id="fill"></i><span></span></div>
+            <p>Reported test accuracy: custom CNN 96.53% (724 of 750 images), ResNet-18 94.13%. Test accuracy is not the same as the model’s confidence on a single photo.</p>
+          </div>
+        </div>
 
-          <div class="lg:col-span-5 grid grid-cols-1 gap-4">
-            <div class="surface-card p-5 rounded-2xl">
-              <div class="font-mono text-xs text-sky-400 mb-1">01 // Applied AI &amp; Healthcare</div>
-              <p class="text-sm text-slate-300">Integrating deep learning vision models and RAG pipelines into real clinical and agricultural workflows.</p>
+        <div class="panel" role="tabpanel" id="pane-book" aria-labelledby="tab-book" hidden>
+          <div class="pad">
+            <h3>Two patients, one slot</h3>
+            <p>MediAI Care uses a partial unique index, <code>uniq_active_slot</code>, so PostgreSQL rejects a second active booking for the same doctor and time. Switch it off to see an unprotected table.</p>
+            <label class="check"><input type="checkbox" id="lock" checked>Enable uniq_active_slot</label>
+            <div class="actions">
+              <button class="btn" type="button" id="race">Send both requests</button>
+              <button class="btn ghost" type="button" id="resetSlot">Reset slot</button>
             </div>
-            <div class="surface-card p-5 rounded-2xl">
-              <div class="font-mono text-xs text-indigo-400 mb-1">02 // Full-Stack &amp; Offline-First Web</div>
-              <p class="text-sm text-slate-300">Building responsive TypeScript/Next.js applications and zero-backend interactive study workspaces.</p>
+          </div>
+          <div class="pad demo" style="--t:#e9e4ff">
+            <div class="slot">
+              <strong>Dr. Sara · 10:30</strong>
+              <div id="bookings"></div>
             </div>
-            <div class="surface-card p-5 rounded-2xl">
-              <div class="font-mono text-xs text-emerald-400 mb-1">03 // Relational Databases &amp; Systems</div>
-              <p class="text-sm text-slate-300">Designing normalized SQL schemas, stored procedures, triggers, and data-structure-driven C++ tools.</p>
+            <div class="log" id="log" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="pane-tree" aria-labelledby="tab-tree" hidden>
+          <div class="pad">
+            <h3>Sort customers with a tree</h3>
+            <p>The C++ bank system stores customers in a hand-written binary search tree, so an in-order walk lists them alphabetically.</p>
+            <form id="treeForm">
+              <input class="field" id="nameInput" maxlength="7" placeholder="Add a name" aria-label="Customer name">
+              <button class="btn" type="submit">Add name</button>
+            </form>
+            <div class="actions" style="margin-top:.6rem">
+              <button class="btn ghost" type="button" id="walk">Walk in order</button>
+              <button class="btn ghost" type="button" id="resetTree">Reset tree</button>
             </div>
+            <p id="walkOut" aria-live="polite"></p>
+          </div>
+          <div class="demo treebox" style="--t:#fff0bd">
+            <svg id="tree" role="img" aria-label="Binary search tree of sample names"></svg>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 border-t border-slate-800/70 bg-slate-950/40">
-      <div class="max-w-4xl mx-auto px-5 reveal">
-        <div class="surface-card rounded-3xl p-8 sm:p-12 text-center">
-          <p class="font-mono text-xs uppercase tracking-widest text-sky-400 mb-3">// Let's Connect</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">Want to Collaborate or Discuss a Project?</h2>
-          <p class="text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed">
-            Whether it's building full-stack web apps, integrating AI models, or optimizing database systems, feel free to reach out or explore my repositories on GitHub.
-          </p>
+    <!-- Toolkit -->
+    <section id="toolkit">
+      <div class="wrap reveal">
+        <div class="head">
+          <span class="eyebrow">03 · Toolkit</span>
+          <h2>What I build with</h2>
+          <p>The bar shows code by bytes across all <span data-stat="repos">18</span> public repositories. It measures volume, not skill. Pick a tool below to see where I’ve used it.</p>
+        </div>
+        <div class="langbar" id="langbar"></div>
+        <div class="langinfo" id="langInfo" aria-live="polite">Select a language to see its share</div>
+        <div class="chips key" id="langKey"></div>
+        <div class="toolbox" id="toolbox"></div>
+        <div class="matches" id="matches" aria-live="polite">Select a tool to see the projects that use it.</div>
+      </div>
+    </section>
 
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-            <a href="mailto:imasad789@gmail.com"
-               class="cta-primary-btn w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 hover:opacity-95 transition">
-              ✉️ imasad789@gmail.com
-            </a>
-            <button id="copy-btn"
-                    type="button"
-                    class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-mono text-sm bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">
-              📋 Copy Email Address
-            </button>
-            <a href="https://github.com/asad-ali-sajjad" target="_blank" rel="noopener noreferrer"
-               class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold text-sm bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition">
-              🐙 github.com/asad-ali-sajjad
-            </a>
+    <!-- Repositories -->
+    <section id="repos">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">04 · Repositories</span>
+          <h2>Everything on GitHub</h2>
+          <p>All <span data-stat="repos">18</span> public repositories, from complete apps to guides and experiments. Data synced <span data-stat="synced">November 29, 2026</span>.</p>
+        </div>
+        <div class="bar">
+          <div class="chips" id="repoFilter" role="group" aria-label="Filter repositories"></div>
+          <button class="chip" type="button" id="sort">Sorted by newest</button>
+        </div>
+        <div class="repo-grid" id="repoGrid"></div>
+        <div class="actions" style="justify-content:center;margin-top:1.5rem">
+          <button class="btn ghost" type="button" id="showRepos" aria-expanded="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="wrap reveal">
+        <div class="head">
+          <span class="eyebrow">05 · About</span>
+          <h2>From database to interface</h2>
+        </div>
+        <div class="about">
+          <div class="about-text">
+            <p>I’m a software developer who enjoys the parts of a system most people never see: <strong>the constraint that stops a double-booking, the threshold that stops a model from bluffing, the transaction that rolls back cleanly.</strong></p>
+            <p>I work across the stack, from Next.js and React interfaces to PostgreSQL, T-SQL and MongoDB, PyTorch models and C++ data structures. Midnight commits, cinema and dark mode keep me going.</p>
+            <ul class="facts" id="facts"></ul>
           </div>
-
-          <p class="font-mono text-xs text-slate-500">
-            Hosted on GitHub Pages &bull; Custom Domain: asad-ali-sajjad.me
-          </p>
+          <div class="values" id="values"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/70 bg-slate-950/60 text-slate-400">
-    <div class="max-w-6xl mx-auto px-5 py-10">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800/70">
+  <!-- Contact Footer -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="cta">
         <div>
-          <a href="#" class="font-mono text-base font-bold text-white flex items-center gap-2 mb-1.5">
-            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-            <span>asad-ali-sajjad<span class="text-sky-400">.me</span></span>
-          </a>
-          <p class="text-xs text-slate-500">
-            Full-Stack Web, AI/ML &amp; Systems Developer.
-          </p>
+          <span class="eyebrow">06 · Contact</span>
+          <h2>Let’s build something that holds up.</h2>
+          <p>Hiring, collaborating or planning a project? Email me directly, or write a note and it opens as a draft in your email app.</p>
+          <a class="email" id="contactEmail" href="mailto:imasad789@gmail.com">imasad789@gmail.com</a>
+          <div class="actions">
+            <button class="btn" type="button" id="copyEmail">Copy email address</button>
+            <a class="btn ghost" id="linkedinBtn" href="https://www.linkedin.com/in/asad-ali-sajjad" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
         </div>
-
-        <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono">
-          <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
-          <a href="#skills" class="hover:text-sky-400 transition">Tech Stack</a>
-          <a href="#about" class="hover:text-sky-400 transition">About</a>
-          <a href="#contact" class="hover:text-sky-400 transition">Contact</a>
-        </nav>
-
-        <div class="flex items-center gap-4 text-xs font-mono">
-          <a href="https://github.com/asad-ali-sajjad" target="_blank" rel="noopener noreferrer"
-             class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-sky-400 border border-slate-800 transition">
-            GitHub
-          </a>
-          <a href="mailto:imasad789@gmail.com"
-             class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-sky-400 border border-slate-800 transition">
-            Email
-          </a>
-        </div>
+        <form class="note-form" id="noteForm">
+          <label>Your name<input class="field" id="nName" required maxlength="60" autocomplete="name"></label>
+          <label>Topic
+            <select class="field" id="nTopic">
+              <option>A role or internship</option>
+              <option>A web project</option>
+              <option>AI or computer vision</option>
+              <option>Databases or systems</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Message<textarea class="field" id="nMsg" required maxlength="800"></textarea></label>
+          <button class="btn" type="submit">Open email draft</button>
+          <p id="nStatus" role="status"></p>
+        </form>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-500">
-        <div>&copy; <span id="current-year">2026</span> Asad Ali Sajjad. All rights reserved.</div>
-        <div>Built with HTML5, Tailwind CSS &amp; Vanilla JS</div>
+      <div class="foot-cols">
+        <div>
+          <h3>Explore</h3>
+          <a href="#work">Selected work</a>
+          <a href="#lab">Guardrail lab</a>
+          <a href="#toolkit">Toolkit</a>
+          <a href="#repos">Repositories</a>
+          <a href="#about">About</a>
+        </div>
+        <div id="footLive"></div>
+        <div id="footConnect"></div>
+      </div>
+
+      <svg class="wordmark" viewBox="0 0 1000 160" role="img" aria-label="Asad Ali Sajjad">
+        <defs>
+          <linearGradient id="wm" x1="0" x2="1000" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#9d87ff"/>
+            <stop offset=".35" stop-color="#ff7ab8"/>
+            <stop offset=".68" stop-color="#ffca3a"/>
+            <stop offset="1" stop-color="#3ed6a8"/>
+          </linearGradient>
+        </defs>
+        <text x="5" y="125" textLength="990" lengthAdjust="spacingAndGlyphs">Asad Ali Sajjad</text>
+      </svg>
+
+      <div class="foot-end">
+        <span>© <span id="year">2026</span> Asad Ali Sajjad · Built with HTML, CSS and JavaScript</span>
+        <a href="#home">Back to top</a>
       </div>
     </div>
   </footer>
 
-  <!-- Back to Top Button -->
-  <button id="back-to-top"
-          type="button"
-          aria-label="Scroll back to top"
-          class="fixed bottom-6 right-6 z-40 hidden p-3 rounded-xl bg-slate-900/90 hover:bg-sky-400 text-sky-400 hover:text-slate-950 border border-slate-700 hover:border-sky-400 shadow-lg transition">
-    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-    </svg>
-  </button>
+  <dialog id="detail" aria-labelledby="detailTitle"></dialog>
+  <dialog id="cmd" aria-label="Search">
+    <input id="cmdInput" placeholder="Search projects, demos and sections" aria-label="Search" autocomplete="off">
+    <ul id="cmdList"></ul>
+  </dialog>
+  <div id="toast" role="status"></div>
 
-  <!-- Keyboard Quick-Search Support ("/" to focus search, "Esc" to clear) -->
-  <script>
-    document.addEventListener("keydown", (e) => {
-      const searchEl = document.getElementById("project-search");
-      if (!searchEl) return;
-      if (
-        e.key === "/" &&
-        !e.ctrlKey &&
-        !e.metaKey &&
-        !e.altKey &&
-        !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)
-      ) {
-        e.preventDefault();
-        searchEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        searchEl.focus({ preventScroll: true });
-      } else if (e.key === "Escape" && document.activeElement === searchEl && searchEl.value) {
-        searchEl.value = "";
-        searchEl.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-    });
-  </script>
-
-  <!-- Modular JavaScript Entry Point -->
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

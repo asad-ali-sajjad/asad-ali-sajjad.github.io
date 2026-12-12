@@ -27,9 +27,10 @@ export const LANG_PALETTE = {
 
 export const TOOLBOX_GROUPS = [
   ['Frontend', '#e7e1ff', ['TypeScript', 'JavaScript', 'React', 'Next.js 15', 'Vite', 'Tailwind CSS', 'Bootstrap 5', 'HTML', 'CSS']],
-  ['AI and ML', '#d3f6e9', ['Python', 'PyTorch', 'Torchvision', 'Streamlit', 'Jupyter Notebook', 'FastAPI']],
+  ['AI and ML', '#d3f6e9', ['Python', 'PyTorch', 'Torchvision', 'TensorFlow', 'Keras', 'Streamlit', 'Jupyter Notebook', 'FastAPI']],
   ['Backend and data', '#ffded7', ['Node.js', 'Express', 'Socket.IO', 'PHP 8', 'PostgreSQL', 'Prisma 6', 'MySQL 8', 'MongoDB', 'T-SQL']],
-  ['Systems and delivery', '#ffefb8', ['C++', 'Data Structures', 'localStorage', 'GitHub Pages']]
+  ['Systems and delivery', '#ffefb8', ['C++', 'Data Structures', 'localStorage', 'GitHub Pages']],
+  ['Other tools', '#d9efff', ['Git', 'GitHub', 'VS Code', 'Linux', 'Windows']]
 ];
 
 export const VALUES = [
@@ -75,6 +76,17 @@ export const PROJECT_UI = {
       'Upload a leaf photo',
       'Two models score it',
       'Under 65% it says Unrecognized'
+    ]
+  },
+  'rnn-vs-bilstm-tweet-sentiment': {
+    title: 'RNN vs. BiLSTM Sentiment',
+    color: 'sky',
+    art: 'sentiment',
+    demoLabel: 'Live studio',
+    path: [
+      'Type or pick a tweet in browser',
+      'Pure-JS Float32 engine runs 3 models',
+      'Compare BiLSTM, LSTM & RNN scores'
     ]
   },
   reviseloop: {

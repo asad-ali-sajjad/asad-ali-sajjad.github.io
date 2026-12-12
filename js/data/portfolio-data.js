@@ -7,87 +7,87 @@ export const PROFILE_META = {
   "bio": "Midnight commits, Python scripts & C++ architecture. Powered by cinema, dark mode & prompt engineering. // JS · React · SQL",
   "location": "",
   "followers": 0,
-  "publicRepos": 18,
-  "trackedRepos": 18,
-  "featuredCount": 10,
-  "activeRepos": 5,
+  "publicRepos": 19,
+  "trackedRepos": 19,
+  "featuredCount": 11,
+  "activeRepos": 6,
   "totalStars": 0,
   "totalForks": 0,
-  "lastSynced": "2026-11-30"
+  "lastSynced": "2026-12-13"
 };
 
 export const TECH_SUMMARY = {
   "byCategory": {
-    "ai": 2,
+    "ai": 3,
     "web": 13,
     "systems": 3
   },
   "byLanguage": [
     {
-      "name": "JavaScript",
-      "color": "#f1e05a",
-      "bytes": 487879,
-      "pct": 24.5
-    },
-    {
       "name": "Jupyter Notebook",
       "color": "#da5b0b",
-      "bytes": 340378,
-      "pct": 17.1
+      "bytes": 1138502,
+      "pct": 28.4
+    },
+    {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "bytes": 928661,
+      "pct": 23.2
+    },
+    {
+      "name": "TypeScript",
+      "color": "#3178c6",
+      "bytes": 630181,
+      "pct": 15.7
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 336625,
-      "pct": 16.9
+      "bytes": 524717,
+      "pct": 13.1
     },
     {
       "name": "PHP",
       "color": "#4F5D95",
       "bytes": 308575,
-      "pct": 15.5
+      "pct": 7.7
     },
     {
       "name": "CSS",
       "color": "#563d7c",
-      "bytes": 202894,
-      "pct": 10.2
-    },
-    {
-      "name": "TypeScript",
-      "color": "#3178c6",
-      "bytes": 107879,
-      "pct": 5.4
+      "bytes": 244256,
+      "pct": 6.1
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "bytes": 85184,
-      "pct": 4.3
+      "bytes": 109247,
+      "pct": 2.7
     },
     {
       "name": "C++",
       "color": "#f34b7d",
       "bytes": 56106,
-      "pct": 2.8
+      "pct": 1.4
     },
     {
       "name": "Java",
       "color": "#b07219",
       "bytes": 49119,
-      "pct": 2.5
+      "pct": 1.2
     },
     {
       "name": "TSQL",
       "color": "#e38c00",
       "bytes": 9068,
-      "pct": 0.5
+      "pct": 0.2
     },
     {
       "name": "PLpgSQL",
       "color": "#38bdf8",
       "bytes": 4643,
-      "pct": 0.2
+      "pct": 0.1
     },
     {
       "name": "Shell",
@@ -118,24 +118,24 @@ export const PROJECTS = [
     "langColor": "#3178c6",
     "languageBreakdown": {
       "TypeScript": {
-        "bytes": 107879,
-        "pct": 93.5
+        "bytes": 630181,
+        "pct": 98.3
       },
       "PLpgSQL": {
         "bytes": 4643,
-        "pct": 4.0
+        "pct": 0.7
       },
       "JavaScript": {
-        "bytes": 1250,
-        "pct": 1.1
+        "bytes": 4083,
+        "pct": 0.6
       },
       "CSS": {
-        "bytes": 807,
-        "pct": 0.7
+        "bytes": 1140,
+        "pct": 0.2
       },
       "Shell": {
         "bytes": 781,
-        "pct": 0.7
+        "pct": 0.1
       }
     },
     "tagline": "Enterprise Multi-Clinic & Telemedicine Platform with Calibrated Human-in-the-Loop AI Screening.",
@@ -173,7 +173,7 @@ export const PROJECTS = [
     "license": "MIT",
     "latestRelease": null,
     "createdAt": "2026-11-04",
-    "updatedAt": "2026-11-10",
+    "updatedAt": "2026-12-11",
     "activityStatus": "active"
   },
   {
@@ -247,6 +247,66 @@ export const PROJECTS = [
     "activityStatus": "active"
   },
   {
+    "id": 1479529030,
+    "slug": "rnn-vs-bilstm-tweet-sentiment",
+    "title": "rnn-vs-bilstm-tweet-sentiment",
+    "aliases": [],
+    "badge": "Featured",
+    "projectStatus": "completed",
+    "category": "ai",
+    "language": "Jupyter Notebook",
+    "langColor": "#da5b0b",
+    "languageBreakdown": {
+      "Jupyter Notebook": {
+        "bytes": 798124,
+        "pct": 80.1
+      },
+      "HTML": {
+        "bytes": 186571,
+        "pct": 18.7
+      },
+      "JavaScript": {
+        "bytes": 11712,
+        "pct": 1.2
+      }
+    },
+    "tagline": "Controlled Deep Learning benchmark comparing SimpleRNN, LSTM, and BiLSTM on airline tweets—paired with a zero-backend browser studio running all three models live.",
+    "description": "Controlled Deep Learning study comparing SimpleRNN, LSTM, and BiLSTM (GloVe 200d) for 3-class US airline tweet sentiment analysis, paired with a zero-backend JavaScript browser inference studio running all three models live.",
+    "problemSolved": "Provides a fair, controlled architectural benchmark across recurrent neural networks on imbalanced tweet data while eliminating server-side ML inference costs and privacy risks via a zero-backend Float32 forward-pass engine in the browser.",
+    "keyFeatures": [
+      "Controlled architectural comparison across SimpleRNN (0.7277 Macro-F1), LSTM (0.7504 Macro-F1), and BiLSTM (0.7560 Macro-F1 / 79.78% accuracy) using identical splits, seeds, and dual GlobalAverage + GlobalMax pooling heads",
+      "Two-stage training pipeline using pretrained GloVe Twitter 200d embeddings (89.0% vocabulary coverage) with 10 frozen warm-up epochs followed by 8 low-LR fine-tuning epochs and AdamW optimization",
+      "Imbalance-aware optimization combining smoothed inverse-frequency class weights and a custom MacroF1Checkpoint callback for minority Neutral/Positive recall",
+      "Zero-backend multi-model Web Studio (infer.js) decoding lossless Float32 Base64 weights to run BiLSTM, LSTM, and SimpleRNN side-by-side in the browser with verified numerical parity (max diff: 5.65e-7) against Python Keras",
+      "Interactive leave-one-out word-influence highlighting, consensus indicators, held-out confusion matrices, and downloadable Keras checkpoints, PDF report, and presentation slides"
+    ],
+    "challengesSolved": [
+      "Eliminated server-side ML hosting costs and latency by writing a pure-JavaScript Float32 forward-pass engine (infer.js) that runs SimpleRNN, LSTM, and BiLSTM directly in the browser with 5.65e-7 numerical parity against Python Keras",
+      "Addressed severe class imbalance (62.7% negative tweets) using smoothed inverse-frequency class weights, two-stage GloVe Twitter 200d fine-tuning, and a custom MacroF1Checkpoint callback",
+      "Maintained identical preprocessing parity between Python and JavaScript—handling CamelCase hashtag splitting, contraction expansion, and emoji demojization"
+    ],
+    "resumeBullets": [
+      "Conducted a controlled Deep Learning benchmark comparing SimpleRNN, LSTM, and BiLSTM architectures with pretrained GloVe Twitter 200d embeddings on 14,640 airline tweets, achieving 0.7560 Macro-F1 (79.78% accuracy).",
+      "Engineered a zero-backend browser inference studio in Vanilla JavaScript that decodes lossless Float32 Base64 weights to run all three neural networks client-side with verified 5.65e-7 numerical parity against TensorFlow/Keras.",
+      "Implemented leave-one-out word-influence visualization, multi-model consensus detection, and full reproducibility artifacts deployed on Vercel."
+    ],
+    "tags": [
+      "TensorFlow / Keras",
+      "NLP",
+      "BiLSTM",
+      "Client-Side ML"
+    ],
+    "repoUrl": "https://github.com/asad-ali-sajjad/rnn-vs-bilstm-tweet-sentiment",
+    "demoUrl": "https://rnn-vs-bilstm-tweet-sentiment.vercel.app",
+    "stars": 0,
+    "forks": 0,
+    "license": null,
+    "latestRelease": null,
+    "createdAt": "2026-12-01",
+    "updatedAt": "2026-12-10",
+    "activityStatus": "active"
+  },
+  {
     "id": 1467953458,
     "slug": "reviseloop",
     "title": "reviseloop",
@@ -258,16 +318,16 @@ export const PROJECTS = [
     "langColor": "#e34c26",
     "languageBreakdown": {
       "JavaScript": {
-        "bytes": 130319,
-        "pct": 48.7
+        "bytes": 518112,
+        "pct": 79.1
       },
       "CSS": {
         "bytes": 85969,
-        "pct": 32.1
+        "pct": 13.1
       },
       "HTML": {
         "bytes": 51212,
-        "pct": 19.1
+        "pct": 7.8
       }
     },
     "tagline": "Study Smarter. Revise Faster. An interactive, offline-friendly MCQ workspace for Computer Science exam preparation.",
@@ -305,7 +365,7 @@ export const PROJECTS = [
     "license": null,
     "latestRelease": null,
     "createdAt": "2026-11-22",
-    "updatedAt": "2026-11-29",
+    "updatedAt": "2026-11-30",
     "activityStatus": "active"
   },
   {
@@ -677,6 +737,48 @@ export const PROJECTS = [
 
 export const ALL_REPOS = [
   {
+    "slug": "asad-ali-sajjad.github.io",
+    "featured": false,
+    "projectStatus": "active",
+    "category": "web",
+    "language": "HTML",
+    "tagline": "Personal developer portfolio website showcasing full-stack web, AI/ML, and database projects.",
+    "description": "A responsive personal developer portfolio website built with HTML5, Tailwind CSS (CDN), and Vanilla JavaScript, hosted on GitHub Pages with automated HTTPS and a custom domain (asad-ali-sajjad.me) to showcase 8 flagship projects across AI/ML, full-stack web, C++, and SQL.",
+    "stars": 0,
+    "updatedAt": "2026-12-12",
+    "activityStatus": "active",
+    "repoUrl": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
+    "demoUrl": "https://asad-ali-sajjad.me/"
+  },
+  {
+    "slug": "mediai-care",
+    "featured": true,
+    "projectStatus": "active",
+    "category": "ai",
+    "language": "TypeScript",
+    "tagline": "Enterprise Multi-Clinic & Telemedicine Platform with Calibrated Human-in-the-Loop AI Screening.",
+    "description": "A multi-clinic appointment, operations, and clinical decision-support healthcare platform built with Next.js 15 and PostgreSQL, extended with a FastAPI AI sidecar for explainable skin-lesion screening and RAG health assistance.",
+    "stars": 0,
+    "updatedAt": "2026-12-11",
+    "activityStatus": "active",
+    "repoUrl": "https://github.com/asad-ali-sajjad/mediai-care",
+    "demoUrl": "https://mediai-care-gamma.vercel.app"
+  },
+  {
+    "slug": "rnn-vs-bilstm-tweet-sentiment",
+    "featured": true,
+    "projectStatus": "completed",
+    "category": "ai",
+    "language": "Jupyter Notebook",
+    "tagline": "Controlled Deep Learning benchmark comparing SimpleRNN, LSTM, and BiLSTM on airline tweets—paired with a zero-backend browser studio running all three models live.",
+    "description": "Controlled Deep Learning study comparing SimpleRNN, LSTM, and BiLSTM (GloVe 200d) for 3-class US airline tweet sentiment analysis, paired with a zero-backend JavaScript browser inference studio running all three models live.",
+    "stars": 0,
+    "updatedAt": "2026-12-10",
+    "activityStatus": "active",
+    "repoUrl": "https://github.com/asad-ali-sajjad/rnn-vs-bilstm-tweet-sentiment",
+    "demoUrl": "https://rnn-vs-bilstm-tweet-sentiment.vercel.app"
+  },
+  {
     "slug": "reviseloop",
     "featured": true,
     "projectStatus": "active",
@@ -685,7 +787,7 @@ export const ALL_REPOS = [
     "tagline": "Study Smarter. Revise Faster. An interactive, offline-friendly MCQ workspace for Computer Science exam preparation.",
     "description": "A fast, zero-backend interactive MCQ practice, mock exam, and mistake-review platform built with vanilla HTML, CSS, and JavaScript, designed to run seamlessly both locally (file://) and on static hosts like GitHub Pages.",
     "stars": 0,
-    "updatedAt": "2026-11-29",
+    "updatedAt": "2026-11-30",
     "activityStatus": "active",
     "repoUrl": "https://github.com/asad-ali-sajjad/reviseloop",
     "demoUrl": "http://asad-ali-sajjad.me/reviseloop/"
@@ -703,34 +805,6 @@ export const ALL_REPOS = [
     "activityStatus": "active",
     "repoUrl": "https://github.com/asad-ali-sajjad/json-reader",
     "demoUrl": "http://asad-ali-sajjad.me/json-reader/"
-  },
-  {
-    "slug": "asad-ali-sajjad.github.io",
-    "featured": false,
-    "projectStatus": "active",
-    "category": "web",
-    "language": "HTML",
-    "tagline": "Personal developer portfolio website showcasing full-stack web, AI/ML, and database projects.",
-    "description": "A responsive personal developer portfolio website built with HTML5, Tailwind CSS (CDN), and Vanilla JavaScript, hosted on GitHub Pages with automated HTTPS and a custom domain (asad-ali-sajjad.me) to showcase 8 flagship projects across AI/ML, full-stack web, C++, and SQL.",
-    "stars": 0,
-    "updatedAt": "2026-11-27",
-    "activityStatus": "active",
-    "repoUrl": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
-    "demoUrl": "https://asad-ali-sajjad.me/"
-  },
-  {
-    "slug": "mediai-care",
-    "featured": true,
-    "projectStatus": "active",
-    "category": "ai",
-    "language": "TypeScript",
-    "tagline": "Enterprise Multi-Clinic & Telemedicine Platform with Calibrated Human-in-the-Loop AI Screening.",
-    "description": "A multi-clinic appointment, operations, and clinical decision-support healthcare platform built with Next.js 15 and PostgreSQL, extended with a FastAPI AI sidecar for explainable skin-lesion screening and RAG health assistance.",
-    "stars": 0,
-    "updatedAt": "2026-11-10",
-    "activityStatus": "active",
-    "repoUrl": "https://github.com/asad-ali-sajjad/mediai-care",
-    "demoUrl": "https://mediai-care-gamma.vercel.app"
   },
   {
     "slug": "plant-disease-diagnostic-system",
@@ -770,7 +844,7 @@ export const ALL_REPOS = [
     "description": "",
     "stars": 0,
     "updatedAt": "2026-06-11",
-    "activityStatus": "maintained",
+    "activityStatus": "dormant",
     "repoUrl": "https://github.com/asad-ali-sajjad/fittrack-app",
     "demoUrl": null
   },

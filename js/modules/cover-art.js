@@ -4,6 +4,7 @@ import { getProjectUI } from '../data/ui-config.js';
 const ART = {
   booking: `<div class="sheetlet">Appointment slots<div class="slots">${'<i></i>'.repeat(12)}</div></div><div class="stamp move">Double booking blocked</div>`,
   scan: `<div class="sheetlet">Above the gate: answer<div class="meter"><i class="move" style="--w:88%"></i></div>Below it: unrecognized<div class="meter"><i class="move" style="--w:42%"></i></div></div>`,
+  sentiment: `<div class="sheetlet">“Delayed 3hrs, bag lost!”<div class="opt right move">Negative · 0.94</div><div class="opt move">BiLSTM vs RNN · F1 0.76</div></div>`,
   quiz: `<div class="sheetlet">Which is last in, first out?<div class="opt move">Queue</div><div class="opt right move">Stack</div><div class="opt move">Tree</div></div>`,
   chat: `<div class="bubble move">Interested in your startup.</div><div class="bubble move">Great, let’s talk.</div><div class="bubble move">Request accepted</div>`,
   ticket: `<div class="sheetlet pass move">Appointment ticket<br><small>Reminder sent 24 hours before</small><div class="tear"></div><div class="barcode"></div></div>`,

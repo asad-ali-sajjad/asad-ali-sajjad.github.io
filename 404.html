@@ -7,214 +7,43 @@
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%235b3df5'/%3E%3Ccircle cx='22' cy='24' r='9' fill='%23ffca3a'/%3E%3Ccircle cx='43' cy='30' r='9' fill='%23ff7ab8'/%3E%3Ccircle cx='28' cy='45' r='9' fill='%233ed6a8'/%3E%3C/svg%3E">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Portfolio CSS Modules (root-relative '/' required for nested 404 routes) -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/controls.css">
+  <link rel="stylesheet" href="/css/navigation.css">
+
+  <!-- 404-Specific Layout & Stage Card Styles -->
   <style>
-    /* ===== Portfolio Design Tokens (Day & Night) ===== */
-    :root {
-      --bg: #f6f5fd;
-      --card: #ffffff;
-      --raised: #eeebfb;
-      --ink: #17133d;
-      --soft: #57537c;
-      --line: #e3e0f2;
-      --violet: #5b3df5;
-      --sun: #ffca3a;
-      --mint: #3ed6a8;
-      --coral: #ff7059;
-      --sky: #55b8ff;
-      --pink: #ff7ab8;
-      --display: 'Bricolage Grotesque', system-ui, sans-serif;
-      --body: 'Figtree', system-ui, sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
-      --shadow: 0 24px 50px -28px rgba(23, 19, 61, 0.35);
-      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-      color-scheme: light;
-    }
-
-    html.night {
-      --bg: #0f0c26;
-      --card: #1a163d;
-      --raised: #262154;
-      --ink: #f5f3ff;
-      --soft: #bab5dc;
-      --line: #322d61;
-      --shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.78);
-      color-scheme: dark;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      overflow-x: hidden;
-    }
-
     body {
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      background: var(--bg);
-      color: var(--ink);
-      font: 400 1.03rem/1.65 var(--body);
-      overflow-x: hidden;
-      transition: background 0.3s, color 0.3s;
+      padding-bottom: 0 !important; /* No mobile bottom dock on 404 */
     }
 
     main {
       flex: 1;
     }
 
-    h1, h2, h3 {
-      font-family: var(--display);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      overflow-wrap: break-word;
-    }
-
     code {
-      font-family: var(--mono);
-      font-size: 0.86em;
-      background: var(--raised);
-      padding: 0.14rem 0.5rem;
-      border-radius: 8px;
-      font-weight: 500;
       word-break: break-all;
     }
 
-    .wrap {
-      width: min(1160px, calc(100% - 2rem));
-      margin-inline: auto;
-    }
-
-    /* ===== Floating Pill Top Navbar ===== */
-    .top {
-      position: fixed;
-      top: calc(12px + env(safe-area-inset-top, 0px));
-      left: 0;
-      right: 0;
-      margin-inline: auto;
-      z-index: 40;
-      width: min(1160px, calc(100% - 1.25rem));
-      height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0 10px;
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      background: color-mix(in srgb, var(--card) 92%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: var(--shadow);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font: 800 1.02rem var(--display);
-      text-decoration: none;
-      color: inherit;
-      white-space: nowrap;
-    }
-
-    .mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: var(--violet);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.84rem;
-      rotate: -5deg;
-      transition: rotate 0.3s var(--ease);
-    }
-
-    .brand:hover .mark {
-      rotate: 4deg;
-    }
-
-    .links {
-      display: flex;
-      align-items: center;
-      gap: 0.2rem;
-    }
-
-    .links a {
-      text-decoration: none;
-      color: inherit;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 0.42rem 0.85rem;
-      border-radius: 99px;
-      transition: background 0.25s;
-    }
-
-    .links a:hover {
-      background: color-mix(in srgb, var(--violet) 16%, transparent);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    /* ===== Shared Controls ===== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.48rem;
-      min-height: 42px;
-      padding: 0.5rem 1.15rem;
-      border: 1.5px solid var(--ink);
-      border-radius: 99px;
-      background: var(--ink);
-      color: var(--card);
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.25s var(--ease), box-shadow 0.25s;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-
-    .btn.primary {
-      background: var(--violet);
-      border-color: var(--violet);
-      color: #fff;
-    }
-
-    .btn.ghost {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--line);
-    }
-
-    .btn.ghost:hover {
-      border-color: var(--ink);
-    }
-
-    .btn.sm {
-      min-height: 36px;
-      padding: 0.35rem 0.9rem;
-      font-size: 0.86rem;
+    @keyframes statusPing {
+      0% { box-shadow: 0 0 0 0 rgba(225, 112, 0, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(225, 112, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 112, 0, 0); }
     }
 
     /* ===== Hero 404 Section ===== */
     .hero {
-      padding: 112px 0 3.25rem;
+      padding: calc(var(--nav-height) + var(--nav-top) + 46px) 0 3.25rem;
       position: relative;
+      overflow: hidden;
     }
 
     .hero::before {
@@ -228,8 +57,29 @@
       mask-image: linear-gradient(#000, transparent 86%);
     }
 
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -110px;
+      right: -8%;
+      width: min(600px, 88vw);
+      height: min(600px, 88vw);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--violet) 22%, transparent) 0%,
+        color-mix(in srgb, var(--pink) 14%, transparent) 45%,
+        transparent 72%
+      );
+      filter: blur(46px);
+      animation: auraFloat 10s ease-in-out infinite alternate;
+    }
+
     .hero .wrap {
       position: relative;
+      z-index: 1;
     }
 
     .hero-grid {
@@ -245,10 +95,17 @@
       gap: 0.55rem;
       background: #ffefb8;
       color: #4f3400;
+      border: 1px solid #f7d97e;
       border-radius: 99px;
       padding: 0.36rem 0.95rem;
       font-weight: 700;
       font-size: 0.88rem;
+    }
+
+    html.night .status-pill {
+      background: color-mix(in srgb, var(--sun) 18%, var(--card));
+      color: var(--sun);
+      border-color: color-mix(in srgb, var(--sun) 35%, transparent);
     }
 
     .status-pill i {
@@ -256,7 +113,8 @@
       height: 9px;
       border-radius: 50%;
       background: #e17000;
-      box-shadow: 0 0 0 4px rgba(225, 112, 0, 0.2);
+      flex-shrink: 0;
+      animation: statusPing 1.8s infinite;
     }
 
     h1 {
@@ -268,7 +126,12 @@
 
     h1 em {
       font-style: normal;
-      background: linear-gradient(transparent 62%, color-mix(in srgb, var(--sun) 65%, transparent) 62%);
+      background-image: linear-gradient(transparent 60%, color-mix(in srgb, var(--sun) 82%, transparent) 60%);
+      background-repeat: no-repeat;
+      background-size: 0% 100%;
+      border-radius: 6px;
+      padding-inline: 0.08em;
+      animation: markerSweep 0.9s var(--ease) 0.25s forwards;
     }
 
     .lede {
@@ -282,7 +145,6 @@
       color: var(--ink);
     }
 
-    /* Smart Route Suggestion Callout */
     .smart-hint {
       display: none;
       align-items: center;
@@ -291,6 +153,7 @@
       flex-wrap: wrap;
       background: #d6f7eb;
       color: #093b2c;
+      border: 1px solid #a7ebd1;
       border-radius: 20px;
       padding: 0.85rem 1.1rem;
       margin-bottom: 1.4rem;
@@ -324,29 +187,47 @@
       color: var(--soft);
     }
 
-    .kbd-tip kbd {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 0.1rem 0.42rem;
-      font-family: var(--mono);
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    /* ===== Tactile Interactive 404 Guardrail Card (Right Column) ===== */
+    /* ===== Tactile Interactive 404 Guardrail Card ===== */
     .stage-card {
+      position: relative;
       background: var(--card);
       border: 1.5px solid var(--line);
       border-radius: 34px;
       padding: 0.85rem;
       box-shadow: var(--shadow);
       transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.22s var(--ease), border-color 0.25s;
+      transition: transform 0.22s var(--ease), border-color 0.25s, box-shadow 0.3s;
     }
 
-    .stage-card:hover {
-      border-color: var(--violet);
+    .stage-card::before {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 2px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s;
+      background: radial-gradient(
+        260px circle at var(--x, 50%) var(--y, 50%),
+        var(--violet),
+        transparent 70%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .stage-card:hover {
+        border-color: color-mix(in srgb, var(--violet) 65%, var(--line));
+        box-shadow: 0 8px 0 var(--shadow-tint), var(--shadow);
+      }
+
+      .stage-card:hover::before {
+        opacity: 1;
+      }
     }
 
     .stage-art {
@@ -416,9 +297,11 @@
     .digit.d2 { rotate: 4deg; background: #5b3df5; color: #ffffff; }
     .digit.d3 { rotate: -3deg; background: #d6f7eb; }
 
-    .stage-card:hover .digit.d1 { transform: translateY(-4px) rotate(-2deg); }
-    .stage-card:hover .digit.d2 { transform: translateY(-7px) rotate(0deg); }
-    .stage-card:hover .digit.d3 { transform: translateY(-4px) rotate(2deg); }
+    @media (hover: hover) and (pointer: fine) {
+      .stage-card:hover .digit.d1 { transform: translateY(-4px) rotate(-2deg); }
+      .stage-card:hover .digit.d2 { transform: translateY(-7px) rotate(0deg); }
+      .stage-card:hover .digit.d3 { transform: translateY(-4px) rotate(2deg); }
+    }
 
     .guard-log {
       background: #17133d;
@@ -428,13 +311,8 @@
       font: 500 0.8rem/1.5 var(--mono);
     }
 
-    .guard-log b {
-      color: #3ed6a8;
-    }
-
-    .guard-log span.warn {
-      color: #ffca3a;
-    }
+    .guard-log b { color: #3ed6a8; }
+    .guard-log span.warn { color: #ffca3a; }
 
     .stage-foot {
       display: flex;
@@ -454,15 +332,6 @@
       padding: 1rem 0 4.5rem;
     }
 
-    .sec-label {
-      font: 700 0.78rem var(--mono);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--violet);
-      margin-bottom: 1rem;
-      display: block;
-    }
-
     .dest-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -473,6 +342,7 @@
       text-decoration: none;
       color: #17133d;
       background: var(--tint, #ede9fe);
+      border: 1.5px solid transparent;
       border-radius: 26px;
       padding: 1.35rem;
       display: flex;
@@ -480,12 +350,21 @@
       justify-content: space-between;
       gap: 1.1rem;
       min-height: 185px;
-      transition: transform 0.28s var(--ease), box-shadow 0.28s;
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.25s;
     }
 
-    .dest-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 22px 42px -24px rgba(23, 19, 61, 0.42);
+    @media (hover: hover) and (pointer: fine) {
+      .dest-card:hover {
+        transform: translateY(-5px);
+        border-color: color-mix(in srgb, var(--accent, var(--violet)) 60%, #17133d);
+        box-shadow: 0 6px 0 color-mix(in srgb, var(--accent, var(--violet)) 55%, var(--tint)), 0 20px 38px -18px color-mix(in srgb, var(--accent, var(--violet)) 45%, transparent);
+      }
+
+      .dest-card:hover .dest-arrow {
+        transform: translate(2px, -2px);
+        background: #17133d;
+        color: #ffffff;
+      }
     }
 
     .dest-top {
@@ -503,6 +382,7 @@
       display: grid;
       place-items: center;
       font-weight: 800;
+      transition: transform 0.25s var(--ease), background 0.25s, color 0.25s;
     }
 
     .dest-card h2 {
@@ -517,7 +397,7 @@
       color: #2f2a59;
     }
 
-    /* ===== Rounded Dark Footer ===== */
+    /* ===== Compact 404 Footer & Toast ===== */
     footer {
       background: #17133d;
       color: #ffffff;
@@ -553,29 +433,32 @@
       padding: 0.42rem 0.95rem;
       font: 700 0.86rem var(--body);
       text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.2s, transform 0.2s var(--ease), border-color 0.2s;
     }
 
-    .foot-links a:hover,
-    .foot-links button:hover {
-      background: rgba(255, 255, 255, 0.2);
+    @media (hover: hover) and (pointer: fine) {
+      .foot-links a:hover,
+      .foot-links button:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: var(--sun);
+        transform: translateY(-2px);
+      }
     }
 
-    /* ===== Toast ===== */
     .toast {
       position: fixed;
       left: 50%;
       bottom: 24px;
       transform: translate(-50%, 140%);
       z-index: 60;
-      background: var(--ink);
-      color: var(--card);
+      background: #17133d;
+      color: #fff;
+      border: 1px solid #6b61b5;
       padding: 0.65rem 1.2rem;
       border-radius: 99px;
       font-weight: 700;
       font-size: 0.92rem;
-      box-shadow: var(--shadow);
+      box-shadow: 0 14px 30px -10px rgba(15, 9, 45, 0.65);
       transition: transform 0.3s var(--ease);
     }
 
@@ -583,7 +466,6 @@
       transform: translate(-50%, 0);
     }
 
-    /* ===== Responsive Breakpoints ===== */
     @media (max-width: 960px) {
       .links { display: none; }
       .hero-grid { grid-template-columns: 1fr; }
@@ -591,17 +473,17 @@
     }
 
     @media (max-width: 580px) {
-      .hero { padding-top: 94px; }
+      .hero { padding-top: calc(var(--nav-height) + var(--nav-top) + 28px); }
       .dest-grid { grid-template-columns: 1fr; }
-      .brand .name { display: none; }
       .cta-row .btn { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+        animation: none !important;
+        transition: none !important;
       }
+      h1 em { background-size: 100% 100% !important; }
     }
   </style>
 </head>
@@ -620,16 +502,15 @@
       <a href="/#about">About</a>
     </nav>
 
-    <div class="nav-actions">
+    <div class="tools">
       <button class="btn ghost sm" id="themeBtn" type="button" aria-label="Toggle theme">Night</button>
-      <a class="btn primary sm" href="/">Home</a>
+      <a class="btn sm" href="/">Home</a>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="wrap hero-grid">
-        <!-- Left Content -->
         <div>
           <span class="status-pill"><i></i>HTTP 404 · Confidence below threshold</span>
           <h1>This route took a <em>wrong turn</em>.</h1>
@@ -637,14 +518,13 @@
             The path <code id="badPathText">/unknown</code> doesn't exist on <strong>asad-ali-sajjad.me</strong>. Rather than guessing, the router safely abstained. Jump back to the main showcase or pick a verified destination below.
           </p>
 
-          <!-- Automatic Smart Suggestion if URL matches a project/section keyword -->
           <div class="smart-hint" id="smartHint" role="status">
             <span id="smartHintText"></span>
             <a id="smartHintLink" href="/">Open match →</a>
           </div>
 
           <div class="cta-row">
-            <a class="btn primary" href="/">← Back to Home</a>
+            <a class="btn" href="/">← Back to Home</a>
             <a class="btn ghost" href="/#work">Explore Selected Work</a>
             <button class="btn ghost" id="luckyBtn" type="button">Random Project ↗</button>
           </div>
@@ -652,7 +532,6 @@
           <p class="kbd-tip">Shortcut: press <kbd>H</kbd> to return home or <kbd>W</kbd> for Selected Work.</p>
         </div>
 
-        <!-- Right Interactive Guardrail Card -->
         <div class="stage-card" id="stageCard">
           <div class="stage-art">
             <div class="win-bar">
@@ -680,12 +559,11 @@
       </div>
     </section>
 
-    <!-- 4 Pastel Destination Cards -->
     <section class="dest-sec" aria-label="Quick destinations">
       <div class="wrap">
-        <span class="sec-label">Verified Destinations</span>
+        <span class="eyebrow">Verified Destinations</span>
         <div class="dest-grid">
-          <a class="dest-card" href="/" style="--tint:#ede9fe">
+          <a class="dest-card" href="/" style="--tint:#ede9fe; --accent:#5b3df5">
             <div class="dest-top">
               <span>01 · OVERVIEW</span>
               <span class="dest-arrow">↗</span>
@@ -696,7 +574,7 @@
             </div>
           </a>
 
-          <a class="dest-card" href="/#work" style="--tint:#d6f7eb">
+          <a class="dest-card" href="/#work" style="--tint:#d6f7eb; --accent:#0e9f76">
             <div class="dest-top">
               <span>02 · FEATURED</span>
               <span class="dest-arrow">↗</span>
@@ -707,7 +585,7 @@
             </div>
           </a>
 
-          <a class="dest-card" href="/#lab" style="--tint:#ffefb8">
+          <a class="dest-card" href="/#lab" style="--tint:#ffefb8; --accent:#c26a00">
             <div class="dest-top">
               <span>03 · INTERACTIVE</span>
               <span class="dest-arrow">↗</span>
@@ -718,7 +596,7 @@
             </div>
           </a>
 
-          <a class="dest-card" href="/#repos" style="--tint:#dff1ff">
+          <a class="dest-card" href="/#repos" style="--tint:#dff1ff; --accent:#2a85d4">
             <div class="dest-top">
               <span>04 · DIRECTORY</span>
               <span class="dest-arrow">↗</span>
@@ -759,7 +637,6 @@
       toastTimer = setTimeout(() => toast.classList.remove('on'), 2200);
     }
 
-    /* Sync Day/Night theme with main portfolio */
     const storedTheme = localStorage.getItem('theme') || localStorage.getItem('portfolio-theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     if (storedTheme === 'night' || storedTheme === 'dark' || (!storedTheme && prefersDark)) {
@@ -773,7 +650,6 @@
       localStorage.setItem('theme', isNight ? 'night' : 'light');
     });
 
-    /* Display actual broken path + Smart Route Suggestion */
     const rawPath = window.location.pathname || '/404';
     document.getElementById('badPathText').textContent = rawPath;
     document.getElementById('chipPath').textContent = `GET ${rawPath}`;
@@ -800,7 +676,6 @@
       hintBox.classList.add('show');
     }
 
-    /* Random Featured Project Jump */
     const LIVE_DEMOS = [
       'https://mediai-care-gamma.vercel.app',
       'https://florascan-ai.vercel.app',
@@ -814,7 +689,6 @@
       window.location.href = pick;
     });
 
-    /* Copy Broken URL & Copy Email */
     document.getElementById('copyPathBtn').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(window.location.href);
@@ -833,13 +707,16 @@
       }
     });
 
-    /* Subtle 3D Pointer Tilt on the 404 Card (matches projects.js) */
     const card = document.getElementById('stageCard');
-    if (window.matchMedia('(pointer: fine)').matches) {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       card.addEventListener('pointermove', (e) => {
         const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
+        const px = e.clientX - r.left;
+        const py = e.clientY - r.top;
+        const x = px / r.width - 0.5;
+        const y = py / r.height - 0.5;
+        card.style.setProperty('--x', `${px}px`);
+        card.style.setProperty('--y', `${py}px`);
         card.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
         card.style.setProperty('--ry', `${(x * 7).toFixed(2)}deg`);
       });
@@ -849,7 +726,6 @@
       });
     }
 
-    /* Keyboard Navigation Shortcuts */
     window.addEventListener('keydown', (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();

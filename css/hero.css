@@ -1,0 +1,451 @@
+/* ===== Hero, Featured Showcase Deck & Stats ===== */
+.hero {
+  padding: calc(var(--nav-height) + var(--nav-top) + 46px) 0 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 15%, transparent) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(#000, transparent 80%);
+  mask-image: linear-gradient(#000, transparent 80%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -8%;
+  width: min(640px, 90vw);
+  height: min(640px, 90vw);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--violet) 22%, transparent) 0%,
+    color-mix(in srgb, var(--pink) 14%, transparent) 45%,
+    transparent 72%
+  );
+  filter: blur(46px);
+  animation: auraFloat 10s ease-in-out infinite alternate;
+}
+
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.available {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  background: #d5f7ea;
+  color: #07593f;
+  border: 1px solid #a7ebd1;
+  border-radius: 99px;
+  padding: 0.35rem 0.9rem;
+  font-weight: 700;
+  font-size: clamp(0.78rem, 3.3vw, 0.9rem);
+}
+
+html.night .available {
+  background: color-mix(in srgb, var(--mint) 18%, var(--card));
+  color: var(--ai);
+  border-color: color-mix(in srgb, var(--mint) 35%, transparent);
+}
+
+.available i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #08966a;
+  flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.4rem 0 0.2rem;
+}
+
+.who img {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: var(--raised);
+  border: 2px solid var(--card);
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .who:hover img {
+    transform: rotate(-4deg) scale(1.06);
+  }
+}
+
+.who.no-photo img {
+  display: none;
+}
+
+.who b {
+  display: block;
+  font: 800 1.1rem var(--display);
+}
+
+.who span {
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+h1 {
+  font-size: clamp(2.05rem, 6.6vw, 5.5rem);
+  line-height: 1.02;
+  font-weight: 800;
+  margin: 1rem 0 1.2rem;
+  letter-spacing: -0.035em;
+}
+
+h1 em {
+  font-style: normal;
+  background-image: linear-gradient(transparent 60%, color-mix(in srgb, var(--sun) 82%, transparent) 60%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  border-radius: 6px;
+  padding-inline: 0.08em;
+  animation: markerSweep 0.9s var(--ease) 0.35s forwards;
+}
+
+.lede {
+  color: var(--soft);
+  font-size: clamp(0.98rem, 3.6vw, 1.15rem);
+  max-width: 52ch;
+  margin-bottom: 1.6rem;
+}
+
+.lede strong {
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.25rem;
+  margin-top: 1.4rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.quick a {
+  text-decoration: none;
+  color: var(--soft);
+  padding: 0.3rem 0;
+  position: relative;
+  transition: color 0.2s, transform 0.25s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quick a:hover {
+    color: var(--ink);
+    transform: translateY(-2px);
+  }
+}
+
+.quick a[target]::after {
+  content: ' ↗';
+  font-size: 0.8em;
+  display: inline-block;
+  transition: transform 0.25s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quick a[target]:hover::after {
+    transform: translate(2px, -2px);
+  }
+}
+
+.quick span {
+  color: var(--soft);
+  font-weight: 600;
+}
+
+/* ===== Featured Deck ===== */
+.showcase {
+  background: linear-gradient(145deg, #7658ff, #4325cf);
+  border-radius: 40px;
+  padding: 1.25rem;
+  box-shadow: 0 40px 70px -35px #3f20c8, inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: #fff;
+  overflow: hidden;
+  min-width: 0;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .showcase:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 48px 80px -32px #3f20c8, inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
+}
+
+.show-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.show-head b {
+  font: 800 1.2rem var(--display);
+}
+
+.show-head span {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.deck {
+  position: relative;
+  height: 380px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dcard {
+  --dx: 0px;
+  --dr: 0deg;
+  position: absolute;
+  left: 0;
+  top: 32px;
+  width: calc(100% - 34px);
+  border: 0;
+  padding: 9px;
+  text-align: left;
+  background: #fff;
+  color: #17133d;
+  border-radius: 30px;
+  box-shadow: 0 24px 40px -22px #11043f;
+  cursor: grab;
+  transform-origin: 50% 100%;
+  transform: translate(calc(var(--p) * 16px + var(--dx)), calc(var(--p) * -11px))
+    rotate(calc(var(--p) * 3.5deg + var(--dr)))
+    scale(calc(1 - var(--p) * 0.04));
+  z-index: calc(20 - var(--p));
+  transition: transform 0.6s var(--ease), opacity 0.4s, visibility 0.4s;
+}
+
+.dcard:active {
+  cursor: grabbing;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .deck:hover .dcard:not(.drag) {
+    transform: translate(calc(var(--p) * 20px + var(--dx)), calc(var(--p) * -14px))
+      rotate(calc(var(--p) * 4.5deg + var(--dr)))
+      scale(calc(1 - var(--p) * 0.04));
+  }
+}
+
+.dcard.drag {
+  transition: none;
+}
+
+.dcard.away {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.dcard .cover {
+  height: 255px;
+  pointer-events: none;
+}
+
+.dcard strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 0.6rem 0.4rem;
+  font: 800 1.2rem var(--display);
+}
+
+.dcard small {
+  font: 700 0.85rem var(--body);
+  background: #eeebfb;
+  border: 1px solid #dcd6f7;
+  border-radius: 99px;
+  padding: 0.2rem 0.75rem;
+  flex-shrink: 0;
+}
+
+.deck-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.deck-nav button {
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  color: #17133d;
+  font-weight: 700;
+  box-shadow: 0 3px 0 rgba(23, 19, 61, 0.28);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .deck-nav button:hover {
+    transform: translateY(-2px);
+    background: var(--sun);
+    box-shadow: 0 5px 0 rgba(23, 19, 61, 0.35);
+  }
+}
+
+.deck-nav button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(23, 19, 61, 0.28);
+}
+
+.deck-nav span {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* ===== Stats ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.75rem;
+}
+
+.stat {
+  border-radius: 28px;
+  padding: 1.25rem 1.5rem;
+  background: var(--t);
+  color: #17133d;
+  font-weight: 600;
+  line-height: 1.35;
+  min-width: 0;
+  border: 1.5px solid transparent;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stat:hover {
+    transform: translateY(-5px) rotate(-1.5deg);
+    border-color: color-mix(in srgb, var(--c, var(--violet)) 55%, #17133d);
+    box-shadow: 0 7px 0 color-mix(in srgb, var(--c, var(--violet)) 65%, var(--t)), 0 18px 34px -14px color-mix(in srgb, var(--c, var(--violet)) 45%, transparent);
+  }
+
+  .stat:nth-child(even):hover {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+.stat b {
+  display: block;
+  font: 800 clamp(1.9rem, 4.5vw, 3rem) / 1.15 var(--display);
+}
+
+/* ===== Hero & Deck Responsive ===== */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .showcase {
+    width: min(560px, 100%);
+    margin-inline: auto;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .hero {
+    padding: calc(var(--nav-height) + var(--nav-top) + 28px) 0 1.5rem;
+  }
+
+  .hero-grid {
+    gap: 2.25rem;
+  }
+
+  .showcase {
+    border-radius: 28px;
+    padding: 0.9rem;
+  }
+
+  .deck {
+    height: 325px;
+  }
+
+  .dcard {
+    top: 24px;
+    width: calc(100% - 24px);
+    border-radius: 22px;
+    transform: translate(calc(var(--p) * 10px + var(--dx)), calc(var(--p) * -8px))
+      rotate(calc(var(--p) * 2.5deg + var(--dr)))
+      scale(calc(1 - var(--p) * 0.04));
+  }
+
+  .dcard .cover {
+    height: 200px;
+    border-radius: 18px;
+  }
+
+  .dcard strong {
+    font-size: 1.05rem;
+    padding: 0.65rem 0.45rem 0.3rem;
+  }
+
+  .stat {
+    border-radius: 22px;
+    padding: 0.95rem 1.05rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 380px) {
+  h1 {
+    font-size: 1.92rem;
+  }
+
+  .actions .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,237 @@
+/* ===== Project Sheet Modal, Command Palette, Toast & Accessibility ===== */
+dialog {
+  margin: auto;
+  width: min(780px, calc(100% - 1rem));
+  max-height: 90dvh;
+  border: 0;
+  border-radius: 34px;
+  padding: 0;
+  background: var(--card);
+  color: var(--ink);
+  overscroll-behavior: contain;
+  box-shadow: 0 32px 70px -20px rgba(10, 6, 35, 0.75);
+}
+
+dialog[open] {
+  animation: dialogPop 0.35s var(--ease) both;
+}
+
+dialog::backdrop {
+  background: rgba(15, 9, 45, 0.68);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+.sheet-top {
+  padding: 0.75rem;
+}
+
+.sheet-top .cover {
+  height: 240px;
+}
+
+.close {
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+  z-index: 3;
+  background: #17133d !important;
+  border-color: #17133d !important;
+  color: #fff !important;
+}
+
+.sheet {
+  padding: 0.75rem 1.75rem 2rem;
+}
+
+.sheet h3 {
+  font-size: clamp(1.85rem, 5vw, 2.8rem);
+  margin: 0.4rem 0 0.65rem;
+}
+
+.sheet h4 {
+  font-size: 1.25rem;
+  margin: 1.75rem 0 0.75rem;
+}
+
+.sheet p {
+  color: var(--soft);
+}
+
+.list {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.list li {
+  background: var(--bg);
+  border-left: 5px solid var(--c);
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+}
+
+.path {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  counter-reset: s;
+}
+
+.path li {
+  counter-increment: s;
+  background: var(--t);
+  color: #17133d;
+  border-radius: 16px;
+  padding: 0.8rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.path li::before {
+  content: counter(s);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #17133d;
+  color: #fff;
+  font: 800 0.85rem var(--display);
+  margin-bottom: 0.45rem;
+}
+
+.mix {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 64px;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.mix span:nth-child(2) {
+  background: var(--bg);
+  border-radius: 9px;
+}
+
+.mix i {
+  display: block;
+  height: 9px;
+  border-radius: 9px;
+  background: var(--c);
+}
+
+#cmd input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 1.25rem 1.5rem;
+  font-size: 1.1rem;
+  outline: 0;
+}
+
+#cmdList {
+  list-style: none;
+  max-height: 52dvh;
+  overflow: auto;
+  padding: 0.5rem;
+}
+
+#cmdList button {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: none;
+  border-radius: 14px;
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+
+#cmdList button.on,
+#cmdList button:hover {
+  background: var(--raised);
+  transform: translateX(4px);
+}
+
+#cmdList .none {
+  padding: 1rem;
+  color: var(--soft);
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--dock-height) + var(--dock-bottom) + 14px);
+  translate: -50% 20px;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 60;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  background: #17133d;
+  color: #fff;
+  border: 1px solid #6b61b5;
+  border-radius: 99px;
+  padding: 0.65rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: 0 14px 30px -10px rgba(15, 9, 45, 0.65);
+  transition: 0.35s var(--ease);
+}
+
+#toast.show {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+}
+
+/* ===== Overlays Responsive ===== */
+@media (max-width: 650px) {
+  .path {
+    grid-template-columns: 1fr;
+  }
+
+  dialog {
+    border-radius: 24px;
+  }
+
+  .sheet {
+    padding: 0.5rem 1.1rem 1.5rem;
+  }
+
+  .mix {
+    grid-template-columns: 96px minmax(0, 1fr) 50px;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ===== Global Reduced Motion Accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  h1 em {
+    background-size: 100% 100% !important;
+  }
+
+  .card {
+    transform: none !important;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

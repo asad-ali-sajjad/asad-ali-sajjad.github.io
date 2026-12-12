@@ -120,3 +120,36 @@ export function initAnimations() {
     }
   }
 }
+
+
+/* ===== Tactile Micro-Interactions (Desktop Pointer Only) ===== */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  // 1. Trigger .cover.play illustration animations on card hover
+  document.addEventListener('pointerover', (e) => {
+    const card = e.target.closest('.card');
+    if (card && !card.contains(e.relatedTarget)) {
+      card.querySelector('.cover')?.classList.add('play');
+    }
+  });
+
+  document.addEventListener('pointerout', (e) => {
+    const card = e.target.closest('.card');
+    if (card && !card.contains(e.relatedTarget)) {
+      card.querySelector('.cover')?.classList.remove('play');
+    }
+  });
+
+  // 2. Subtle magnetic pull on brand mark & hero primary buttons
+  document.querySelectorAll('.brand, .hero .actions .btn').forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.2;
+      const y = (e.clientY - r.top - r.height / 2) * 0.2;
+      el.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+}

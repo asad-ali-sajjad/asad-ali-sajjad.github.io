@@ -66,11 +66,15 @@
   place-items: center;
   font-size: 0.84rem;
   rotate: -6deg;
-  transition: rotate 0.35s var(--ease);
+  box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--violet) 60%, transparent);
+  transition: rotate 0.35s var(--ease), transform 0.35s var(--ease);
 }
 
-.brand:hover .mark {
-  rotate: 6deg;
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .mark {
+    rotate: 6deg;
+    transform: scale(1.06);
+  }
 }
 
 .links {
@@ -87,7 +91,7 @@
   font-weight: 700;
   border-radius: 99px;
   padding: 0 0.85rem;
-  transition: background 0.3s;
+  transition: background 0.3s, transform 0.25s var(--ease);
 }
 
 .links a:hover,
@@ -108,6 +112,17 @@
   min-height: 38px;
   padding: 0 0.9rem;
   font-size: 0.9rem;
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .top .btn:hover {
+    transform: translateY(-2px);
+    background: var(--violet);
+    border-color: var(--violet);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--shadow-tint);
+  }
 }
 
 kbd {
@@ -125,6 +140,7 @@ kbd {
 .hero {
   padding: calc(var(--nav-height) + var(--nav-top) + 46px) 0 2.5rem;
   position: relative;
+  overflow: hidden;
 }
 
 .hero::before {
@@ -138,8 +154,29 @@ kbd {
   mask-image: linear-gradient(#000, transparent 80%);
 }
 
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -8%;
+  width: min(640px, 90vw);
+  height: min(640px, 90vw);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--violet) 22%, transparent) 0%,
+    color-mix(in srgb, var(--pink) 14%, transparent) 45%,
+    transparent 72%
+  );
+  filter: blur(46px);
+  animation: auraFloat 10s ease-in-out infinite alternate;
+}
+
 .hero .wrap {
   position: relative;
+  z-index: 1;
 }
 
 .hero-grid {
@@ -156,6 +193,7 @@ kbd {
   max-width: 100%;
   background: #d5f7ea;
   color: #07593f;
+  border: 1px solid #a7ebd1;
   border-radius: 99px;
   padding: 0.35rem 0.9rem;
   font-weight: 700;
@@ -187,6 +225,13 @@ kbd {
   border: 2px solid var(--card);
   box-shadow: var(--shadow);
   flex-shrink: 0;
+  transition: transform 0.35s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .who:hover img {
+    transform: rotate(-4deg) scale(1.06);
+  }
 }
 
 .who.no-photo img {
@@ -213,7 +258,12 @@ h1 {
 
 h1 em {
   font-style: normal;
-  background: linear-gradient(transparent 64%, color-mix(in srgb, var(--sun) 75%, transparent) 64%);
+  background-image: linear-gradient(transparent 60%, color-mix(in srgb, var(--sun) 82%, transparent) 60%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  border-radius: 6px;
+  padding-inline: 0.08em;
+  animation: markerSweep 0.9s var(--ease) 0.35s forwards;
 }
 
 .lede {
@@ -247,16 +297,28 @@ h1 em {
   text-decoration: none;
   color: var(--soft);
   padding: 0.3rem 0;
-  transition: color 0.2s;
+  position: relative;
+  transition: color 0.2s, transform 0.25s var(--ease);
 }
 
-.quick a:hover {
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .quick a:hover {
+    color: var(--ink);
+    transform: translateY(-2px);
+  }
 }
 
 .quick a[target]::after {
   content: ' ↗';
   font-size: 0.8em;
+  display: inline-block;
+  transition: transform 0.25s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .quick a[target]:hover::after {
+    transform: translate(2px, -2px);
+  }
 }
 
 .quick span {
@@ -269,10 +331,18 @@ h1 em {
   background: linear-gradient(145deg, #7658ff, #4325cf);
   border-radius: 40px;
   padding: 1.25rem;
-  box-shadow: 0 40px 70px -35px #3f20c8;
+  box-shadow: 0 40px 70px -35px #3f20c8, inset 0 1px 0 rgba(255, 255, 255, 0.32);
   color: #fff;
   overflow: hidden;
   min-width: 0;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .showcase:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 48px 80px -32px #3f20c8, inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  }
 }
 
 .show-head {
@@ -315,12 +385,25 @@ h1 em {
   color: #17133d;
   border-radius: 30px;
   box-shadow: 0 24px 40px -22px #11043f;
+  cursor: grab;
   transform-origin: 50% 100%;
   transform: translate(calc(var(--p) * 16px + var(--dx)), calc(var(--p) * -11px))
     rotate(calc(var(--p) * 3.5deg + var(--dr)))
     scale(calc(1 - var(--p) * 0.04));
   z-index: calc(20 - var(--p));
   transition: transform 0.6s var(--ease), opacity 0.4s, visibility 0.4s;
+}
+
+.dcard:active {
+  cursor: grabbing;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .deck:hover .dcard:not(.drag) {
+    transform: translate(calc(var(--p) * 20px + var(--dx)), calc(var(--p) * -14px))
+      rotate(calc(var(--p) * 4.5deg + var(--dr)))
+      scale(calc(1 - var(--p) * 0.04));
+  }
 }
 
 .dcard.drag {
@@ -369,6 +452,21 @@ h1 em {
   background: #fff;
   color: #17133d;
   font-weight: 700;
+  box-shadow: 0 3px 0 rgba(23, 19, 61, 0.28);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .deck-nav button:hover {
+    transform: translateY(-2px);
+    background: var(--sun);
+    box-shadow: 0 5px 0 rgba(23, 19, 61, 0.35);
+  }
+}
+
+.deck-nav button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(23, 19, 61, 0.28);
 }
 
 .deck-nav span {
@@ -392,6 +490,20 @@ h1 em {
   font-weight: 600;
   line-height: 1.35;
   min-width: 0;
+  border: 1.5px solid transparent;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stat:hover {
+    transform: translateY(-5px) rotate(-1.5deg);
+    border-color: color-mix(in srgb, var(--c, var(--violet)) 55%, #17133d);
+    box-shadow: 0 7px 0 color-mix(in srgb, var(--c, var(--violet)) 65%, var(--t)), 0 18px 34px -14px color-mix(in srgb, var(--c, var(--violet)) 45%, transparent);
+  }
+
+  .stat:nth-child(even):hover {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
 }
 
 .stat b {
@@ -467,11 +579,35 @@ h1 em {
   min-width: 0;
   padding: 0.65rem;
   border-radius: 34px;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   background: linear-gradient(165deg, var(--card) 55%, color-mix(in srgb, var(--c) 22%, var(--card)));
   transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
   transition: transform 0.25s ease-out, box-shadow 0.35s, border-color 0.35s;
   animation: fade 0.5s var(--ease) both;
+}
+
+/* Cursor-reactive glowing border spotlight */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(
+    260px circle at var(--x, 50%) var(--y, 50%),
+    var(--c),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
 
 .card::after {
@@ -485,14 +621,25 @@ h1 em {
   background: radial-gradient(300px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.22), transparent 70%);
 }
 
-.card:hover {
-  --lift: -6px;
-  box-shadow: var(--shadow);
-  border-color: var(--c);
-}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    --lift: -6px;
+    box-shadow: var(--shadow);
+    border-color: var(--c);
+  }
 
-.card:hover::after {
-  opacity: 1;
+  .card:hover::before,
+  .card:hover::after {
+    opacity: 1;
+  }
+
+  .card:hover .art {
+    transform: scale(1.05) translateY(-3px);
+  }
+
+  .card:hover .cover::before {
+    transform: scale(1.22) translate(-8px, 8px);
+  }
 }
 
 .card.half {
@@ -626,6 +773,7 @@ h1 em {
   border-radius: 50%;
   background: var(--c);
   opacity: 0.2;
+  transition: transform 0.6s var(--ease);
 }
 
 .cover::before {
@@ -650,6 +798,7 @@ h1 em {
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.4;
+  transition: transform 0.55s var(--ease);
 }
 
 .sheetlet {
@@ -891,6 +1040,7 @@ input[type="range"] {
   width: 100%;
   height: 40px;
   accent-color: var(--violet);
+  cursor: pointer;
 }
 
 .verdict {
@@ -1026,16 +1176,27 @@ input[type="range"] {
 /* ===== Toolkit ===== */
 .langbar {
   display: flex;
-  gap: 3px;
+  gap: 4px;
   height: 60px;
   border-radius: 99px;
   overflow: hidden;
+  padding: 4px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
 }
 
 .langbar button {
   border: 0;
-  min-width: 5px;
-  transition: opacity 0.3s;
+  min-width: 6px;
+  border-radius: 99px;
+  transition: flex-grow 0.45s var(--ease), opacity 0.3s, filter 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .langbar button:hover {
+    flex-grow: 1.5;
+    filter: brightness(1.07);
+  }
 }
 
 .langinfo {
@@ -1068,6 +1229,16 @@ input[type="range"] {
   border-radius: 30px;
   padding: 1.5rem;
   min-width: 0;
+  border: 1.5px solid transparent;
+  transition: transform 0.35s var(--ease), border-color 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toolcard:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--c, var(--violet)) 60%, transparent);
+    box-shadow: 0 6px 0 color-mix(in srgb, var(--c, var(--violet)) 55%, var(--t));
+  }
 }
 
 .toolcard h3 {
@@ -1100,15 +1271,18 @@ input[type="range"] {
   min-width: 0;
   padding: 1.25rem;
   background: var(--card);
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: 26px;
-  transition: transform 0.35s var(--ease), border-color 0.3s;
+  transition: transform 0.35s var(--ease), border-color 0.3s, box-shadow 0.35s var(--ease);
   animation: fade 0.45s var(--ease) both;
 }
 
-.repo:hover {
-  transform: translateY(-5px);
-  border-color: var(--c);
+@media (hover: hover) and (pointer: fine) {
+  .repo:hover {
+    transform: translateY(-5px);
+    border-color: var(--c);
+    box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 45%, var(--bg)), 0 18px 36px -16px color-mix(in srgb, var(--c) 40%, transparent);
+  }
 }
 
 .repo small {
@@ -1162,6 +1336,15 @@ input[type="range"] {
   padding: 0.3rem 0;
   font-weight: 700;
   text-underline-offset: 4px;
+  transition: color 0.2s, transform 0.2s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .repo-links a:hover,
+  .repo-links button:hover {
+    color: var(--c);
+    transform: translateX(3px);
+  }
 }
 
 .repo-links button {
@@ -1224,6 +1407,21 @@ input[type="range"] {
   grid-template-columns: 56px minmax(0, 1fr);
   gap: 1.1rem;
   align-items: center;
+  border: 1.5px solid transparent;
+  transition: transform 0.35s var(--ease), border-color 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .value:hover {
+    transform: translateX(6px);
+    border-color: color-mix(in srgb, var(--c) 65%, transparent);
+    box-shadow: -5px 5px 0 color-mix(in srgb, var(--c) 50%, var(--t));
+  }
+
+  .value:hover i {
+    border-radius: 18px;
+    transform: rotate(45deg);
+  }
 }
 
 .value i {
@@ -1232,11 +1430,6 @@ input[type="range"] {
   border-radius: 50%;
   background: var(--c);
   transition: border-radius 0.6s var(--ease), transform 0.6s var(--ease);
-}
-
-.value:hover i {
-  border-radius: 18px;
-  transform: rotate(45deg);
 }
 
 .value h3 {
@@ -1296,18 +1489,41 @@ footer :focus-visible {
   text-decoration-color: var(--sun);
   text-underline-offset: 8px;
   text-decoration-thickness: 3px;
+  transition: color 0.25s, transform 0.25s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .email:hover {
+    color: var(--sun);
+    transform: translateX(4px);
+  }
 }
 
 footer .btn {
   background: #fff;
   border-color: #fff;
   color: #17133d;
+  box-shadow: 0 3px 0 var(--sun);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  footer .btn:hover {
+    box-shadow: 0 6px 0 var(--sun);
+  }
 }
 
 footer .btn.ghost {
   background: transparent;
   color: #fff;
   border-color: #615a9d;
+  box-shadow: 0 3px 0 #3b346f;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  footer .btn.ghost:hover {
+    border-color: #fff;
+    box-shadow: 0 6px 0 #fff;
+  }
 }
 
 .note-form {
@@ -1338,6 +1554,7 @@ html.night .note-form {
 
 .note-form .field:focus {
   border-color: var(--sun);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sun) 20%, transparent);
 }
 
 .note-form textarea {
@@ -1375,9 +1592,11 @@ html.night .note-form {
   transition: color 0.25s, transform 0.3s var(--ease);
 }
 
-.foot-cols a:hover {
-  color: #fff;
-  transform: translateX(6px);
+@media (hover: hover) and (pointer: fine) {
+  .foot-cols a:hover {
+    color: #fff;
+    transform: translateX(6px);
+  }
 }
 
 .wordmark {
@@ -1411,11 +1630,24 @@ dialog {
   background: var(--card);
   color: var(--ink);
   overscroll-behavior: contain;
+  box-shadow: 0 32px 70px -20px rgba(10, 6, 35, 0.75);
+}
+
+dialog[open] {
+  animation: dialogPop 0.35s var(--ease) both;
+}
+
+@keyframes dialogPop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
 }
 
 dialog::backdrop {
   background: rgba(15, 9, 45, 0.68);
   backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
 }
 
 .sheet-top {
@@ -1546,11 +1778,13 @@ dialog::backdrop {
   border-radius: 14px;
   padding: 0.7rem 1rem;
   font-weight: 600;
+  transition: background 0.2s, transform 0.2s var(--ease);
 }
 
 #cmdList button.on,
 #cmdList button:hover {
   background: var(--raised);
+  transform: translateX(4px);
 }
 
 #cmdList .none {
@@ -1575,7 +1809,8 @@ dialog::backdrop {
   padding: 0.65rem 1.2rem;
   font-weight: 700;
   font-size: 0.92rem;
-  transition: 0.35s;
+  box-shadow: 0 14px 30px -10px rgba(15, 9, 45, 0.65);
+  transition: 0.35s var(--ease);
 }
 
 #toast.show {
@@ -1875,6 +2110,10 @@ dialog::backdrop {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+
+  h1 em {
+    background-size: 100% 100% !important;
   }
 
   .card {

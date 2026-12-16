@@ -91,13 +91,18 @@
   font-weight: 700;
   border-radius: 99px;
   padding: 0 0.85rem;
-  transition: background 0.3s, transform 0.25s var(--ease);
+  transition: background 0.3s, color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease);
 }
 
-.links a:hover,
+.links a:hover {
+  background: color-mix(in srgb, var(--violet) 14%, transparent);
+}
+
 .links a.on,
 .dock a.on {
-  background: color-mix(in srgb, var(--violet) 17%, transparent);
+  background: color-mix(in srgb, var(--violet) 16%, transparent);
+  color: var(--web);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--violet) 28%, transparent);
 }
 
 .tools {
@@ -188,7 +193,7 @@ kbd {
     padding: 0 4px;
     border-radius: 99px;
     white-space: nowrap;
-    transition: background 0.25s;
+    transition: background 0.25s, color 0.25s, box-shadow 0.25s;
   }
 
   body {

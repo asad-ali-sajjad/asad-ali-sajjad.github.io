@@ -2,23 +2,24 @@
 :root {
   --bg: #f6f5fd;
   --card: #ffffff;
-  --raised: #eeebfb;
-  --ink: #17133d;
-  --soft: #57537c;
-  --line: #e3e0f2;
+  --raised: #ece8fa;
+  --ink: #141038;
+  --soft: #4a466e;
+  --line: #dfdcf0;
+  --card-edge: rgba(255, 255, 255, 0.9);
   --violet: #5b3df5;
   --sun: #ffca3a;
   --mint: #3ed6a8;
   --coral: #ff7059;
   --sky: #55b8ff;
   --pink: #ff7ab8;
-  --ai: #0e9f76;
-  --web: #5b3df5;
-  --sys: #c26a00;
+  --ai: #098562;
+  --web: #5235e8;
+  --sys: #ad5c00;
   --display: 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Figtree', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
-  --shadow: 0 24px 50px -28px rgba(45, 28, 125, 0.45);
+  --shadow: 0 22px 48px -24px rgba(34, 20, 105, 0.38);
   --shadow-tint: color-mix(in srgb, var(--violet) 32%, var(--line));
   --shadow-glow: 0 14px 30px -10px color-mix(in srgb, var(--violet) 38%, transparent);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -33,18 +34,19 @@
 }
 
 html.night {
-  --bg: #0f0c26;
-  --card: #1a163d;
-  --raised: #262154;
-  --ink: #f5f3ff;
-  --soft: #bab5dc;
-  --line: #322d61;
+  --bg: #0c0920;
+  --card: #171338;
+  --raised: #231e4f;
+  --ink: #f7f5ff;
+  --soft: #c5c0e6;
+  --line: #2e295c;
+  --card-edge: rgba(255, 255, 255, 0.08);
   --ai: #5ee6c0;
-  --web: #a795ff;
-  --sys: #ffc857;
-  --shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.75);
-  --shadow-tint: color-mix(in srgb, #a795ff 42%, #080617);
-  --shadow-glow: 0 14px 32px -10px rgba(167, 149, 255, 0.35);
+  --web: #b3a3ff;
+  --sys: #ffd166;
+  --shadow: 0 26px 54px -22px rgba(0, 0, 0, 0.82);
+  --shadow-tint: color-mix(in srgb, #a795ff 42%, #060412);
+  --shadow-glow: 0 16px 34px -10px rgba(167, 149, 255, 0.38);
   color-scheme: dark;
 }
 
@@ -102,6 +104,13 @@ html.night {
   }
 }
 
+@keyframes revealFallback {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .rise {
   animation: rise 0.9s var(--ease) both;
 }
@@ -112,13 +121,15 @@ html.night {
 
 .js .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transform: translateY(18px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  animation: revealFallback 0.6s var(--ease) 1.4s forwards;
 }
 
 .js .reveal.seen {
   opacity: 1;
   transform: none;
+  animation: none;
 }
 
 html.theme-switch::view-transition-old(root),

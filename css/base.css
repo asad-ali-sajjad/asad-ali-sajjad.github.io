@@ -71,6 +71,7 @@ h4 {
   line-height: 1.1;
   letter-spacing: -0.03em;
   overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 h2 {
@@ -107,6 +108,7 @@ section {
   color: var(--soft);
   margin-top: 0.8rem;
   font-size: 1.08rem;
+  text-wrap: pretty;
 }
 
 .eyebrow {

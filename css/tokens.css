@@ -6,7 +6,7 @@
   --ink: #141038;
   --soft: #4a466e;
   --line: #dfdcf0;
-  --card-edge: rgba(255, 255, 255, 0.9);
+  --card-edge: rgba(255, 255, 255, 0.92);
   --violet: #5b3df5;
   --sun: #ffca3a;
   --mint: #3ed6a8;
@@ -22,7 +22,8 @@
   --shadow: 0 22px 48px -24px rgba(34, 20, 105, 0.38);
   --shadow-tint: color-mix(in srgb, var(--violet) 32%, var(--line));
   --shadow-glow: 0 14px 30px -10px color-mix(in srgb, var(--violet) 38%, transparent);
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Exact Top Navbar & Bottom Dock Dimensions */
   --nav-top: calc(12px + env(safe-area-inset-top, 0px));
@@ -34,32 +35,40 @@
 }
 
 html.night {
-  --bg: #0c0920;
-  --card: #171338;
-  --raised: #231e4f;
+  --bg: #131033;
+  --card: #1d1847;
+  --raised: #29235c;
   --ink: #f7f5ff;
-  --soft: #c5c0e6;
-  --line: #2e295c;
-  --card-edge: rgba(255, 255, 255, 0.08);
+  --soft: #ccc7ec;
+  --line: #383170;
+  --card-edge: rgba(255, 255, 255, 0.11);
   --ai: #5ee6c0;
-  --web: #b3a3ff;
+  --web: #b6a6ff;
   --sys: #ffd166;
-  --shadow: 0 26px 54px -22px rgba(0, 0, 0, 0.82);
-  --shadow-tint: color-mix(in srgb, #a795ff 42%, #060412);
-  --shadow-glow: 0 16px 34px -10px rgba(167, 149, 255, 0.38);
+  --shadow: 0 26px 54px -20px rgba(6, 4, 24, 0.72);
+  --shadow-tint: color-mix(in srgb, #a795ff 42%, #0d0a24);
+  --shadow-glow: 0 18px 36px -10px rgba(139, 114, 255, 0.42);
   color-scheme: dark;
+}
+
+/* Soft ambient atmospheric depth behind the dark canvas */
+html.night body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(91, 61, 245, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 90% 35%, rgba(255, 122, 184, 0.09), transparent 60%);
+  background-attachment: fixed;
 }
 
 /* ===== Keyframes & Scroll Reveal ===== */
 @keyframes pulse {
   50% {
-    box-shadow: 0 0 0 6px rgba(8, 150, 106, 0.2);
+    box-shadow: 0 0 0 7px rgba(8, 150, 106, 0.22);
   }
 }
 
 @keyframes livePing {
   0% {
-    box-shadow: 0 0 0 0 rgba(8, 125, 87, 0.7);
+    box-shadow: 0 0 0 0 rgba(8, 125, 87, 0.75);
   }
   70% {
     box-shadow: 0 0 0 7px rgba(8, 125, 87, 0);
@@ -72,7 +81,11 @@ html.night {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(26px);
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -80,14 +93,17 @@ html.night {
   from {
     opacity: 0;
   }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes auraFloat {
   0% {
-    transform: translate(0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   100% {
-    transform: translate(-36px, 28px) scale(1.08);
+    transform: translate3d(-36px, 28px, 0) scale(1.09);
   }
 }
 
@@ -100,36 +116,42 @@ html.night {
 @keyframes dialogPop {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.97);
+    transform: translate3d(0, 16px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes revealFallback {
   to {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .rise {
-  animation: rise 0.9s var(--ease) both;
+  animation: rise 0.85s var(--ease) both;
 }
 
 .rise.d2 {
-  animation-delay: 0.15s;
+  animation-delay: 0.14s;
 }
 
 .js .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(0, 18px, 0);
   transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
   animation: revealFallback 0.6s var(--ease) 1.4s forwards;
+  will-change: opacity, transform;
 }
 
 .js .reveal.seen {
   opacity: 1;
-  transform: none;
+  transform: translate3d(0, 0, 0);
   animation: none;
+  will-change: auto;
 }
 
 html.theme-switch::view-transition-old(root),

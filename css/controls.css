@@ -13,22 +13,30 @@
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 0 var(--shadow-tint);
-  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.25s, background 0.25s, color 0.25s;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.28s var(--spring),
+    box-shadow 0.28s var(--ease),
+    border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease);
+  will-change: transform;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn:hover {
-    transform: translateY(-3px);
+    transform: translate3d(0, -3px, 0) scale(1.025);
     background: var(--violet);
     border-color: var(--violet);
     color: #ffffff;
-    box-shadow: 0 6px 0 color-mix(in srgb, var(--violet) 45%, var(--bg)), var(--shadow-glow);
+    box-shadow: 0 7px 0 color-mix(in srgb, var(--violet) 45%, var(--bg)), var(--shadow-glow);
   }
 }
 
 .btn:active {
-  transform: translateY(2px);
+  transform: translate3d(0, 2px, 0) scale(0.98);
   box-shadow: 0 1px 0 var(--shadow-tint);
+  transition-duration: 0.1s;
 }
 
 .btn.ghost {
@@ -40,15 +48,15 @@
 
 @media (hover: hover) and (pointer: fine) {
   .btn.ghost:hover {
-    background: color-mix(in srgb, var(--violet) 8%, var(--card));
+    background: color-mix(in srgb, var(--violet) 10%, var(--card));
     color: var(--ink);
-    border-color: color-mix(in srgb, var(--violet) 55%, var(--line));
+    border-color: color-mix(in srgb, var(--violet) 60%, var(--line));
     box-shadow: 0 6px 0 var(--shadow-tint), var(--shadow-glow);
   }
 }
 
 .btn.ghost:active {
-  transform: translateY(2px);
+  transform: translate3d(0, 2px, 0) scale(0.98);
   box-shadow: 0 1px 0 var(--shadow-tint);
 }
 
@@ -92,20 +100,27 @@
   padding: 0.4rem 1rem;
   font-weight: 700;
   font-size: 0.93rem;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.25s, color 0.25s, border-color 0.25s;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.28s var(--spring),
+    box-shadow 0.25s var(--ease),
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .chip:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in srgb, var(--violet) 60%, var(--line));
-    box-shadow: 0 4px 0 var(--shadow-tint), 0 10px 20px -10px color-mix(in srgb, var(--violet) 35%, transparent);
+    transform: translate3d(0, -3px, 0) scale(1.03);
+    border-color: color-mix(in srgb, var(--violet) 65%, var(--line));
+    box-shadow: 0 5px 0 var(--shadow-tint), 0 10px 22px -10px color-mix(in srgb, var(--violet) 38%, transparent);
   }
 }
 
 .chip:active {
-  transform: translateY(1px);
+  transform: translate3d(0, 1px, 0) scale(0.97);
   box-shadow: 0 1px 0 var(--shadow-tint);
+  transition-duration: 0.1s;
 }
 
 .chip[aria-pressed="true"],
@@ -135,12 +150,16 @@
   padding: 0.15rem 0.75rem;
   font-size: 0.82rem;
   font-weight: 700;
-  transition: transform 0.25s var(--ease);
+  transition: transform 0.3s var(--spring), box-shadow 0.25s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover .tag {
-    transform: translateY(-1px);
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .tag:hover {
+    transform: translate3d(0, -2px, 0) scale(1.06);
   }
 }
 
@@ -152,11 +171,11 @@
   border: 1.5px solid var(--line);
   border-radius: 16px;
   padding: 0.6rem 1rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
 .field:focus {
   outline: none;
   border-color: #8b72ff;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--violet) 16%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--violet) 18%, transparent);
 }

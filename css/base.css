@@ -29,7 +29,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 400 1.05rem/1.65 var(--body);
-  transition: background 0.3s, color 0.3s;
+  transition: background-color 0.35s var(--ease), color 0.3s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -86,8 +86,9 @@ h3 {
 code {
   font: 500 0.85em var(--mono);
   background: var(--raised);
-  padding: 0.05rem 0.35rem;
+  padding: 0.08rem 0.4rem;
   border-radius: 6px;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
 
 .wrap {
@@ -120,6 +121,7 @@ section {
   text-transform: uppercase;
   color: var(--web);
   margin-bottom: 0.7rem;
+  transition: letter-spacing 0.35s var(--ease), color 0.25s var(--ease);
 }
 
 .eyebrow::before {
@@ -128,6 +130,17 @@ section {
   height: 7px;
   border-radius: 2px;
   background: currentColor;
+  transition: transform 0.35s var(--spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  section:hover .eyebrow {
+    letter-spacing: 0.1em;
+  }
+
+  section:hover .eyebrow::before {
+    transform: rotate(45deg) scale(1.15);
+  }
 }
 
 .skip {
@@ -140,6 +153,7 @@ section {
   padding: 0.6rem 1rem;
   border-radius: 12px;
   font-weight: 700;
+  transition: top 0.25s var(--ease);
 }
 
 .skip:focus {

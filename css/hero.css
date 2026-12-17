@@ -28,12 +28,13 @@
   z-index: 0;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--violet) 22%, transparent) 0%,
-    color-mix(in srgb, var(--pink) 14%, transparent) 45%,
+    color-mix(in srgb, var(--violet) 26%, transparent) 0%,
+    color-mix(in srgb, var(--pink) 16%, transparent) 45%,
     transparent 72%
   );
   filter: blur(46px);
-  animation: auraFloat 10s ease-in-out infinite alternate;
+  animation: auraFloat 9s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero .wrap {
@@ -60,6 +61,14 @@
   padding: 0.35rem 0.9rem;
   font-weight: 700;
   font-size: clamp(0.78rem, 3.3vw, 0.9rem);
+  transition: transform 0.3s var(--spring), box-shadow 0.3s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .available:hover {
+    transform: translate3d(0, -2px, 0) scale(1.02);
+    box-shadow: 0 8px 18px -8px rgba(8, 150, 106, 0.38);
+  }
 }
 
 html.night .available {
@@ -93,12 +102,12 @@ html.night .available {
   border: 2px solid var(--card);
   box-shadow: var(--shadow);
   flex-shrink: 0;
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.4s var(--spring);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .who:hover img {
-    transform: rotate(-4deg) scale(1.06);
+    transform: rotate(-5deg) scale(1.08);
   }
 }
 
@@ -126,16 +135,24 @@ h1 {
 
 h1 em {
   font-style: normal;
+  display: inline-block;
   background-image: linear-gradient(transparent 54%, color-mix(in srgb, var(--sun) 88%, transparent) 54%);
   background-repeat: no-repeat;
   background-size: 0% 100%;
   border-radius: 6px;
   padding-inline: 0.1em;
   animation: markerSweep 0.9s var(--ease) 0.35s forwards;
+  transition: transform 0.38s var(--spring), filter 0.3s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  h1 em:hover {
+    transform: translate3d(0, -3px, 0) rotate(-1.5deg) scale(1.02);
+  }
 }
 
 html.night h1 em {
-  background-image: linear-gradient(transparent 56%, color-mix(in srgb, var(--violet) 65%, transparent) 56%);
+  background-image: linear-gradient(transparent 56%, color-mix(in srgb, var(--violet) 68%, transparent) 56%);
 }
 
 .lede {
@@ -171,13 +188,31 @@ html.night h1 em {
   color: var(--soft);
   padding: 0.3rem 0;
   position: relative;
-  transition: color 0.2s, transform 0.25s var(--ease);
+  transition: color 0.25s var(--ease), transform 0.3s var(--spring);
+}
+
+.quick a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--web);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .quick a:hover {
     color: var(--ink);
-    transform: translateY(-2px);
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .quick a:hover::before {
+    transform: scaleX(1);
   }
 }
 
@@ -185,12 +220,12 @@ html.night h1 em {
   content: ' ↗';
   font-size: 0.8em;
   display: inline-block;
-  transition: transform 0.25s var(--ease);
+  transition: transform 0.28s var(--spring);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .quick a[target]:hover::after {
-    transform: translate(2px, -2px);
+    transform: translate3d(3px, -3px, 0);
   }
 }
 
@@ -208,13 +243,13 @@ html.night h1 em {
   color: #fff;
   overflow: hidden;
   min-width: 0;
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .showcase:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 48px 80px -32px #3f20c8, inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    transform: translate3d(0, -5px, 0);
+    box-shadow: 0 48px 84px -32px #3f20c8, inset 0 1px 0 rgba(255, 255, 255, 0.45);
   }
 }
 
@@ -260,11 +295,12 @@ html.night h1 em {
   box-shadow: 0 24px 40px -22px #11043f;
   cursor: grab;
   transform-origin: 50% 100%;
-  transform: translate(calc(var(--p) * 16px + var(--dx)), calc(var(--p) * -11px))
+  transform: translate3d(calc(var(--p) * 16px + var(--dx)), calc(var(--p) * -11px), 0)
     rotate(calc(var(--p) * 3.5deg + var(--dr)))
     scale(calc(1 - var(--p) * 0.04));
   z-index: calc(20 - var(--p));
-  transition: transform 0.6s var(--ease), opacity 0.4s, visibility 0.4s;
+  transition: transform 0.6s var(--ease), opacity 0.4s var(--ease), visibility 0.4s;
+  will-change: transform;
 }
 
 .dcard:active {
@@ -273,7 +309,7 @@ html.night h1 em {
 
 @media (hover: hover) and (pointer: fine) {
   .deck:hover .dcard:not(.drag) {
-    transform: translate(calc(var(--p) * 20px + var(--dx)), calc(var(--p) * -14px))
+    transform: translate3d(calc(var(--p) * 20px + var(--dx)), calc(var(--p) * -14px), 0)
       rotate(calc(var(--p) * 4.5deg + var(--dr)))
       scale(calc(1 - var(--p) * 0.04));
   }
@@ -327,20 +363,21 @@ html.night h1 em {
   color: #17133d;
   font-weight: 700;
   box-shadow: 0 3px 0 rgba(23, 19, 61, 0.28);
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s;
+  transition: transform 0.28s var(--spring), box-shadow 0.25s var(--ease), background-color 0.25s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .deck-nav button:hover {
-    transform: translateY(-2px);
+    transform: translate3d(0, -3px, 0) scale(1.04);
     background: var(--sun);
-    box-shadow: 0 5px 0 rgba(23, 19, 61, 0.35);
+    box-shadow: 0 6px 0 rgba(23, 19, 61, 0.35);
   }
 }
 
 .deck-nav button:active {
-  transform: translateY(2px);
+  transform: translate3d(0, 2px, 0) scale(0.97);
   box-shadow: 0 1px 0 rgba(23, 19, 61, 0.28);
+  transition-duration: 0.1s;
 }
 
 .deck-nav span {
@@ -366,18 +403,18 @@ html.night h1 em {
   min-width: 0;
   border: 1.5px solid rgba(23, 19, 61, 0.08);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.3s;
+  transition: transform 0.38s var(--spring), box-shadow 0.35s var(--ease), border-color 0.3s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .stat:hover {
-    transform: translateY(-5px) rotate(-1.5deg);
+    transform: translate3d(0, -6px, 0) rotate(-1.5deg) scale(1.02);
     border-color: color-mix(in srgb, var(--c, var(--violet)) 55%, #17133d);
-    box-shadow: 0 7px 0 color-mix(in srgb, var(--c, var(--violet)) 65%, var(--t)), 0 18px 34px -14px color-mix(in srgb, var(--c, var(--violet)) 45%, transparent);
+    box-shadow: 0 8px 0 color-mix(in srgb, var(--c, var(--violet)) 65%, var(--t)), 0 20px 36px -14px color-mix(in srgb, var(--c, var(--violet)) 45%, transparent);
   }
 
   .stat:nth-child(even):hover {
-    transform: translateY(-5px) rotate(1.5deg);
+    transform: translate3d(0, -6px, 0) rotate(1.5deg) scale(1.02);
   }
 }
 
@@ -425,7 +462,7 @@ html.night h1 em {
     top: 24px;
     width: calc(100% - 24px);
     border-radius: 22px;
-    transform: translate(calc(var(--p) * 10px + var(--dx)), calc(var(--p) * -8px))
+    transform: translate3d(calc(var(--p) * 10px + var(--dx)), calc(var(--p) * -8px), 0)
       rotate(calc(var(--p) * 2.5deg + var(--dr)))
       scale(calc(1 - var(--p) * 0.04));
   }

@@ -15,21 +15,22 @@
   padding: 0 8px;
   border: 1px solid var(--line);
   border-radius: 99px;
-  background: color-mix(in srgb, var(--card) 92%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow);
-  transition: transform 0.35s var(--ease), opacity 0.3s var(--ease), background 0.3s, border-color 0.3s;
+  transition: transform 0.38s var(--ease), opacity 0.3s var(--ease), background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+  will-change: transform, opacity;
 }
 
 .top.nav-hidden {
-  transform: translateY(calc(-100% - var(--nav-top) - 16px));
+  transform: translate3d(0, calc(-100% - var(--nav-top) - 16px), 0);
   opacity: 0;
   pointer-events: none;
 }
 
 .top:focus-within {
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
   opacity: 1;
   pointer-events: auto;
 }
@@ -44,6 +45,7 @@
   transform-origin: left;
   transform: scaleX(0);
   background: linear-gradient(90deg, var(--violet), var(--pink), var(--sun), var(--mint));
+  will-change: transform;
 }
 
 .brand {
@@ -56,6 +58,10 @@
   flex-shrink: 0;
 }
 
+.brand .name {
+  transition: color 0.25s var(--ease), transform 0.3s var(--spring);
+}
+
 .mark {
   width: 38px;
   height: 38px;
@@ -65,7 +71,8 @@
   flex-shrink: 0;
   overflow: hidden;
   box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--violet) 45%, transparent);
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.45s var(--spring), box-shadow 0.35s var(--ease);
+  will-change: transform;
 }
 
 .mark svg {
@@ -90,22 +97,27 @@
 }
 
 @keyframes al-d {
-  0% { transform: translateY(-20px); opacity: 0; }
+  0% { transform: translate3d(0, -20px, 0); opacity: 0; }
   20% { opacity: 1; }
-  65%, 100% { transform: translateY(0); }
-  82% { transform: translateY(-5px); }
+  65%, 100% { transform: translate3d(0, 0, 0); }
+  82% { transform: translate3d(0, -5px, 0); }
 }
 
 @media (hover: hover) and (pointer: fine) {
   .brand:hover .mark {
-    transform: rotate(-6deg) scale(1.06);
+    transform: rotate(-8deg) scale(1.1);
+    box-shadow: 0 8px 22px -2px color-mix(in srgb, var(--violet) 68%, transparent);
+  }
+
+  .brand:hover .name {
+    color: var(--web);
+    transform: translate3d(2px, 0, 0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .al-l, .al-d { animation: none !important; }
 }
-
 
 .links {
   display: flex;
@@ -121,18 +133,25 @@
   font-weight: 700;
   border-radius: 99px;
   padding: 0 0.85rem;
-  transition: background 0.3s, color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease);
+  transition:
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    transform 0.28s var(--spring);
 }
 
-.links a:hover {
-  background: color-mix(in srgb, var(--violet) 14%, transparent);
+@media (hover: hover) and (pointer: fine) {
+  .links a:hover {
+    background: color-mix(in srgb, var(--violet) 14%, transparent);
+    transform: translate3d(0, -1px, 0);
+  }
 }
 
 .links a.on,
 .dock a.on {
-  background: color-mix(in srgb, var(--violet) 16%, transparent);
+  background: color-mix(in srgb, var(--violet) 18%, transparent);
   color: var(--web);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--violet) 28%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--violet) 32%, transparent);
 }
 
 .tools {
@@ -152,7 +171,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .top .btn:hover {
-    transform: translateY(-2px);
+    transform: translate3d(0, -2px, 0) scale(1.03);
     background: var(--violet);
     border-color: var(--violet);
     color: #fff;
@@ -191,21 +210,22 @@ kbd {
     width: min(460px, calc(100% - 1rem));
     height: var(--dock-height);
     padding: 0 6px;
-    background: color-mix(in srgb, var(--card) 94%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--line);
     border-radius: 99px;
     box-shadow: var(--shadow);
-    transform: translateY(calc(100% + var(--dock-bottom) + 16px));
+    transform: translate3d(0, calc(100% + var(--dock-bottom) + 16px), 0);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.35s var(--ease), opacity 0.3s var(--ease), background 0.3s, border-color 0.3s;
+    transition: transform 0.38s var(--ease), opacity 0.3s var(--ease), background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+    will-change: transform, opacity;
   }
 
   .dock.dock-visible,
   .dock:focus-within {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
     opacity: 1;
     pointer-events: auto;
   }
@@ -223,7 +243,7 @@ kbd {
     padding: 0 4px;
     border-radius: 99px;
     white-space: nowrap;
-    transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease);
   }
 
   body {
@@ -250,4 +270,3 @@ kbd {
     font-size: 0.84rem;
   }
 }
-

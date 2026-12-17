@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="64" height="64" role="img" aria-label="Asad Ali Sajjad">
+  <rect width="120" height="120" rx="30" fill="#17133D" />
+  <g transform="translate(0 2)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 94L60 40" stroke="#FFFFFF" stroke-width="13" />
+    <path d="M60 40L88 94" stroke="#8B72FF" stroke-width="13" />
+    <path d="M22 76H98" stroke="#17133D" stroke-width="16" />
+    <path d="M22 76H98" stroke="#FFCA3A" stroke-width="10" />
+  </g>
+</svg>

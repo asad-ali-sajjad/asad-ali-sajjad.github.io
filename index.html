@@ -457,29 +457,38 @@
   <div id="toast" role="status"></div>
 
   <script type="module" src="js/main.js"></script>
-<script>
-  (function () {
-    const WORKER_URL = "https://portfolio-telemetry.asad-ali-sajjad.workers.dev/";
+  <script>
+    (function () {
+      const WORKER_URL = "https://portfolio-telemetry.asad-ali-sajjad.workers.dev/";
 
-    if (location.hostname === "127.0.0.1" || location.hostname === "localhost") return;
-    if (sessionStorage.getItem("portfolio_visit_logged")) return;
-    sessionStorage.setItem("portfolio_visit_logged", "1");
+      if (location.hostname === "127.0.0.1" || location.hostname === "localhost") return;
+      if (sessionStorage.getItem("portfolio_visit_logged")) return;
+      sessionStorage.setItem("portfolio_visit_logged", "1");
 
-    const payload = {
-      page: location.pathname + location.hash,
-      referrer: document.referrer || "Direct Visit",
-      device: navigator.maxTouchPoints > 0 ? "📱 Mobile / Tablet" : "💻 Desktop",
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
-    };
+      const params = new URLSearchParams(location.search);
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
 
-    fetch(WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      keepalive: true,
-    }).catch(() => {});
-  })();
-</script>
+      const payload = {
+        page: location.pathname + location.hash,
+        referrer: document.referrer || "Direct Visit",
+        device: navigator.maxTouchPoints > 0 ? "📱 Mobile / Tablet" : "💻 Desktop",
+        viewport: `${window.innerWidth}×${window.innerHeight}`,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
+        lang: navigator.language || "Unknown",
+        theme: prefersDark ? "dark" : "light",
+        utmSource: params.get("utm_source") || "",
+        utmMedium: params.get("utm_medium") || "",
+        utmCampaign: params.get("utm_campaign") || "",
+      };
+
+      fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      }).catch(() => {});
+    })();
+  </script>
 </body>
 
 </html>

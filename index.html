@@ -457,44 +457,29 @@
   <div id="toast" role="status"></div>
 
   <script type="module" src="js/main.js"></script>
-  <script>
-    (function () {
-      const WORKER_URL =
-        "https://portfolio-telemetry.asad-ali-sajjad.workers.dev";
+<script>
+  (function () {
+    const WORKER_URL = "https://portfolio-telemetry.asad-ali-sajjad.workers.dev/";
 
-      // Skip local Live Server testing & log once per browser session
-      if (
-        location.hostname === "127.0.0.1" ||
-        location.hostname === "localhost"
-      )
-        return;
-      if (sessionStorage.getItem("portfolio_visit_logged")) return;
-      sessionStorage.setItem("portfolio_visit_logged", "1");
+    if (location.hostname === "127.0.0.1" || location.hostname === "localhost") return;
+    if (sessionStorage.getItem("portfolio_visit_logged")) return;
+    sessionStorage.setItem("portfolio_visit_logged", "1");
 
-      const payload = {
-        page: location.pathname + location.hash,
-        referrer: document.referrer || "Direct Visit",
-        device:
-          navigator.maxTouchPoints > 0 ? "📱 Mobile / Tablet" : "💻 Desktop",
-        timezone:
-          Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
-      };
+    const payload = {
+      page: location.pathname + location.hash,
+      referrer: document.referrer || "Direct Visit",
+      device: navigator.maxTouchPoints > 0 ? "📱 Mobile / Tablet" : "💻 Desktop",
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
+    };
 
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(
-          WORKER_URL,
-          new Blob([JSON.stringify(payload)], { type: "application/json" }),
-        );
-      } else {
-        fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-          keepalive: true,
-        }).catch(() => { });
-      }
-    })();
-  </script>
+    fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
+  })();
+</script>
 </body>
 
 </html>

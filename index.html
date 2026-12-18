@@ -109,7 +109,7 @@
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero" id="home">
+    <section class="hero" id="home" data-section="Home">
       <div class="wrap">
         <div class="hero-grid">
           <div class="rise">
@@ -158,7 +158,7 @@
     </section>
 
     <!-- Work -->
-    <section id="work">
+    <section id="work" data-section="Work">
       <div class="wrap">
         <div class="head">
           <span class="eyebrow">01 · Selected work</span>
@@ -191,7 +191,7 @@
     </section>
 
     <!-- Guardrail Lab -->
-    <section id="lab">
+    <section id="lab" data-section="Guardrail Lab">
       <div class="wrap reveal">
         <div class="head">
           <span class="eyebrow">02 · Guardrail lab</span>
@@ -298,7 +298,7 @@
     </section>
 
     <!-- Toolkit -->
-    <section id="toolkit">
+    <section id="toolkit" data-section="Toolkit">
       <div class="wrap reveal">
         <div class="head">
           <span class="eyebrow">03 · Toolkit</span>
@@ -322,7 +322,7 @@
     </section>
 
     <!-- Repositories -->
-    <section id="repos">
+    <section id="repos" data-section="Repositories">
       <div class="wrap">
         <div class="head">
           <span class="eyebrow">04 · Repositories</span>
@@ -347,7 +347,7 @@
     </section>
 
     <!-- About -->
-    <section id="about">
+    <section id="about" data-section="About">
       <div class="wrap reveal">
         <div class="head">
           <span class="eyebrow">05 · About</span>
@@ -377,7 +377,7 @@
   </main>
 
   <!-- Contact Footer -->
-  <footer id="contact">
+  <footer id="contact" data-section="Contact">
     <div class="wrap">
       <div class="cta">
         <div>
@@ -458,37 +458,189 @@
 
   <script type="module" src="js/main.js"></script>
   <script>
-    (function () {
-      const WORKER_URL = "https://portfolio-telemetry.asad-ali-sajjad.workers.dev/";
+(function () {
+  "use strict";
 
-      if (location.hostname === "127.0.0.1" || location.hostname === "localhost") return;
-      if (sessionStorage.getItem("portfolio_visit_logged")) return;
-      sessionStorage.setItem("portfolio_visit_logged", "1");
+  const WORKER_URL = "https://portfolio-telemetry.asad-ali-sajjad.workers.dev/";
+  if (location.hostname === "127.0.0.1" || location.hostname === "localhost") return;
 
-      const params = new URLSearchParams(location.search);
-      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  // Storage helpers that never throw (private mode, blocked cookies)
+  const makeStore = (area) => ({
+    get(k) { try { return window[area].getItem(k); } catch { return null; } },
+    set(k, v) { try { window[area].setItem(k, v); } catch {} },
+    del(k) { try { window[area].removeItem(k); } catch {} },
+  });
+  const local = makeStore("localStorage");
+  const session = makeStore("sessionStorage");
 
-      const payload = {
-        page: location.pathname + location.hash,
-        referrer: document.referrer || "Direct Visit",
-        device: navigator.maxTouchPoints > 0 ? "📱 Mobile / Tablet" : "💻 Desktop",
-        viewport: `${window.innerWidth}×${window.innerHeight}`,
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
-        lang: navigator.language || "Unknown",
-        theme: prefersDark ? "dark" : "light",
-        utmSource: params.get("utm_source") || "",
-        utmMedium: params.get("utm_medium") || "",
-        utmCampaign: params.get("utm_campaign") || "",
-      };
+  // Owner flag: open the site once with ?me=1 on each device (?me=0 removes it)
+  const params = new URLSearchParams(location.search);
+  if (params.get("me") === "1") local.set("pf_owner", "1");
+  if (params.get("me") === "0") local.del("pf_owner");
+  const isOwner = local.get("pf_owner") === "1";
 
-      fetch(WORKER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        keepalive: true,
-      }).catch(() => {});
-    })();
-  </script>
+  // One alert per browser session
+  if (session.get("portfolio_visit_logged")) return;
+  session.set("portfolio_visit_logged", "1");
+
+  const startedAt = Date.now();
+  const rand = () =>
+    Array.from(crypto.getRandomValues(new Uint8Array(3)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const sid = rand();
+
+  // Returning-visitor memory (per browser)
+  const returning = !!local.get("pf_first");
+  const firstSeen = Number(local.get("pf_first")) || startedAt;
+  const lastSeen = Number(local.get("pf_last")) || 0;
+  const visitNo = (Number(local.get("pf_count")) || 0) + 1;
+  if (!returning) local.set("pf_first", String(startedAt));
+  local.set("pf_last", String(startedAt));
+  local.set("pf_count", String(visitNo));
+
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const conn = navigator.connection || {};
+
+  const base = {
+    sid,
+    page: location.pathname + location.hash,
+    referrer: document.referrer || "Direct Visit",
+    owner: isOwner,
+    webdriver: navigator.webdriver === true,
+  };
+
+  // text/plain keeps this a "simple" request (no preflight), which is more reliable on page exit
+  const post = (body) =>
+    fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(body),
+      keepalive: true,
+    });
+
+  // ---------------- Alert 1: landing ----------------
+  let visitLabel = "";
+  post({
+    ...base,
+    type: "visit",
+    viewport: `${window.innerWidth}×${window.innerHeight}`,
+    dpr: Math.round((window.devicePixelRatio || 1) * 100) / 100,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
+    lang: navigator.language || "Unknown",
+    langs: (navigator.languages || []).slice(0, 5).join(","),
+    theme: prefersDark ? "dark" : "light",
+    connection: conn.effectiveType || "",
+    saveData: !!conn.saveData,
+    utmSource: params.get("utm_source") || "",
+    utmMedium: params.get("utm_medium") || "",
+    utmCampaign: params.get("utm_campaign") || "",
+    returning,
+    visitNo,
+    firstSeen,
+    lastSeen,
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => { if (j && j.visit) visitLabel = j.visit; })
+    .catch(() => {});
+
+  // ---------------- Engagement tracking ----------------
+  let activeMs = 0;
+  let visibleSince = document.visibilityState === "visible" ? Date.now() : null;
+  const activeNow = () => activeMs + (visibleSince ? Date.now() - visibleSince : 0);
+  const stopClock = () => {
+    if (visibleSince) { activeMs += Date.now() - visibleSince; visibleSince = null; }
+  };
+
+  // Scroll depth
+  let maxScroll = 0;
+  const updateScroll = () => {
+    const el = document.documentElement;
+    const max = el.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.round((window.scrollY / max) * 100) : 100;
+    maxScroll = Math.max(maxScroll, Math.min(100, pct));
+  };
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+
+  // Sections viewed (needs <section id="..."> or data-section="Name")
+  const sections = [];
+  const sectionEls = document.querySelectorAll("section[id], [data-section]");
+  const sectionsTracked = sectionEls.length > 0 && "IntersectionObserver" in window;
+  if (sectionsTracked) {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const name = e.target.getAttribute("data-section") || e.target.id;
+        if (name && !sections.includes(name)) sections.push(name);
+      }),
+      { rootMargin: "-40% 0px -40% 0px", threshold: 0 } // section crossing the middle of the screen
+    );
+    sectionEls.forEach((el) => io.observe(el));
+  }
+
+  // Clicks
+  const clicks = new Map(); // label|target -> {label, target, n}
+  const classify = (a) => {
+    const href = a.getAttribute("href") || "";
+    const custom = a.getAttribute("data-track");
+    if (custom) return { label: custom, target: href };
+    if (/^mailto:/i.test(href)) return { label: "Email", target: "" };
+    if (/^tel:/i.test(href)) return { label: "Phone", target: "" };
+    let u;
+    try { u = new URL(href, location.href); } catch { return null; }
+    const host = u.hostname.replace(/^www\./, "");
+    const short = (host + u.pathname).replace(/\/$/, "");
+    if (/\.pdf$|resume|\/cv\b/i.test(u.pathname)) return { label: "Resume", target: short };
+    if (/(^|\.)wa\.me$|whatsapp\.com$/.test(host)) return { label: "WhatsApp", target: "" };
+    if (/linkedin\.com$/.test(host)) return { label: "LinkedIn", target: short };
+    if (/github\.com$/.test(host)) return { label: "GitHub", target: short };
+    if (host === location.hostname.replace(/^www\./, "")) return null; // internal navigation
+    return { label: "External link", target: short };
+  };
+  document.addEventListener("click", (ev) => {
+    const a = ev.target && ev.target.closest ? ev.target.closest("a[href], [data-track]") : null;
+    if (!a) return;
+    const c = classify(a);
+    if (!c) return;
+    const key = c.label + "|" + c.target;
+    const hit = clicks.get(key);
+    if (hit) hit.n++; else if (clicks.size < 12) clicks.set(key, { ...c, n: 1 });
+  }, true);
+
+  // ---------------- Alert 2: summary when they leave ----------------
+  let sent = 0, lastActive = 0, lastClicks = 0;
+  const clickTotal = () => [...clicks.values()].reduce((s, k) => s + k.n, 0);
+
+  function summarize(reason) {
+    const active = activeNow();
+    const total = clickTotal();
+    // First exit always reports. Later exits only if 30s+ more activity or a new click.
+    if (sent > 0 && active - lastActive < 30000 && total === lastClicks) return;
+    sent++; lastActive = active; lastClicks = total;
+    updateScroll();
+    post({
+      ...base,
+      type: "summary",
+      visitLabel,
+      update: sent > 1,
+      reason,
+      activeMs: active,
+      elapsedMs: Date.now() - startedAt,
+      maxScroll,
+      sections: sections.slice(0, 12),
+      sectionsTracked,
+      clicks: [...clicks.values()],
+    }).catch(() => {});
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { stopClock(); summarize("hidden"); }
+    else visibleSince = Date.now();
+  });
+  window.addEventListener("pagehide", () => { stopClock(); summarize("pagehide"); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) visibleSince = Date.now(); });
+})();
+</script>
+
 </body>
 
 </html>

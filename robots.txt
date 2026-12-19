@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /docs/
+Disallow: /scripts/
+Disallow: /data/
+
+Sitemap: https://asad-ali-sajjad.me/sitemap.xml

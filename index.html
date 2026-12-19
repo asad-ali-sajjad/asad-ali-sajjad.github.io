@@ -34,19 +34,38 @@
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Asad Ali Sajjad",
-        "url": "https://asad-ali-sajjad.me/",
-        "jobTitle": "Software and AI Developer",
-        "sameAs": [
-          "https://github.com/asad-ali-sajjad",
-          "https://www.linkedin.com/in/asad-ali-sajjad"
-        ]
-      }
-    </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://asad-ali-sajjad.me/#person",
+      "name": "Asad Ali Sajjad",
+      "alternateName": "asad-ali-sajjad",
+      "url": "https://asad-ali-sajjad.me/",
+      "email": "mailto:imasad789@gmail.com",
+      "jobTitle": "Software and AI Developer",
+      "knowsAbout": [
+        "Next.js", "React", "TypeScript", "PostgreSQL",
+        "PyTorch", "Machine Learning", "NLP", "C++", "SQL", "Node.js"
+      ],
+      "sameAs": [
+        "https://github.com/asad-ali-sajjad",
+        "https://www.linkedin.com/in/asad-ali-sajjad",
+        "https://asad-ali-sajjad.github.io/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://asad-ali-sajjad.me/#website",
+      "url": "https://asad-ali-sajjad.me/",
+      "name": "Asad Ali Sajjad — Portfolio",
+      "publisher": { "@id": "https://asad-ali-sajjad.me/#person" }
+    }
+  ]
+}
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -394,6 +413,8 @@
             </button>
             <a class="btn ghost" id="linkedinBtn" href="https://www.linkedin.com/in/asad-ali-sajjad" target="_blank"
               rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn ghost" href="https://asad-ali-sajjad.github.io/" target="_blank" 
+              rel="noopener noreferrer">GitHub Pages mirror</a>
           </div>
         </div>
         <form class="note-form" id="noteForm">

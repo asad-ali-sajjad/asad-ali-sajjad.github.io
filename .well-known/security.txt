@@ -1,0 +1,4 @@
+Contact: mailto:imasad789@gmail.com
+Expires: 2027-12-19T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://asad-ali-sajjad.me/.well-known/security.txt

@@ -747,5 +747,65 @@
       if (k === 'w') window.location.href = '/#work';
     });
   </script>
+  <script>
+(function () {
+  "use strict";
+
+  const WORKER_URL = "https://portfolio-telemetry.asad-ali-sajjad.workers.dev/";
+  if (location.hostname === "127.0.0.1" || location.hostname === "localhost") return;
+
+  const makeStore = (area) => ({
+    get(k) { try { return window[area].getItem(k); } catch { return null; } },
+    set(k, v) { try { window[area].setItem(k, v); } catch {} },
+  });
+  const local = makeStore("localStorage");
+  const session = makeStore("sessionStorage");
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("me") === "1") local.set("pf_owner", "1");
+  const isOwner = local.get("pf_owner") === "1";
+
+  const rand = () =>
+    Array.from(crypto.getRandomValues(new Uint8Array(3)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const sid = session.get("portfolio_sid") || rand();
+  session.set("portfolio_sid", sid);
+
+  const startedAt = Date.now();
+  const payload = (type, extra = {}) =>
+    fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify({
+        sid,
+        type,
+        status: 404,
+        page: location.pathname + location.search + location.hash,
+        referrer: document.referrer || "Direct Visit",
+        owner: isOwner,
+        webdriver: navigator.webdriver === true,
+        ...extra,
+      }),
+      keepalive: true,
+    }).catch(() => {});
+
+  payload("visit_404", {
+    viewport: `${window.innerWidth}×${window.innerHeight}`,
+    lang: navigator.language || "Unknown",
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
+  });
+
+  let sent = false;
+  const sendSummary = (reason) => {
+    if (sent) return;
+    sent = true;
+    payload("summary_404", { reason, elapsedMs: Date.now() - startedAt });
+  };
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") sendSummary("hidden");
+  });
+  window.addEventListener("pagehide", () => sendSummary("pagehide"));
+})();
+</script>
 </body>
 </html>

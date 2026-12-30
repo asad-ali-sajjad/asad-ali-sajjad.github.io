@@ -1,4 +1,4 @@
-import { $, $$, root, reduce, ext, fmtDate } from '../utils/dom.js';
+import { $, $$, root, reduce, escapeHtml, ext, fmtDate } from '../utils/dom.js';
 import { CONTACT_EMAIL, PROFILE_META, PROJECTS, ALL_REPOS } from '../data/portfolio-data.js';
 import { UI_PROFILE, VALUES, getProjectUI } from '../data/ui-config.js';
 
@@ -7,81 +7,112 @@ export function initAnimations() {
   const avatar = $('#avatar');
   if (avatar) {
     avatar.onload = () => who?.classList.remove('no-photo');
-    if (UI_PROFILE.photo) avatar.src = UI_PROFILE.photo;
+    if (UI_PROFILE?.photo) avatar.src = UI_PROFILE.photo;
   }
 
-  const locationText = PROFILE_META.location || '';
+  const locationText = PROFILE_META?.location || '';
   const personalLinks = [
-    ['GitHub', UI_PROFILE.github],
-    ['LinkedIn', UI_PROFILE.linkedin],
-    ['Email', `mailto:${CONTACT_EMAIL}`]
-  ];
-  if (UI_PROFILE.resume) personalLinks.push(['Résumé', UI_PROFILE.resume]);
+    ['GitHub', UI_PROFILE?.github],
+    ['LinkedIn', UI_PROFILE?.linkedin],
+    ['Email', CONTACT_EMAIL ? `mailto:${CONTACT_EMAIL}` : '']
+  ].filter(([, url]) => Boolean(url));
+
+  if (UI_PROFILE?.resume) personalLinks.push(['Résumé', UI_PROFILE.resume]);
 
   const renderPersonalLink = ([label, url]) =>
-    url.startsWith('mailto:') ? `<a href="${url}">${label}</a>` : ext(url, label);
+    url.startsWith('mailto:')
+      ? `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`
+      : ext(url, label);
 
-  $('#quick').innerHTML =
-    personalLinks.map(renderPersonalLink).join('') +
-    (locationText ? `<span>${locationText}</span>` : '');
+  const quickEl = $('#quick');
+  if (quickEl) {
+    quickEl.innerHTML =
+      personalLinks.map(renderPersonalLink).join('') +
+      (locationText ? `<span>${escapeHtml(locationText)}</span>` : '');
+  }
 
-  $('#footConnect').innerHTML = `<h3>Connect</h3>${personalLinks.map(renderPersonalLink).join('')}`;
-  $('#footLive').innerHTML = `<h3>Live projects</h3>${PROJECTS.filter((p) => p.demoUrl)
-    .map((p) => {
-      const ui = getProjectUI(p, PROJECTS.indexOf(p));
-      return ext(p.demoUrl, ui.title);
-    })
-    .join('')}`;
+  const footConnectEl = $('#footConnect');
+  if (footConnectEl) {
+    footConnectEl.innerHTML = `<h3>Connect</h3>${personalLinks.map(renderPersonalLink).join('')}`;
+  }
+
+  const footLiveEl = $('#footLive');
+  if (footLiveEl) {
+    const projectIndex = new Map(PROJECTS.map((p, idx) => [p.slug, idx]));
+    footLiveEl.innerHTML = `<h3>Live projects</h3>${PROJECTS.filter((p) => p.demoUrl)
+      .map((p) => {
+        const idx = projectIndex.get(p.slug) ?? 0;
+        const ui = getProjectUI(p, idx);
+        return ext(p.demoUrl, ui.title);
+      })
+      .join('')}`;
+  }
 
   const liveCount = ALL_REPOS.filter(
     (r) => r.demoUrl && r.slug !== 'asad-ali-sajjad.github.io'
   ).length;
 
   const statValues = {
-    repos: PROFILE_META.trackedRepos || ALL_REPOS.length,
-    synced: PROFILE_META.lastSynced ? fmtDate(PROFILE_META.lastSynced) : 'Recently'
+    repos: PROFILE_META?.trackedRepos || ALL_REPOS.length,
+    synced: PROFILE_META?.lastSynced ? fmtDate(PROFILE_META.lastSynced) : 'Recently'
   };
+
   $$('[data-stat]').forEach((el) => {
-    el.textContent = statValues[el.dataset.stat];
+    const key = el.dataset.stat;
+    if (key && statValues[key] !== undefined) {
+      el.textContent = String(statValues[key]);
+    }
   });
 
-  $('#stats').innerHTML = [
-    [statValues.repos, 'public repositories', '#ffdcd5'],
-    [PROJECTS.length, 'featured projects', '#d9efff'],
-    [liveCount, 'live demos', '#d6f7eb'],
-    [UI_PROFILE.contributions, 'contributions in the last year', '#fff0bd']
-  ]
-    .map(
-      ([count, label, tintColor]) =>
-        `<div class="stat" style="--t:${tintColor}"><b data-count="${count}">${count}</b>${label}</div>`
-    )
-    .join('');
+  const contributions = Number(UI_PROFILE?.contributions) || 0;
+  const statsEl = $('#stats');
+  if (statsEl) {
+    statsEl.innerHTML = [
+      [statValues.repos, 'public repositories', '#ffdcd5'],
+      [PROJECTS.length, 'featured projects', '#d9efff'],
+      [liveCount, 'live demos', '#d6f7eb'],
+      [contributions, 'contributions in the last year', '#fff0bd']
+    ]
+      .map(
+        ([count, label, tintColor]) =>
+          `<div class="stat" style="--t:${escapeHtml(tintColor)}"><b data-count="${Number(count) || 0}">${escapeHtml(count)}</b>${escapeHtml(label)}</div>`
+      )
+      .join('');
+  }
 
   const facts = [
     ['Focus', 'Full-stack web, applied AI, databases and systems'],
-    ['On GitHub', `${statValues.repos} public repositories and ${UI_PROFILE.contributions} contributions in the last year`]
+    ['On GitHub', `${statValues.repos} public repositories and ${contributions} contributions in the last year`]
   ];
   if (locationText) facts.push(['Based in', locationText]);
-  if (UI_PROFILE.education) facts.push(['Education', UI_PROFILE.education]);
+  if (UI_PROFILE?.education) facts.push(['Education', UI_PROFILE.education]);
 
-  $('#facts').innerHTML = facts
-    .map(([key, val]) => `<li><b>${key}</b><span>${val}</span></li>`)
-    .join('');
+  const factsEl = $('#facts');
+  if (factsEl) {
+    factsEl.innerHTML = facts
+      .map(([key, val]) => `<li><b>${escapeHtml(key)}</b><span>${escapeHtml(val)}</span></li>`)
+      .join('');
+  }
 
-  $('#values').innerHTML = VALUES.map(
-    (v) => `
-      <div class="value" style="--t:${v.bg};--c:${v.dot}">
-        <i></i>
-        <div>
-          <h3>${v.title}</h3>
-          <p>${v.desc}</p>
-        </div>
-      </div>
-    `
-  ).join('');
+  const valuesEl = $('#values');
+  if (valuesEl) {
+    valuesEl.innerHTML = (VALUES || [])
+      .map(
+        (v) => `
+          <div class="value" style="--t:${escapeHtml(v.bg)};--c:${escapeHtml(v.dot)}">
+            <i></i>
+            <div>
+              <h3>${escapeHtml(v.title)}</h3>
+              <p>${escapeHtml(v.desc)}</p>
+            </div>
+          </div>
+        `
+      )
+      .join('');
+  }
 
   const yearEl = $('#year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   if ('IntersectionObserver' in window) {
     root.classList.add('js');
@@ -99,57 +130,63 @@ export function initAnimations() {
     );
     $$('.reveal').forEach((el) => revealObserver.observe(el));
 
-    if (!reduce) {
+    if (!reduce && statsEl) {
       const statsObserver = new IntersectionObserver((entries) => {
-        if (!entries[0].isIntersecting) return;
+        if (!entries.some((e) => e.isIntersecting)) return;
         statsObserver.disconnect();
-        $$('[data-count]').forEach((el) => {
-          const end = Number(el.dataset.count);
-          let startTime;
+        $$('[data-count]', statsEl).forEach((el) => {
+          const end = Number(el.dataset.count) || 0;
+          let startTime = null;
           const tick = (now) => {
             startTime ??= now;
             const progress = Math.min((now - startTime) / 1200, 1);
-            el.textContent = Math.round(end * progress);
+            el.textContent = String(Math.round(end * progress));
             if (progress < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);
         });
       });
-      const statsSection = $('#stats');
-      if (statsSection) statsObserver.observe(statsSection);
+      statsObserver.observe(statsEl);
     }
   }
-}
 
-
-/* ===== Tactile Micro-Interactions (Desktop Pointer Only) ===== */
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  // 1. Trigger .cover.play illustration animations on card hover
-  document.addEventListener('pointerover', (e) => {
-    const card = e.target.closest('.card');
-    if (card && !card.contains(e.relatedTarget)) {
-      card.querySelector('.cover')?.classList.add('play');
-    }
-  });
-
-  document.addEventListener('pointerout', (e) => {
-    const card = e.target.closest('.card');
-    if (card && !card.contains(e.relatedTarget)) {
-      card.querySelector('.cover')?.classList.remove('play');
-    }
-  });
-
-  // 2. Subtle magnetic pull on brand mark & hero primary buttons
-  document.querySelectorAll('.brand, .hero .actions .btn').forEach((el) => {
-    el.addEventListener('mousemove', (e) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.2;
-      const y = (e.clientY - r.top - r.height / 2) * 0.2;
-      el.style.transform = `translate(${x}px, ${y}px)`;
+  /* ===== Tactile Micro-Interactions (Desktop Pointer Only) ===== */
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('pointerover', (e) => {
+      const card = e.target.closest('.card');
+      if (card && !card.contains(e.relatedTarget)) {
+        card.querySelector('.cover')?.classList.add('play');
+      }
     });
 
-    el.addEventListener('mouseleave', () => {
-      el.style.transform = '';
+    document.addEventListener('pointerout', (e) => {
+      const card = e.target.closest('.card');
+      if (card && !card.contains(e.relatedTarget)) {
+        card.querySelector('.cover')?.classList.remove('play');
+      }
     });
-  });
+
+    document.querySelectorAll('.brand, .hero .actions .btn').forEach((el) => {
+      let rafId = 0;
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.2;
+        const y = (e.clientY - r.top - r.height / 2) * 0.2;
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            el.style.transform = `translate(${x}px, ${y}px)`;
+            rafId = 0;
+          });
+        }
+      });
+
+      el.addEventListener('mouseleave', () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        el.style.transform = '';
+      });
+    });
+  }
 }

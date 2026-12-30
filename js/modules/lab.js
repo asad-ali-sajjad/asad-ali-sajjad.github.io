@@ -1,12 +1,26 @@
 import { $, $$, reduce, escapeHtml, toast } from '../utils/dom.js';
 
 export function initLab() {
+  const bookingTimers = [];
+  let walkTimers = [];
+
+  const clearBookingTimers = () => {
+    while (bookingTimers.length) clearTimeout(bookingTimers.pop());
+  };
+
+  const stopWalk = () => {
+    walkTimers.forEach(clearTimeout);
+    walkTimers = [];
+    const walkOut = $('#walkOut');
+    if (walkOut) walkOut.textContent = 'Walk the tree to list names alphabetically.';
+  };
+
   // 1. Accessible Tablist
   const tabs = $$('[role="tab"]');
   function selectTab(selectedTab) {
     tabs.forEach((tab) => {
       const on = tab === selectedTab;
-      tab.setAttribute('aria-selected', on);
+      tab.setAttribute('aria-selected', String(on));
       tab.tabIndex = on ? 0 : -1;
       const panel = document.getElementById(tab.getAttribute('aria-controls'));
       if (panel) panel.hidden = !on;
@@ -18,7 +32,9 @@ export function initLab() {
     tab.onclick = () => selectTab(tab);
     tab.onkeydown = (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      e.preventDefault();
+      const delta = e.key === 'ArrowRight' ? 1 : tabs.length - 1;
+      const next = tabs[(idx + delta) % tabs.length];
       selectTab(next);
       next.focus();
     };
@@ -27,78 +43,116 @@ export function initLab() {
   // 2. Confidence Gate Simulation
   const classes = ['Healthy', 'Bacterial Spot', 'Early Blight', 'Late Blight', 'Not Leaf'];
   let chosenClass = classes[0];
-  $('#classes').innerHTML = classes
-    .map((cls, idx) => `<button class="chip" type="button" aria-pressed="${!idx}">${cls}</button>`)
-    .join('');
+  const classesEl = $('#classes');
+  const confEl = $('#conf');
 
-  function updateGate() {
-    const val = Number($('#conf').value);
-    const passed = val >= 65;
-    $('#confOut').textContent = `${val}%`;
-    $('#verdict').textContent = passed ? chosenClass : 'Unrecognized';
-    $('#fill').style.width = `${val}%`;
-    $('#fill').style.background = passed ? '#0f9d70' : '#e94f35';
+  if (classesEl) {
+    classesEl.innerHTML = classes
+      .map(
+        (cls, idx) =>
+          `<button class="chip" type="button" aria-pressed="${!idx}">${escapeHtml(cls)}</button>`
+      )
+      .join('');
   }
 
-  $('#classes').onclick = (e) => {
-    if (!e.target.matches('button')) return;
-    chosenClass = e.target.textContent;
-    $$('#classes button').forEach((btn) =>
-      btn.setAttribute('aria-pressed', btn === e.target)
-    );
-    updateGate();
-  };
-  $('#conf').oninput = updateGate;
+  function updateGate() {
+    if (!confEl) return;
+    const val = Number(confEl.value);
+    const passed = val >= 65;
+    const confOut = $('#confOut');
+    const verdict = $('#verdict');
+    const fill = $('#fill');
+
+    if (confOut) confOut.textContent = `${val}%`;
+    if (verdict) verdict.textContent = passed ? chosenClass : 'Unrecognized';
+    if (fill) {
+      fill.style.width = `${val}%`;
+      fill.style.background = passed ? '#0f9d70' : '#e94f35';
+    }
+  }
+
+  if (classesEl) {
+    classesEl.onclick = (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      chosenClass = btn.textContent || classes[0];
+      $$('button', classesEl).forEach((b) =>
+        b.setAttribute('aria-pressed', String(b === btn))
+      );
+      updateGate();
+    };
+  }
+  if (confEl) confEl.oninput = updateGate;
   updateGate();
 
   // 3. PostgreSQL Booking Lock Simulation
-  let bookingTimers = [];
-  function resetSlot() {
-    bookingTimers.forEach(clearTimeout);
-    bookingTimers = [];
-    $('#bookings').innerHTML = '<p>Open</p>';
-    $('#log').textContent = 'Waiting for requests.';
-    $('#race').disabled = false;
+  const bookingsEl = $('#bookings');
+  const logEl = $('#log');
+  const raceBtn = $('#race');
+  const lockEl = $('#lock');
+
+  function setLogLine(msg, append = false) {
+    if (!logEl) return;
+    if (!append) {
+      logEl.textContent = msg;
+      return;
+    }
+    const br = document.createElement('br');
+    logEl.append(br, msg);
   }
 
-  $('#race').onclick = () => {
-    resetSlot();
-    $('#race').disabled = true;
-    $('#log').textContent = 'Request A and Request B sent at the same moment.';
-    const locked = $('#lock').checked;
-    const addBooking = (label, cls = '') =>
-      $('#bookings').insertAdjacentHTML('beforeend', `<div class="booking ${cls}">${label}</div>`);
-    const appendLog = (msg) =>
-      $('#log').insertAdjacentHTML('beforeend', `<br>${msg}`);
+  function resetSlot() {
+    clearBookingTimers();
+    if (bookingsEl) bookingsEl.innerHTML = '<p>Open</p>';
+    setLogLine('Waiting for requests.', false);
+    if (raceBtn) raceBtn.disabled = false;
+  }
 
-    bookingTimers = [
-      setTimeout(() => {
-        $('#bookings').innerHTML = '';
-        addBooking('Patient A: booked');
-        appendLog('Request A: INSERT succeeded.');
-      }, 500),
-      setTimeout(() => {
-        if (locked) {
-          appendLog(
-            'Request B: ERROR 23505, duplicate key value violates unique constraint "uniq_active_slot". Rolled back.'
-          );
-        } else {
-          addBooking('Patient B: also booked', 'bad');
-          appendLog('Request B: INSERT succeeded. The slot is now double-booked.');
-        }
-        $('#race').disabled = false;
-      }, 1150)
-    ];
-  };
+  if (raceBtn) {
+    raceBtn.onclick = () => {
+      resetSlot();
+      raceBtn.disabled = true;
+      setLogLine('Request A and Request B sent at the same moment.', false);
+      const locked = Boolean(lockEl?.checked);
 
-  $('#resetSlot').onclick = resetSlot;
-  $('#lock').onchange = resetSlot;
+      const addBooking = (label, cls = '') => {
+        if (!bookingsEl) return;
+        const div = document.createElement('div');
+        div.className = cls ? `booking ${cls}` : 'booking';
+        div.textContent = label;
+        bookingsEl.appendChild(div);
+      };
+
+      bookingTimers.push(
+        window.setTimeout(() => {
+          if (bookingsEl) bookingsEl.innerHTML = '';
+          addBooking('Patient A: booked');
+          setLogLine('Request A: INSERT succeeded.', true);
+        }, 500),
+        window.setTimeout(() => {
+          if (locked) {
+            setLogLine(
+              'Request B: ERROR 23505, duplicate key value violates unique constraint "uniq_active_slot". Rolled back.',
+              true
+            );
+          } else {
+            addBooking('Patient B: also booked', 'bad');
+            setLogLine('Request B: INSERT succeeded. The slot is now double-booked.', true);
+          }
+          raceBtn.disabled = false;
+        }, 1150)
+      );
+    };
+  }
+
+  const resetSlotBtn = $('#resetSlot');
+  if (resetSlotBtn) resetSlotBtn.onclick = resetSlot;
+  if (lockEl) lockEl.onchange = resetSlot;
   resetSlot();
 
   // 4. C++ Binary Search Tree Simulation
   let treeRoot = null;
   let treeSize = 0;
-  let walkTimers = [];
 
   function insertNode(name) {
     const node = { name, l: null, r: null };
@@ -130,16 +184,20 @@ export function initLab() {
     return out;
   }
 
-  function stopWalk() {
-    walkTimers.forEach(clearTimeout);
-    walkTimers = [];
-    $('#walkOut').textContent = 'Walk the tree to list names alphabetically.';
-  }
-
   function drawTree() {
+    const svg = $('#tree');
+    if (!svg) return;
     const nodes = inOrder(treeRoot);
     const width = 420;
-    const height = Math.max(340, Math.max(...nodes.map((n) => n.depth)) * 62 + 100);
+
+    if (!nodes.length) {
+      svg.setAttribute('viewBox', `0 0 ${width} 120`);
+      svg.innerHTML = '';
+      return;
+    }
+
+    const maxDepth = nodes.reduce((m, n) => Math.max(m, n.depth || 0), 0);
+    const height = Math.max(340, maxDepth * 62 + 100);
 
     nodes.forEach((node, idx) => {
       node.x = ((idx + 0.5) * width) / nodes.length;
@@ -157,7 +215,6 @@ export function initLab() {
       dots += `<g data-i="${idx}"><circle cx="${node.x}" cy="${node.y}" r="17"/><text x="${node.x}" y="${node.y + 33}">${escapeHtml(node.name)}</text></g>`;
     });
 
-    const svg = $('#tree');
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     svg.innerHTML = lines + dots;
   }
@@ -170,41 +227,55 @@ export function initLab() {
     drawTree();
   }
 
-  $('#treeForm').onsubmit = (e) => {
-    e.preventDefault();
-    const name = $('#nameInput').value.trim();
-    if (!/^\p{L}{1,7}$/u.test(name)) {
-      toast('Enter 1 to 7 letters');
-      return;
-    }
-    if (treeSize >= 11) {
-      toast('The tree is full. Reset it to add more.');
-      return;
-    }
-    if (!insertNode(name)) {
-      toast('That name is already in the tree');
-      return;
-    }
-    stopWalk();
-    drawTree();
-    $('#nameInput').value = '';
-  };
+  const treeForm = $('#treeForm');
+  if (treeForm) {
+    treeForm.onsubmit = (e) => {
+      e.preventDefault();
+      const input = $('#nameInput');
+      const name = (input?.value || '').trim();
+      if (!/^\p{L}{1,7}$/u.test(name)) {
+        toast('Enter 1 to 7 letters');
+        return;
+      }
+      if (treeSize >= 11) {
+        toast('The tree is full. Reset it to add more.');
+        return;
+      }
+      if (!insertNode(name)) {
+        toast('That name is already in the tree');
+        return;
+      }
+      stopWalk();
+      drawTree();
+      if (input) input.value = '';
+    };
+  }
 
-  $('#walk').onclick = () => {
-    stopWalk();
-    drawTree();
-    const seen = [];
-    inOrder(treeRoot).forEach((node, idx) => {
-      walkTimers.push(
-        setTimeout(() => {
-          $(`#tree [data-i="${idx}"]`)?.classList.add('hit');
-          seen.push(node.name);
-          $('#walkOut').textContent = seen.join(', ');
-        }, reduce ? 0 : idx * 450)
-      );
-    });
-  };
+  const walkBtn = $('#walk');
+  if (walkBtn) {
+    walkBtn.onclick = () => {
+      stopWalk();
+      drawTree();
+      const seen = [];
+      const walkOut = $('#walkOut');
+      inOrder(treeRoot).forEach((node, idx) => {
+        walkTimers.push(
+          window.setTimeout(() => {
+            $(`#tree [data-i="${idx}"]`)?.classList.add('hit');
+            seen.push(node.name);
+            if (walkOut) walkOut.textContent = seen.join(', ');
+          }, reduce ? 0 : idx * 450)
+        );
+      });
+    };
+  }
 
-  $('#resetTree').onclick = resetTree;
+  const resetTreeBtn = $('#resetTree');
+  if (resetTreeBtn) resetTreeBtn.onclick = resetTree;
   resetTree();
+
+  return () => {
+    clearBookingTimers();
+    stopWalk();
+  };
 }

@@ -14,59 +14,74 @@ import { cover } from './cover-art.js';
 let filter = 'all';
 let point = null;
 let lastFocus = null;
+let playTimer = null;
 
-const bySlug = (slug) => PROJECTS.find((p) => p.slug === slug);
+const PROJECT_INDEX = new Map(PROJECTS.map((p, idx) => [p.slug, idx]));
+const normalizeCat = (cat) => (cat === 'sys' ? 'systems' : cat);
+
+const esc = (val) =>
+  String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
 export function openProject(slug) {
-  const idx = PROJECTS.findIndex((p) => p.slug === slug);
+  const idx = PROJECT_INDEX.get(slug);
+  if (idx === undefined) return;
+
   const p = PROJECTS[idx];
   const detail = $('#detail');
   if (!p || !detail || detail.open) return;
 
   const ui = getProjectUI(p, idx);
-  lastFocus = document.activeElement;
+  lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
   const renderList = (title, items) =>
     items && items.length
-      ? `<h4>${title}</h4><ul class="list">${items.map((item) => `<li>${item}</li>`).join('')}</ul>`
+      ? `<h4>${esc(title)}</h4><ul class="list">${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`
       : '';
 
   const breakdownEntries = Object.entries(p.languageBreakdown || {});
-  const totalBytes = breakdownEntries.reduce((sum, [, info]) => sum + (info.bytes || 0), 0);
+  const totalBytes = breakdownEntries.reduce((sum, [, info]) => sum + (info?.bytes || 0), 0);
 
   const actionLinks = [
     ...(p.demoUrl ? [[p.demoUrl, ui.demoLabel]] : []),
     [p.repoUrl, 'View code']
   ];
 
+  clearTimeout(playTimer);
   detail.style.cssText = tint(ui.color);
   detail.innerHTML = `
     <button class="btn sm close" type="button" data-close>Close</button>
     <div class="sheet-top">${cover(p, idx)}</div>
     <div class="sheet">
-      <span class="tag">${p.badge} · ${formatStatus(p.projectStatus)}</span>
-      <h3 id="detailTitle">${ui.title}</h3>
-      <p>${p.description || p.tagline}</p>
+      <span class="tag">${esc(p.badge)} · ${esc(formatStatus(p.projectStatus))}</span>
+      <h3 id="detailTitle">${esc(ui.title)}</h3>
+      <p>${esc(p.description || p.tagline)}</p>
       <div class="actions" style="margin-top:1.25rem">
         ${actionLinks.map(([url, label], i) => ext(url, label, i ? 'btn ghost' : 'btn')).join('')}
       </div>
-      ${p.problemSolved ? `<h4>Why it matters</h4><p>${p.problemSolved}</p>` : ''}
-      ${ui.path.length ? `<h4>How it works</h4><ol class="path">${ui.path.map((step) => `<li>${step}</li>`).join('')}</ol>` : ''}
+      ${p.problemSolved ? `<h4>Why it matters</h4><p>${esc(p.problemSolved)}</p>` : ''}
+      ${ui.path?.length ? `<h4>How it works</h4><ol class="path">${ui.path.map((step) => `<li>${esc(step)}</li>`).join('')}</ol>` : ''}
       ${renderList('What it includes', p.keyFeatures)}
       ${renderList('Engineering challenges', p.challengesSolved)}
       <h4>Built with</h4>
-      <div class="tags">${(p.tags?.length ? p.tags : [p.language]).map((tech) => `<span class="tag">${tech}</span>`).join('')}</div>
+      <div class="tags">${(p.tags?.length ? p.tags : [p.language]).filter(Boolean).map((tech) => `<span class="tag">${esc(tech)}</span>`).join('')}</div>
       ${
         breakdownEntries.length
           ? `<h4>Code by language</h4>${breakdownEntries
-              .map(
-                ([lang, info]) => `
-              <div class="mix">
-                <span>${lang}</span>
-                <span><i style="width:${totalBytes ? (info.bytes / totalBytes) * 100 : 0}%"></i></span>
-                <span>${share(info.bytes, totalBytes)}%</span>
-              </div>`
-              )
+              .map(([lang, info]) => {
+                const bytes = info?.bytes || 0;
+                const pct = totalBytes ? (bytes / totalBytes) * 100 : 0;
+                return `
+                  <div class="mix">
+                    <span>${esc(lang)}</span>
+                    <span><i style="width:${pct}%"></i></span>
+                    <span>${share(bytes, totalBytes)}%</span>
+                  </div>`;
+              })
               .join('')}`
           : ''
       }
@@ -75,7 +90,7 @@ export function openProject(slug) {
 
   detail.showModal();
   detail.scrollTop = 0;
-  setTimeout(() => detail.querySelector('.cover')?.classList.add('play'), 300);
+  playTimer = setTimeout(() => detail.querySelector('.cover')?.classList.add('play'), 300);
 
   if (!reduce) {
     const rect = detail.getBoundingClientRect();
@@ -96,16 +111,26 @@ export function initProjects() {
   const segment = $('#segment');
   const searchInput = $('#search');
   const detail = $('#detail');
+  if (!grid || !segment) return;
 
-  window.addEventListener('pointerdown', (e) => {
-    point = { x: e.clientX, y: e.clientY };
-  }, true);
-  window.addEventListener('keydown', () => {
-    point = null;
-  }, true);
+  window.addEventListener(
+    'pointerdown',
+    (e) => {
+      point = { x: e.clientX, y: e.clientY };
+    },
+    true
+  );
+  window.addEventListener(
+    'keydown',
+    () => {
+      point = null;
+    },
+    true
+  );
 
   detail?.addEventListener('close', () => {
-    if (lastFocus?.focus) lastFocus.focus();
+    clearTimeout(playTimer);
+    lastFocus?.focus?.();
   });
 
   $$('dialog').forEach((dialog) => {
@@ -144,54 +169,65 @@ export function initProjects() {
         )
       : null;
 
-  const normalizeCat = (cat) => (cat === 'sys' ? 'systems' : cat);
+  const indexed = PROJECTS.map((p, idx) => ({
+    p,
+    idx,
+    ui: getProjectUI(p, idx),
+    cat: normalizeCat(p.category),
+    searchText: [
+      getProjectUI(p, idx).title,
+      p.slug,
+      p.description,
+      p.tagline,
+      p.badge,
+      p.language,
+      ...(p.tags || [])
+    ]
+      .join(' ')
+      .toLowerCase()
+  }));
 
   function renderWork() {
-    const query = searchInput.value.trim().toLowerCase();
+    const query = (searchInput?.value || '').trim().toLowerCase();
     const activeCat = normalizeCat(filter);
     const isAllDefault = activeCat === 'all' && !query;
 
-    const filtered = PROJECTS.filter((p, idx) => {
-      const ui = getProjectUI(p, idx);
-      const matchesCat = activeCat === 'all' || normalizeCat(p.category) === activeCat;
-      const searchable = [ui.title, p.slug, p.description, p.tagline, p.badge, p.language, ...(p.tags || [])]
-        .join(' ')
-        .toLowerCase();
-      return matchesCat && searchable.includes(query);
-    });
+    const filtered = indexed.filter(
+      ({ cat, searchText }) =>
+        (activeCat === 'all' || cat === activeCat) && (!query || searchText.includes(query))
+    );
 
     playObserver?.disconnect();
 
     grid.innerHTML = filtered.length
       ? filtered
-          .map((p, idx) => {
-            const masterIdx = PROJECTS.indexOf(p);
-            const ui = getProjectUI(p, masterIdx);
+          .map(({ p, idx, ui }, pos) => {
             const layoutClass = isAllDefault
-              ? idx < 2
-                ? `flag${idx === 1 ? ' alt' : ''}`
-                : idx < 4
-                ? 'half'
-                : ''
+              ? pos < 2
+                ? `flag${pos === 1 ? ' alt' : ''}`
+                : pos < 4
+                  ? 'half'
+                  : ''
               : 'half';
 
-            const techList = p.tags?.length ? p.tags : [p.language];
+            const techList = (p.tags?.length ? p.tags : [p.language]).filter(Boolean);
+            const tagLimit = isAllDefault && pos < 2 ? 5 : 3;
 
             return `
-              <article class="card ${layoutClass}" style="${tint(ui.color)};animation-delay:${idx * 50}ms">
-                ${cover(p, masterIdx)}
+              <article class="card ${layoutClass}" style="${tint(ui.color)};animation-delay:${pos * 50}ms">
+                ${cover(p, idx)}
                 <div class="content">
-                  <div class="meta"><span>${p.badge}</span><span>${formatStatus(p.projectStatus)}</span></div>
-                  <h3>${ui.title}</h3>
-                  <p>${p.description || p.tagline}</p>
+                  <div class="meta"><span>${esc(p.badge)}</span><span>${esc(formatStatus(p.projectStatus))}</span></div>
+                  <h3>${esc(ui.title)}</h3>
+                  <p>${esc(p.description || p.tagline)}</p>
                   <div class="tags">
                     ${techList
-                      .slice(0, isAllDefault && idx < 2 ? 5 : 3)
-                      .map((tech) => `<span class="tag">${tech}</span>`)
+                      .slice(0, tagLimit)
+                      .map((tech) => `<span class="tag">${esc(tech)}</span>`)
                       .join('')}
                   </div>
                   <div class="card-actions">
-                    <button class="btn" type="button" data-open="${p.slug}" aria-label="Details of ${ui.title}">Details</button>
+                    <button class="btn" type="button" data-open="${esc(p.slug)}" aria-label="Details of ${esc(ui.title)}">Details</button>
                     ${p.demoUrl ? ext(p.demoUrl, ui.demoLabel, 'btn live') : ''}
                     ${ext(p.repoUrl, 'Code', 'btn ghost')}
                   </div>
@@ -214,13 +250,16 @@ export function initProjects() {
     });
   }
 
+  const thumb = $('span', segment);
+  const segButtons = $$('button', segment);
+
   function setFilter(key) {
     filter = key;
-    $$('#segment button').forEach((btn, idx) => {
+    segButtons.forEach((btn, idx) => {
       const active = btn.dataset.k === key;
       btn.setAttribute('aria-pressed', active);
-      if (active) {
-        $('#segment span').style.transform = `translateX(${idx * 100}%)`;
+      if (active && thumb) {
+        thumb.style.transform = `translateX(${idx * 100}%)`;
       }
     });
   }
@@ -236,17 +275,21 @@ export function initProjects() {
     }
   };
 
-  searchInput.oninput = renderWork;
+  if (searchInput) searchInput.oninput = renderWork;
 
   grid.addEventListener('click', (e) => {
     if (e.target.id === 'reset') {
-      searchInput.value = '';
+      if (searchInput) searchInput.value = '';
       setFilter('all');
       renderWork();
     }
   });
 
   if (finePointer && !reduce) {
+    let rafId = 0;
+    let pendingCard = null;
+    let pendingVars = null;
+
     grid.addEventListener('pointermove', (e) => {
       const card = e.target.closest('.card');
       if (!card) return;
@@ -254,19 +297,37 @@ export function initProjects() {
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       const tiltAmount = card.classList.contains('flag') ? 1.6 : 4;
-      card.style.setProperty('--x', `${x}px`);
-      card.style.setProperty('--y', `${y}px`);
-      card.style.setProperty('--ry', `${(x / rect.width - 0.5) * tiltAmount}deg`);
-      card.style.setProperty('--rx', `${(0.5 - y / rect.height) * tiltAmount}deg`);
+
+      pendingCard = card;
+      pendingVars = {
+        x: `${x}px`,
+        y: `${y}px`,
+        ry: `${(x / rect.width - 0.5) * tiltAmount}deg`,
+        rx: `${(0.5 - y / rect.height) * tiltAmount}deg`
+      };
+
+      if (!rafId) {
+        rafId = requestAnimationFrame(() => {
+          if (pendingCard && pendingVars) {
+            pendingCard.style.setProperty('--x', pendingVars.x);
+            pendingCard.style.setProperty('--y', pendingVars.y);
+            pendingCard.style.setProperty('--ry', pendingVars.ry);
+            pendingCard.style.setProperty('--rx', pendingVars.rx);
+          }
+          rafId = 0;
+        });
+      }
     });
 
-    grid.addEventListener('pointerout', (e) => {
+    const resetTilt = (e) => {
       const card = e.target.closest('.card');
-      if (card && !card.contains(e.relatedTarget)) {
+      if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
         card.style.removeProperty('--rx');
         card.style.removeProperty('--ry');
       }
-    });
+    };
+    grid.addEventListener('pointerout', resetTilt);
+    grid.addEventListener('pointercancel', resetTilt);
   }
 
   renderWork();

@@ -2,3 +2,6 @@ data/individual-repos/
 docs/
 .env
 .vscode/
+.tree-history/
+STRUCTURE.md
+STRUCTURE.html

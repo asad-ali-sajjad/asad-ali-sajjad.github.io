@@ -7,18 +7,18 @@ export const PROFILE_META = {
   "bio": "Midnight commits, Python scripts & C++ architecture. Powered by cinema, dark mode & prompt engineering. // JS · React · SQL",
   "location": "",
   "followers": 0,
-  "publicRepos": 19,
-  "trackedRepos": 19,
+  "publicRepos": 20,
+  "trackedRepos": 20,
   "featuredCount": 11,
-  "activeRepos": 6,
+  "activeRepos": 7,
   "totalStars": 0,
   "totalForks": 0,
-  "lastSynced": "2026-12-13"
+  "lastSynced": "2026-12-30"
 };
 
 export const TECH_SUMMARY = {
   "byCategory": {
-    "ai": 3,
+    "ai": 4,
     "web": 13,
     "systems": 3
   },
@@ -27,55 +27,55 @@ export const TECH_SUMMARY = {
       "name": "Jupyter Notebook",
       "color": "#da5b0b",
       "bytes": 1138502,
-      "pct": 28.4
+      "pct": 25.9
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "bytes": 928661,
-      "pct": 23.2
+      "bytes": 955049,
+      "pct": 21.8
+    },
+    {
+      "name": "HTML",
+      "color": "#e34c26",
+      "bytes": 632847,
+      "pct": 14.4
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
       "bytes": 630181,
-      "pct": 15.7
+      "pct": 14.4
     },
     {
-      "name": "HTML",
-      "color": "#e34c26",
-      "bytes": 524717,
-      "pct": 13.1
+      "name": "Python",
+      "color": "#3572A5",
+      "bytes": 336334,
+      "pct": 7.7
     },
     {
       "name": "PHP",
       "color": "#4F5D95",
       "bytes": 308575,
-      "pct": 7.7
+      "pct": 7.0
     },
     {
       "name": "CSS",
       "color": "#563d7c",
-      "bytes": 244256,
-      "pct": 6.1
-    },
-    {
-      "name": "Python",
-      "color": "#3572A5",
-      "bytes": 109247,
-      "pct": 2.7
+      "bytes": 263991,
+      "pct": 6.0
     },
     {
       "name": "C++",
       "color": "#f34b7d",
       "bytes": 56106,
-      "pct": 1.4
+      "pct": 1.3
     },
     {
       "name": "Java",
       "color": "#b07219",
       "bytes": 49119,
-      "pct": 1.2
+      "pct": 1.1
     },
     {
       "name": "TSQL",
@@ -88,6 +88,18 @@ export const TECH_SUMMARY = {
       "color": "#38bdf8",
       "bytes": 4643,
       "pct": 0.1
+    },
+    {
+      "name": "Batchfile",
+      "color": "#38bdf8",
+      "bytes": 1281,
+      "pct": 0.0
+    },
+    {
+      "name": "PowerShell",
+      "color": "#38bdf8",
+      "bytes": 1219,
+      "pct": 0.0
     },
     {
       "name": "Shell",
@@ -189,23 +201,19 @@ export const PROJECTS = [
     "languageBreakdown": {
       "Jupyter Notebook": {
         "bytes": 340378,
-        "pct": 75.1
+        "pct": 74.8
+      },
+      "HTML": {
+        "bytes": 52249,
+        "pct": 11.5
       },
       "Python": {
         "bytes": 51373,
         "pct": 11.3
       },
-      "HTML": {
-        "bytes": 49861,
-        "pct": 11.0
-      },
       "CSS": {
         "bytes": 10857,
         "pct": 2.4
-      },
-      "JavaScript": {
-        "bytes": 808,
-        "pct": 0.2
       }
     },
     "tagline": "FloraScan AI — A dual-engine computer vision dashboard that classifies tomato leaf health in seconds, and refuses to guess when it is unsure.",
@@ -243,7 +251,7 @@ export const PROJECTS = [
     "license": "MIT",
     "latestRelease": null,
     "createdAt": "2026-10-26",
-    "updatedAt": "2026-11-03",
+    "updatedAt": "2026-12-19",
     "activityStatus": "active"
   },
   {
@@ -259,11 +267,11 @@ export const PROJECTS = [
     "languageBreakdown": {
       "Jupyter Notebook": {
         "bytes": 798124,
-        "pct": 80.1
+        "pct": 79.3
       },
       "HTML": {
-        "bytes": 186571,
-        "pct": 18.7
+        "bytes": 196210,
+        "pct": 19.5
       },
       "JavaScript": {
         "bytes": 11712,
@@ -303,7 +311,7 @@ export const PROJECTS = [
     "license": null,
     "latestRelease": null,
     "createdAt": "2026-12-01",
-    "updatedAt": "2026-12-10",
+    "updatedAt": "2026-12-19",
     "activityStatus": "active"
   },
   {
@@ -312,7 +320,7 @@ export const PROJECTS = [
     "title": "reviseloop",
     "aliases": [],
     "badge": "Featured",
-    "projectStatus": "active",
+    "projectStatus": "completed",
     "category": "web",
     "language": "HTML / JS",
     "langColor": "#e34c26",
@@ -479,7 +487,7 @@ export const PROJECTS = [
     "title": "json-reader",
     "aliases": [],
     "badge": "Project",
-    "projectStatus": "wip",
+    "projectStatus": "completed",
     "category": "systems",
     "language": "JavaScript",
     "langColor": "#f1e05a",
@@ -576,7 +584,7 @@ export const PROJECTS = [
     "title": "glimpse",
     "aliases": [],
     "badge": "Full-Stack",
-    "projectStatus": "wip",
+    "projectStatus": "completed",
     "category": "web",
     "language": "JavaScript",
     "langColor": "#f1e05a",
@@ -690,7 +698,7 @@ export const PROJECTS = [
     "title": "business-nexus-backend",
     "aliases": [],
     "badge": "Backend API",
-    "projectStatus": "active",
+    "projectStatus": "completed",
     "category": "web",
     "language": "JavaScript",
     "langColor": "#f1e05a",
@@ -737,6 +745,48 @@ export const PROJECTS = [
 
 export const ALL_REPOS = [
   {
+    "slug": "dev-tools-cli",
+    "featured": false,
+    "projectStatus": "wip",
+    "category": "ai",
+    "language": "Python",
+    "tagline": "",
+    "description": "Zero-dependency Python CLI developer toolkit for snapshots, directory trees, LLM context packing, repo cleanup, and TODO audits—built around Path.cwd() and Windows launchers.",
+    "stars": 0,
+    "updatedAt": "2026-12-27",
+    "activityStatus": "active",
+    "repoUrl": "https://github.com/asad-ali-sajjad/dev-tools-cli",
+    "demoUrl": "https://dev-tools-cli.vercel.app"
+  },
+  {
+    "slug": "plant-disease-diagnostic-system",
+    "featured": true,
+    "projectStatus": "completed",
+    "category": "ai",
+    "language": "Python",
+    "tagline": "FloraScan AI — A dual-engine computer vision dashboard that classifies tomato leaf health in seconds, and refuses to guess when it is unsure.",
+    "description": "An end-to-end deep learning web application built with PyTorch and Streamlit for real-time tomato leaf disease diagnosis across five classes (Healthy, Bacterial Spot, Early Blight, Late Blight, and Not Leaf), featuring side-by-side model benchmarking, confidence abstention gates, and downloadable diagnostic reports.",
+    "stars": 0,
+    "updatedAt": "2026-12-19",
+    "activityStatus": "active",
+    "repoUrl": "https://github.com/asad-ali-sajjad/plant-disease-diagnostic-system",
+    "demoUrl": "https://florascan-ai.vercel.app"
+  },
+  {
+    "slug": "rnn-vs-bilstm-tweet-sentiment",
+    "featured": true,
+    "projectStatus": "completed",
+    "category": "ai",
+    "language": "Jupyter Notebook",
+    "tagline": "Controlled Deep Learning benchmark comparing SimpleRNN, LSTM, and BiLSTM on airline tweets—paired with a zero-backend browser studio running all three models live.",
+    "description": "Controlled Deep Learning study comparing SimpleRNN, LSTM, and BiLSTM (GloVe 200d) for 3-class US airline tweet sentiment analysis, paired with a zero-backend JavaScript browser inference studio running all three models live.",
+    "stars": 0,
+    "updatedAt": "2026-12-19",
+    "activityStatus": "active",
+    "repoUrl": "https://github.com/asad-ali-sajjad/rnn-vs-bilstm-tweet-sentiment",
+    "demoUrl": "https://rnn-vs-bilstm-tweet-sentiment.vercel.app"
+  },
+  {
     "slug": "asad-ali-sajjad.github.io",
     "featured": false,
     "projectStatus": "active",
@@ -745,7 +795,7 @@ export const ALL_REPOS = [
     "tagline": "Personal developer portfolio website showcasing full-stack web, AI/ML, and database projects.",
     "description": "A responsive personal developer portfolio website built with HTML5, Tailwind CSS (CDN), and Vanilla JavaScript, hosted on GitHub Pages with automated HTTPS and a custom domain (asad-ali-sajjad.me) to showcase 8 flagship projects across AI/ML, full-stack web, C++, and SQL.",
     "stars": 0,
-    "updatedAt": "2026-12-12",
+    "updatedAt": "2026-12-19",
     "activityStatus": "active",
     "repoUrl": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
     "demoUrl": "https://asad-ali-sajjad.me/"
@@ -765,23 +815,9 @@ export const ALL_REPOS = [
     "demoUrl": "https://mediai-care-gamma.vercel.app"
   },
   {
-    "slug": "rnn-vs-bilstm-tweet-sentiment",
-    "featured": true,
-    "projectStatus": "completed",
-    "category": "ai",
-    "language": "Jupyter Notebook",
-    "tagline": "Controlled Deep Learning benchmark comparing SimpleRNN, LSTM, and BiLSTM on airline tweets—paired with a zero-backend browser studio running all three models live.",
-    "description": "Controlled Deep Learning study comparing SimpleRNN, LSTM, and BiLSTM (GloVe 200d) for 3-class US airline tweet sentiment analysis, paired with a zero-backend JavaScript browser inference studio running all three models live.",
-    "stars": 0,
-    "updatedAt": "2026-12-10",
-    "activityStatus": "active",
-    "repoUrl": "https://github.com/asad-ali-sajjad/rnn-vs-bilstm-tweet-sentiment",
-    "demoUrl": "https://rnn-vs-bilstm-tweet-sentiment.vercel.app"
-  },
-  {
     "slug": "reviseloop",
     "featured": true,
-    "projectStatus": "active",
+    "projectStatus": "completed",
     "category": "web",
     "language": "JavaScript",
     "tagline": "Study Smarter. Revise Faster. An interactive, offline-friendly MCQ workspace for Computer Science exam preparation.",
@@ -795,7 +831,7 @@ export const ALL_REPOS = [
   {
     "slug": "json-reader",
     "featured": true,
-    "projectStatus": "wip",
+    "projectStatus": "completed",
     "category": "systems",
     "language": "JavaScript",
     "tagline": "",
@@ -807,23 +843,9 @@ export const ALL_REPOS = [
     "demoUrl": "http://asad-ali-sajjad.me/json-reader/"
   },
   {
-    "slug": "plant-disease-diagnostic-system",
-    "featured": true,
-    "projectStatus": "completed",
-    "category": "ai",
-    "language": "Python",
-    "tagline": "FloraScan AI — A dual-engine computer vision dashboard that classifies tomato leaf health in seconds, and refuses to guess when it is unsure.",
-    "description": "An end-to-end deep learning web application built with PyTorch and Streamlit for real-time tomato leaf disease diagnosis across five classes (Healthy, Bacterial Spot, Early Blight, Late Blight, and Not Leaf), featuring side-by-side model benchmarking, confidence abstention gates, and downloadable diagnostic reports.",
-    "stars": 0,
-    "updatedAt": "2026-11-03",
-    "activityStatus": "active",
-    "repoUrl": "https://github.com/asad-ali-sajjad/plant-disease-diagnostic-system",
-    "demoUrl": "https://florascan-ai.vercel.app"
-  },
-  {
     "slug": "glimpse",
     "featured": true,
-    "projectStatus": "wip",
+    "projectStatus": "completed",
     "category": "web",
     "language": "JavaScript",
     "tagline": "Modern social post-sharing platform built with Next.js and Supabase.",
@@ -837,7 +859,7 @@ export const ALL_REPOS = [
   {
     "slug": "fittrack-app",
     "featured": false,
-    "projectStatus": "wip",
+    "projectStatus": "completed",
     "category": "web",
     "language": "Java",
     "tagline": "",
@@ -949,7 +971,7 @@ export const ALL_REPOS = [
   {
     "slug": "business-nexus-backend",
     "featured": true,
-    "projectStatus": "active",
+    "projectStatus": "completed",
     "category": "web",
     "language": "JavaScript",
     "tagline": "Empowering Connections Between Entrepreneurs and Investors — A RESTful API built with Express.js and MongoDB.",

@@ -1,19 +1,19 @@
 {
   "_comment": "Single source of truth for portfolio curation. Edit this file and run `python scripts/sync_github.py --offline` (or online) to sync.",
   "summary": {
-    "last_updated": "2026-12-13T00:28:59+05:00",
-    "total_repos": 19,
+    "last_updated": "2026-12-30T17:19:53+05:00",
+    "total_repos": 20,
     "featured_count": 11,
-    "completed_count": 12,
+    "completed_count": 17,
     "total_stars": 0,
     "total_forks": 0,
     "by_category": {
-      "ai": 3,
+      "ai": 4,
       "web": 13,
       "systems": 3
     },
     "by_activity": {
-      "active": 6,
+      "active": 7,
       "maintained": 1,
       "dormant": 12
     }
@@ -87,7 +87,7 @@
       "live_demo_url": "https://rnn-vs-bilstm-tweet-sentiment.vercel.app"
     },
     "reviseloop": {
-      "status": "active",
+      "status": "completed",
       "is_pinned": false,
       "badge": "Featured",
       "category": "web",
@@ -128,7 +128,7 @@
       "live_demo_url": null
     },
     "json-reader": {
-      "status": "wip",
+      "status": "completed",
       "is_pinned": false,
       "badge": "Project",
       "category": "systems",
@@ -156,7 +156,7 @@
       "live_demo_url": null
     },
     "glimpse": {
-      "status": "wip",
+      "status": "completed",
       "is_pinned": false,
       "badge": "Full-Stack",
       "category": "web",
@@ -182,7 +182,7 @@
       "live_demo_url": "https://business-nexus-phi.vercel.app"
     },
     "business-nexus-backend": {
-      "status": "active",
+      "status": "completed",
       "is_pinned": false,
       "badge": "Backend API",
       "category": "web",
@@ -206,6 +206,20 @@
       ],
       "live_demo_url": "https://asad-ali-sajjad.me/"
     },
+    "dev-tools-cli": {
+      "status": "wip",
+      "is_pinned": false,
+      "badge": "Project",
+      "category": "ai",
+      "language": "Python",
+      "tags": [
+        "ai-context",
+        "automation",
+        "backup",
+        "cleanup"
+      ],
+      "live_demo_url": "https://dev-tools-cli.vercel.app"
+    },
     "docs": {
       "status": "completed",
       "is_pinned": false,
@@ -228,7 +242,7 @@
       "live_demo_url": "https://asad-ali-sajjad.github.io/ecommerce-frontend-design/"
     },
     "fittrack-app": {
-      "status": "wip",
+      "status": "completed",
       "is_pinned": false,
       "badge": "Project",
       "category": "web",

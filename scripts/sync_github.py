@@ -16,6 +16,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 USERNAME = "asad-ali-sajjad"
 SCHEMA_VERSION = "2.2.0"
 
+ENV_FILE = ROOT_DIR / ".env"
 MASTER_FILE = ROOT_DIR / "data" / "github-profile.json"
 CONFIG_FILE = ROOT_DIR / "data" / "portfolio-config.json"
 INDIVIDUAL_DIR = ROOT_DIR / "data" / "individual-repos"
@@ -142,6 +143,7 @@ API_METRICS = {
     "retries": 0,
     "rate_limit_remaining": None,
     "rate_limit_limit": None,
+    "token_expires_at": None,
 }
 
 
@@ -154,25 +156,59 @@ class RateLimitError(Exception):
         super().__init__(msg)
 
 
-def resolve_github_token() -> tuple[str, str]:
-    """Resolve token from env vars, optional .env file, or GitHub CLI (`gh`)."""
-    for env_key in ("GITHUB_TOKEN", "GH_TOKEN"):
-        val = os.environ.get(env_key, "").strip()
-        if val:
-            return val, env_key
+class AuthError(Exception):
+    def __init__(self, status_code: int, message: str, token_source: str):
+        self.status_code = status_code
+        self.message = message
+        self.token_source = token_source
+        super().__init__(f"HTTP {status_code}: {message} (source: {token_source})")
 
-    env_file = ROOT_DIR / ".env"
-    if env_file.is_file():
-        try:
-            for line in env_file.read_text(encoding="utf-8").splitlines():
-                stripped = line.strip()
-                if not stripped or stripped.startswith("#") or "=" not in stripped:
-                    continue
-                k, v = stripped.split("=", 1)
-                if k.strip() in ("GITHUB_TOKEN", "GH_TOKEN") and v.strip():
-                    return v.strip().strip('"').strip("'"), ".env"
-        except OSError:
-            pass
+
+def load_dotenv_tokens(env_path: Path) -> dict[str, str]:
+    tokens: dict[str, str] = {}
+    if not env_path.is_file():
+        return tokens
+    try:
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or "=" not in stripped:
+                continue
+            key, val = stripped.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key in ("GITHUB_TOKEN", "GH_TOKEN") and val:
+                tokens[key] = val
+    except OSError:
+        pass
+    return tokens
+
+
+def resolve_github_token() -> tuple[str, str, list[str]]:
+    """
+    Single-source-friendly token resolver:
+    1. Prefer repo-root .env so local edits are immediate.
+    2. Fall back to process env vars (GITHUB_TOKEN, GH_TOKEN).
+    3. Fall back to GitHub CLI (`gh auth token`).
+    Emits shadowing notes if shell env vars override a different .env token.
+    """
+    notes: list[str] = []
+    dotenv_tokens = load_dotenv_tokens(ENV_FILE)
+    dotenv_token = dotenv_tokens.get("GITHUB_TOKEN") or dotenv_tokens.get("GH_TOKEN") or ""
+    dotenv_key = "GITHUB_TOKEN" if dotenv_tokens.get("GITHUB_TOKEN") else ("GH_TOKEN" if dotenv_tokens.get("GH_TOKEN") else "")
+
+    env_github = os.environ.get("GITHUB_TOKEN", "").strip()
+    env_gh = os.environ.get("GH_TOKEN", "").strip()
+    env_token = env_github or env_gh
+    env_key = "env:GITHUB_TOKEN" if env_github else ("env:GH_TOKEN" if env_gh else "")
+
+    if dotenv_token:
+        if env_token and env_token != dotenv_token:
+            notes.append(f"{env_key} differs from .env ({dotenv_key}); using .env as single source of truth.")
+        return dotenv_token, f".env ({dotenv_key})", notes
+
+    if env_token:
+        notes.append(f"Using {env_key} (no token found in .env).")
+        return env_token, env_key, notes
 
     try:
         proc = subprocess.run(
@@ -184,11 +220,11 @@ def resolve_github_token() -> tuple[str, str]:
         )
         token = proc.stdout.strip()
         if proc.returncode == 0 and token:
-            return token, "gh CLI"
+            return token, "gh CLI", notes
     except (OSError, subprocess.SubprocessError):
         pass
 
-    return "", "unauthenticated"
+    return "", "unauthenticated", notes
 
 
 def build_headers(token: str) -> dict:
@@ -208,8 +244,25 @@ def format_reset_timestamp(reset_header: str | None) -> str | None:
     return dt.strftime("%I:%M:%S %p")
 
 
-def fetch_json(url: str, token: str, allow_not_found: bool = False, retries: int = 2):
-    """Fetch JSON from GitHub API using a shared SSL context and automatic transient retries."""
+def parse_api_error_message(err: urllib.error.HTTPError) -> str:
+    try:
+        raw = err.read().decode("utf-8", errors="replace")
+        data = json.loads(raw)
+        if isinstance(data, dict) and data.get("message"):
+            return str(data["message"])
+    except Exception:
+        pass
+    return str(err.reason or "Unauthorized")
+
+
+def fetch_json(
+    url: str,
+    token: str,
+    token_source: str,
+    allow_not_found: bool = False,
+    retries: int = 2,
+):
+    """Fetch JSON from GitHub API with explicit auth/rate-limit diagnostics and transient retries."""
     last_err = None
     for attempt in range(retries + 1):
         req = urllib.request.Request(url, headers=build_headers(token))
@@ -218,21 +271,33 @@ def fetch_json(url: str, token: str, allow_not_found: bool = False, retries: int
             with urllib.request.urlopen(req, timeout=20, context=SHARED_SSL_CONTEXT) as response:
                 rem = response.headers.get("X-RateLimit-Remaining")
                 lim = response.headers.get("X-RateLimit-Limit")
+                exp = response.headers.get("github-authentication-token-expiration")
                 if rem and rem.isdigit():
                     API_METRICS["rate_limit_remaining"] = int(rem)
                 if lim and lim.isdigit():
                     API_METRICS["rate_limit_limit"] = int(lim)
+                if exp:
+                    API_METRICS["token_expires_at"] = exp
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as err:
-            rem = err.headers.get("X-RateLimit-Remaining", "")
+            headers = err.headers
+            rem = headers.get("X-RateLimit-Remaining", "") if headers else ""
             if rem.isdigit():
                 API_METRICS["rate_limit_remaining"] = int(rem)
             if allow_not_found and err.code == 404:
                 return None
+
+            message = parse_api_error_message(err)
+            if err.code == 401:
+                raise AuthError(401, message, token_source) from err
             if err.code in (403, 429):
-                if rem == "0" or "rate limit" in str(err.reason).lower():
-                    reset_str = format_reset_timestamp(err.headers.get("X-RateLimit-Reset"))
+                reset_header = headers.get("X-RateLimit-Reset") if headers else None
+                if rem == "0" or "rate limit" in message.lower() or "rate limit" in str(err.reason).lower():
+                    reset_str = format_reset_timestamp(reset_header)
                     raise RateLimitError(reset_str) from err
+                if err.code == 403 and token:
+                    raise AuthError(403, message, token_source) from err
+
             if err.code in (500, 502, 503, 504) and attempt < retries:
                 last_err = err
                 API_METRICS["retries"] += 1
@@ -479,7 +544,6 @@ def load_or_bootstrap_config(profile_data: dict) -> tuple[dict, bool]:
         cfg.setdefault("featured_order", [])
         cfg.setdefault("repositories", {})
 
-        # Auto-migrate if featured_order is empty while per-repo blocks still hold featured/order keys
         if not cfg["featured_order"]:
             migrated = []
             for slug, entry in cfg["repositories"].items():
@@ -489,7 +553,6 @@ def load_or_bootstrap_config(profile_data: dict) -> tuple[dict, bool]:
             migrated.sort(key=lambda item: (item[0], item[1]))
             cfg["featured_order"] = [slug for _, slug in migrated]
 
-        # Strip legacy per-repo featured/order keys so featured_order remains the single source of truth
         for entry in cfg["repositories"].values():
             if isinstance(entry, dict):
                 entry.pop("featured", None)
@@ -497,7 +560,6 @@ def load_or_bootstrap_config(profile_data: dict) -> tuple[dict, bool]:
 
         return cfg, False
 
-    # Bootstrap config from current master file
     repos = profile_data.get("repositories", [])
     featured = [r for r in repos if r.get("portfolio", {}).get("featured") is True]
     featured.sort(key=lambda r: r.get("portfolio", {}).get("order", 999))
@@ -923,6 +985,11 @@ def main():
         help="Full online sync including per-repo language breakdowns and latest release tags (default when token is present)",
     )
     parser.add_argument(
+        "--strict-auth",
+        action="store_true",
+        help="Fail immediately (exit 1) on GitHub auth errors (401/403) instead of falling back to offline mode",
+    )
+    parser.add_argument(
         "--include-forks",
         action="store_true",
         help="Auto-discover forked repositories in addition to original repositories",
@@ -948,46 +1015,51 @@ def main():
     parser.add_argument("--unfeature", action="store_true", help="Remove --set REPO from featured_order")
     args = parser.parse_args()
 
-    # Ensure UTF-8 console output on Windows so checkmarks and box characters render cleanly
     if hasattr(sys.stdout, "reconfigure"):
         try:
             sys.stdout.reconfigure(encoding="utf-8")
         except Exception:
             pass
 
-    # Terminal styling (auto-disabled in non-TTY environments like GitHub Actions)
     use_color = sys.stdout.isatty() and not os.environ.get("NO_COLOR")
     BOLD   = "\033[1m"  if use_color else ""
     DIM    = "\033[2m"  if use_color else ""
     GREEN  = "\033[92m" if use_color else ""
     YELLOW = "\033[93m" if use_color else ""
+    RED    = "\033[91m" if use_color else ""
     CYAN   = "\033[96m" if use_color else ""
     RESET  = "\033[0m"  if use_color else ""
 
     if not MASTER_FILE.is_file():
-        print(f"{YELLOW}✖ Master file not found:{RESET} {MASTER_FILE}")
+        print(f"{RED}✖ Master file not found:{RESET} {MASTER_FILE}")
         sys.exit(1)
 
     with open(MASTER_FILE, "r", encoding="utf-8") as f:
         profile_data = json.load(f)
 
-    # Load or bootstrap portfolio-config.json
     cfg, config_bootstrapped = load_or_bootstrap_config(profile_data)
     cli_changes = apply_cli_mutation(cfg, args)
 
-    # Default --set and --list to fast offline regeneration unless --standard or --deep was explicitly requested
     if (args.set_repo or args.list) and not (args.offline or args.standard or args.deep):
         args.offline = True
 
     repo_aliases: dict[str, str] = cfg.get("aliases", {})
 
-    token, token_source = ("", "offline") if args.offline else resolve_github_token()
+    token_notes: list[str] = []
+    if args.offline:
+        token, token_source = "", "offline"
+    else:
+        token, token_source, token_notes = resolve_github_token()
+
     offline_mode = args.offline
     if offline_mode or args.standard:
         deep_mode = False
     else:
         deep_mode = args.deep or bool(token)
-    warnings = []
+    warnings: list[str] = []
+
+    for note in token_notes:
+        print(f"{DIM}  ℹ {note}{RESET}")
 
     profile_data["schema_version"] = SCHEMA_VERSION
     profile = profile_data.setdefault("profile", {})
@@ -1007,18 +1079,33 @@ def main():
     live_by_name = {}
     live_by_id = {}
     live_user = None
+    auth_failed = False
 
     if not offline_mode:
         try:
-            live_user = fetch_json(f"https://api.github.com/users/{USERNAME}", token)
-            live_repos = fetch_json(f"https://api.github.com/users/{USERNAME}/repos?per_page=100", token)
+            live_user = fetch_json(f"https://api.github.com/users/{USERNAME}", token, token_source)
+            live_repos = fetch_json(
+                f"https://api.github.com/users/{USERNAME}/repos?per_page=100",
+                token,
+                token_source,
+            )
             live_by_name = {repo["name"]: repo for repo in live_repos}
             live_by_id = {repo["id"]: repo for repo in live_repos if "id" in repo}
+        except AuthError as err:
+            auth_failed = True
+            warnings.append(str(err))
+            print(f"{RED}✖ Auth error ({err.status_code}):{RESET} {err.message} [{token_source}]")
+            print(f"{DIM}  Fix: Update GITHUB_TOKEN in .env (or check terminal env shadowing) and run `python scripts/check_github_sync.py`.{RESET}")
+            if args.strict_auth:
+                sys.exit(1)
+            print(f"{YELLOW}⚠ Falling back to offline mode ({MASTER_FILE.name}).{RESET}")
+            offline_mode = True
+            deep_mode = False
         except RateLimitError as err:
             warnings.append(str(err))
             print(f"{YELLOW}⚠ {err}.{RESET} Falling back to offline mode ({MASTER_FILE.name}).")
             if not token:
-                print(f"{DIM}  Tip: Add GITHUB_TOKEN=... to .env or run `gh auth login` for 5,000 req/hr.{RESET}")
+                print(f"{DIM}  Tip: Add GITHUB_TOKEN=... to .env for 5,000 req/hr.{RESET}")
             offline_mode = True
             deep_mode = False
         except (urllib.error.URLError, TimeoutError, ssl.SSLError) as err:
@@ -1042,7 +1129,6 @@ def main():
         tech = repo["tech_stack"]
         prev_last_updated = meta.get("last_updated")
 
-        # Resolve renamed repository via stored github_id or config aliases
         live = None
         if not offline_mode:
             stored_id = meta.get("github_id")
@@ -1073,7 +1159,6 @@ def main():
 
         name = repo["name"]
 
-        # Migrate config key and featured_order entry if repo was renamed
         if name != old_name:
             if old_name in cfg["repositories"] and name not in cfg["repositories"]:
                 cfg["repositories"][name] = cfg["repositories"].pop(old_name)
@@ -1081,7 +1166,6 @@ def main():
                 idx = cfg["featured_order"].index(old_name)
                 cfg["featured_order"][idx] = name
 
-        # Sync live GitHub API metadata
         if live:
             meta["github_id"] = live.get("id")
             meta["node_id"] = live.get("node_id")
@@ -1124,12 +1208,12 @@ def main():
                 bool(live.get("is_template", False)),
             )
 
-            # Deep enrichment: language byte percentages & latest release tag
             if deep_mode:
                 try:
                     raw_langs = fetch_json(
                         f"https://api.github.com/repos/{USERNAME}/{name}/languages",
                         token,
+                        token_source,
                         allow_not_found=True,
                     )
                     if raw_langs is not None:
@@ -1138,6 +1222,7 @@ def main():
                     latest_rel = fetch_json(
                         f"https://api.github.com/repos/{USERNAME}/{name}/releases/latest",
                         token,
+                        token_source,
                         allow_not_found=True,
                     )
                     meta["latest_release"] = (
@@ -1149,7 +1234,7 @@ def main():
                         if latest_rel
                         else None
                     )
-                except (RateLimitError, urllib.error.URLError, TimeoutError, ssl.SSLError) as err:
+                except (AuthError, RateLimitError, urllib.error.URLError, TimeoutError, ssl.SSLError) as err:
                     warnings.append(f"Deep enrichment paused at {name}: {err}")
                     print(f"{YELLOW}⚠ Deep enrichment paused ({err});{RESET} keeping core repo sync.")
                     deep_mode = False
@@ -1160,7 +1245,6 @@ def main():
         elif name != old_name:
             links["repo_url"] = f"https://github.com/{USERNAME}/{name}"
 
-    # Auto-discover new repositories on GitHub not yet in github-profile.json
     if not offline_mode and live_by_name:
         existing_names = {r["name"] for r in profile_data.get("repositories", [])}
         for live_name, live in sorted(live_by_name.items()):
@@ -1175,11 +1259,12 @@ def main():
                     raw_langs = fetch_json(
                         f"https://api.github.com/repos/{USERNAME}/{live_name}/languages",
                         token,
+                        token_source,
                         allow_not_found=True,
                     )
                     if raw_langs is not None:
                         new_record["tech_stack"]["language_breakdown"] = format_language_breakdown(raw_langs)
-                except (RateLimitError, urllib.error.URLError, TimeoutError, ssl.SSLError):
+                except (AuthError, RateLimitError, urllib.error.URLError, TimeoutError, ssl.SSLError):
                     deep_mode = False
                 except urllib.error.HTTPError as err:
                     warnings.append(f"HTTP {err.code} enriching new repo {live_name}")
@@ -1187,7 +1272,6 @@ def main():
             profile_data["repositories"].append(new_record)
             added_repos.append(live_name)
 
-    # Deduplicate featured_order while preserving order
     seen_featured = set()
     clean_featured_order = []
     for slug in cfg.get("featured_order", []):
@@ -1196,14 +1280,12 @@ def main():
             clean_featured_order.append(slug)
     cfg["featured_order"] = clean_featured_order
 
-    # Apply portfolio-config.json overrides & normalize key order across all repos
     featured_rank = {slug: idx for idx, slug in enumerate(clean_featured_order)}
     normalized_repos = []
     for repo in profile_data.get("repositories", []):
         apply_config_to_repo(repo, cfg, featured_rank)
         normalized_repos.append(reorder_repo_keys(repo))
 
-    # Sort master repositories array: featured in display order first, then non-featured alphabetically
     normalized_repos.sort(
         key=lambda r: (
             0 if r.get("portfolio", {}).get("featured") else 1,
@@ -1213,7 +1295,6 @@ def main():
     )
     profile_data["repositories"] = normalized_repos
 
-    # Keep config repositories map cleanly sorted to match
     sorted_cfg_repos = {}
     for r in normalized_repos:
         slug = r["name"]
@@ -1224,7 +1305,6 @@ def main():
             sorted_cfg_repos[slug] = val
     cfg["repositories"] = sorted_cfg_repos
 
-    # Capture current local date, time, and day of week
     now_local = datetime.now().astimezone()
     today_iso = now_local.strftime("%Y-%m-%d")
     time_str = now_local.strftime("%H:%M:%S")
@@ -1262,7 +1342,6 @@ def main():
     cat_web = sum(1 for r in all_repos if (r.get("portfolio", {}).get("category") or "").lower() == "web")
     cat_sys = sum(1 for r in all_repos if (r.get("portfolio", {}).get("category") or "").lower() == "systems")
 
-    # Store portfolio breakdown inside portfolio-config.json for quick reference while curating
     cfg["summary"] = {
         "last_updated": timestamp_iso,
         "total_repos": len(all_repos),
@@ -1282,7 +1361,6 @@ def main():
         },
     }
 
-    # Reorder top-level keys of portfolio-config.json so summary & featured_order sit at the top
     ordered_cfg = {
         "_comment": cfg.get("_comment", ""),
         "summary": cfg["summary"],
@@ -1299,7 +1377,6 @@ def main():
     stats["total_forks"] = new_forks_total
     profile["repository_index"] = [r["name"] for r in all_repos]
 
-    # 1. Export individual JSONs & clean up orphaned files from renamed/removed repos
     INDIVIDUAL_DIR.mkdir(parents=True, exist_ok=True)
     active_filenames = set()
     for repo in all_repos:
@@ -1313,13 +1390,11 @@ def main():
             existing_file.unlink()
             removed_orphans.append(existing_file.stem)
 
-    # Calculate total execution duration and determine run status
     duration_sec = round(time.perf_counter() - start_perf, 2)
-    run_status = "offline" if offline_mode else ("partial" if warnings else "success")
+    run_status = "auth_fallback_offline" if auth_failed else ("offline" if offline_mode else ("partial" if warnings else "success"))
     trigger_env = "github_actions" if os.environ.get("GITHUB_ACTIONS") == "true" else "manual"
     sync_mode = "offline" if offline_mode else ("deep" if deep_mode else "standard")
 
-    # 2. Append rolling 10-entry audit log
     history = profile_data.setdefault("sync_history", [])
     history.insert(
         0,
@@ -1331,6 +1406,7 @@ def main():
             "status": run_status,
             "mode": sync_mode,
             "auth": token_source,
+            "token_expires_at": API_METRICS["token_expires_at"],
             "trigger": trigger_env,
             "host": socket.gethostname(),
             "duration_sec": duration_sec,
@@ -1354,13 +1430,9 @@ def main():
     )
     del history[10:]
 
-    # 3. Save updated master JSON atomically
     write_json_atomic(MASTER_FILE, profile_data)
-
-    # 4. Generate portfolio-data.js for your website
     generate_portfolio_js(profile_data, PORTFOLIO_JS_OUT)
 
-    # 5. Print execution-focused terminal output
     config_rel = CONFIG_FILE.relative_to(ROOT_DIR).as_posix()
     master_rel = MASTER_FILE.relative_to(ROOT_DIR).as_posix()
     exports_rel = INDIVIDUAL_DIR.relative_to(ROOT_DIR).as_posix()
@@ -1369,17 +1441,20 @@ def main():
     fork_delta = new_forks_total - prev_forks_total
 
     status_pill = (
-        f"{YELLOW}[OFFLINE]{RESET}"
-        if offline_mode
-        else (f"{YELLOW}[PARTIAL]{RESET}" if warnings else f"{GREEN}[SYNCED]{RESET}")
+        f"{RED}[AUTH-OFFLINE]{RESET}"
+        if auth_failed
+        else (
+            f"{YELLOW}[OFFLINE]{RESET}"
+            if offline_mode
+            else (f"{YELLOW}[PARTIAL]{RESET}" if warnings else f"{GREEN}[SYNCED]{RESET}")
+        )
     )
 
     print(f"\n  {BOLD}PORTFOLIO SYNC{RESET} {status_pill}  {DIM}{day_name}, {today_iso} • {time_str} ({duration_sec}s){RESET}")
     print(f"  {DIM}{'═' * 76}{RESET}")
 
-    # Execution & API Telemetry
     if offline_mode:
-        mode_detail = f"{YELLOW}Offline regeneration{RESET} {DIM}(no GitHub API requests){RESET}"
+        mode_detail = f"{YELLOW}Offline regeneration{RESET} {DIM}(no GitHub API requests; auth={token_source}){RESET}"
     else:
         quota_bar = build_quota_bar(API_METRICS["rate_limit_remaining"], API_METRICS["rate_limit_limit"])
         quota_txt = f"  {DIM}Quota:{RESET} {quota_bar}" if quota_bar else ""
@@ -1390,7 +1465,6 @@ def main():
         )
     print(f"  {DIM}Pipeline:{RESET}   {mode_detail}")
 
-    # Config status
     if config_bootstrapped:
         cfg_detail = f"{GREEN}Bootstrapped{RESET} → {CYAN}{config_rel}{RESET}"
     elif cli_changes:
@@ -1399,7 +1473,6 @@ def main():
         cfg_detail = f"Applied {CYAN}{config_rel}{RESET} {DIM}({featured_count} featured){RESET}"
     print(f"  {DIM}Control:{RESET}    {cfg_detail}")
 
-    # Run Deltas (only what changed during this execution)
     print(
         f"  {DIM}Deltas:{RESET}     "
         f"{GREEN}+{len(added_repos)} added{RESET}  "
@@ -1420,7 +1493,6 @@ def main():
     if warnings:
         print(f"  {DIM}Warnings:{RESET}   {YELLOW}{len(warnings)} issue(s) recorded in sync_history{RESET}")
 
-    # Detailed Artifacts Breakdown with ✅ checkmarks
     total_indiv_bytes = sum(f.stat().st_size for f in INDIVIDUAL_DIR.glob("*.json"))
     indiv_size_str = f"{total_indiv_bytes / 1024:.1f} KB"
     print(f"  {DIM}{'─' * 76}{RESET}")
@@ -1431,7 +1503,6 @@ def main():
     print(f"    ✅  {CYAN}{bundle_rel:<30}{RESET} {DIM}({format_file_size(PORTFOLIO_JS_OUT):>8})  └─ ES module website bundle{RESET}")
     print(f"  {DIM}{'═' * 76}{RESET}")
 
-    # Only print repository table when explicitly requested via --list
     if args.list:
         print_repo_table(all_repos, use_color)
     print()

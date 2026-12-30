@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2.0",
-  "last_synced": "2026-12-13",
+  "last_synced": "2026-12-30",
   "profile": {
     "username": "asad-ali-sajjad",
     "display_name": "Asad Ali Sajjad",
@@ -14,15 +14,15 @@
     },
     "stats": {
       "total_github_repositories": 21,
-      "extracted_repositories_count": 19,
+      "extracted_repositories_count": 20,
       "profile_stars": 3,
       "contributions_last_year": 100,
-      "public_repos": 19,
+      "public_repos": 20,
       "followers": 0,
       "following": 0,
       "total_stars": 0,
       "total_forks": 0,
-      "active_repositories_count": 6
+      "active_repositories_count": 7
     },
     "pinned_repositories": [
       "mediai-care",
@@ -44,6 +44,7 @@
       "business-nexus-frontend",
       "business-nexus-backend",
       "asad-ali-sajjad.github.io",
+      "dev-tools-cli",
       "docs",
       "ecommerce-frontend-design",
       "fittrack-app",
@@ -286,8 +287,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 38,
-        "days_since_push": 0,
+        "age_days": 55,
+        "days_since_push": 18,
         "status": "active"
       }
     },
@@ -359,23 +360,19 @@
         "language_breakdown": {
           "Jupyter Notebook": {
             "bytes": 340378,
-            "pct": 75.1
+            "pct": 74.8
+          },
+          "HTML": {
+            "bytes": 52249,
+            "pct": 11.5
           },
           "Python": {
             "bytes": 51373,
             "pct": 11.3
           },
-          "HTML": {
-            "bytes": 49861,
-            "pct": 11.0
-          },
           "CSS": {
             "bytes": 10857,
             "pct": 2.4
-          },
-          "JavaScript": {
-            "bytes": 808,
-            "pct": 0.2
           }
         }
       },
@@ -468,14 +465,14 @@
         "forks": 0,
         "commits_count": 37,
         "latest_version": null,
-        "last_updated": "2026-11-03",
+        "last_updated": "2026-12-19",
         "github_id": 1434686994,
         "aliases": [],
         "node_id": "R_kgDOVYOWEg",
         "full_name": "asad-ali-sajjad/plant-disease-diagnostic-system",
         "watchers": 0,
         "open_issues": 0,
-        "size_kb": 100383,
+        "size_kb": 100392,
         "created_at": "2026-10-26",
         "latest_release": null
       },
@@ -495,8 +492,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 47,
-        "days_since_push": 38,
+        "age_days": 64,
+        "days_since_push": 10,
         "status": "active"
       }
     },
@@ -567,11 +564,11 @@
         "language_breakdown": {
           "Jupyter Notebook": {
             "bytes": 798124,
-            "pct": 80.1
+            "pct": 79.3
           },
           "HTML": {
-            "bytes": 186571,
-            "pct": 18.7
+            "bytes": 196210,
+            "pct": 19.5
           },
           "JavaScript": {
             "bytes": 11712,
@@ -660,11 +657,11 @@
         "forks": 0,
         "watchers": 0,
         "open_issues": 0,
-        "size_kb": 98118,
+        "size_kb": 98285,
         "license": null,
         "latest_release": null,
         "created_at": "2026-12-01",
-        "last_updated": "2026-12-10"
+        "last_updated": "2026-12-19"
       },
       "portfolio_highlights": {
         "challenges_solved": [
@@ -682,14 +679,14 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 11,
-        "days_since_push": 2,
+        "age_days": 28,
+        "days_since_push": 10,
         "status": "active"
       }
     },
     {
       "name": "reviseloop",
-      "status": "active",
+      "status": "completed",
       "is_pinned": false,
       "portfolio": {
         "featured": true,
@@ -870,8 +867,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 19,
-        "days_since_push": 11,
+        "age_days": 37,
+        "days_since_push": 29,
         "status": "active"
       }
     },
@@ -1084,8 +1081,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 387,
-        "days_since_push": 367,
+        "age_days": 404,
+        "days_since_push": 384,
         "status": "dormant"
       }
     },
@@ -1254,14 +1251,14 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 521,
-        "days_since_push": 501,
+        "age_days": 539,
+        "days_since_push": 518,
         "status": "dormant"
       }
     },
     {
       "name": "json-reader",
-      "status": "wip",
+      "status": "completed",
       "is_pinned": false,
       "portfolio": {
         "featured": true,
@@ -1388,8 +1385,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 13,
-        "days_since_push": 13,
+        "age_days": 31,
+        "days_since_push": 30,
         "status": "active"
       }
     },
@@ -1550,14 +1547,14 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 545,
-        "days_since_push": 544,
+        "age_days": 563,
+        "days_since_push": 561,
         "status": "dormant"
       }
     },
     {
       "name": "glimpse",
-      "status": "wip",
+      "status": "completed",
       "is_pinned": false,
       "portfolio": {
         "featured": true,
@@ -1744,8 +1741,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 104,
-        "days_since_push": 103,
+        "age_days": 122,
+        "days_since_push": 121,
         "status": "maintained"
       }
     },
@@ -1950,14 +1947,14 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 523,
-        "days_since_push": 505,
+        "age_days": 540,
+        "days_since_push": 523,
         "status": "dormant"
       }
     },
     {
       "name": "business-nexus-backend",
-      "status": "active",
+      "status": "completed",
       "is_pinned": false,
       "portfolio": {
         "featured": true,
@@ -2132,8 +2129,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 516,
-        "days_since_push": 504,
+        "age_days": 534,
+        "days_since_push": 522,
         "status": "dormant"
       }
     },
@@ -2197,20 +2194,20 @@
         ],
         "language_breakdown": {
           "JavaScript": {
-            "bytes": 94175,
-            "pct": 39.7
+            "bytes": 97166,
+            "pct": 37.3
           },
           "Python": {
             "bytes": 57874,
-            "pct": 24.4
+            "pct": 22.2
           },
           "CSS": {
-            "bytes": 46394,
-            "pct": 19.5
+            "bytes": 52921,
+            "pct": 20.3
           },
           "HTML": {
-            "bytes": 39049,
-            "pct": 16.4
+            "bytes": 52867,
+            "pct": 20.3
           }
         }
       },
@@ -2276,14 +2273,14 @@
         "forks": 0,
         "commits_count": 4,
         "latest_version": null,
-        "last_updated": "2026-12-12",
+        "last_updated": "2026-12-19",
         "github_id": 1468493960,
         "aliases": [],
         "node_id": "R_kgDOV4dwiA",
         "full_name": "asad-ali-sajjad/asad-ali-sajjad.github.io",
         "watchers": 0,
         "open_issues": 0,
-        "size_kb": 170,
+        "size_kb": 1686,
         "created_at": "2026-11-23",
         "latest_release": null
       },
@@ -2301,8 +2298,150 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 19,
-        "days_since_push": 0,
+        "age_days": 37,
+        "days_since_push": 11,
+        "status": "active"
+      }
+    },
+    {
+      "name": "dev-tools-cli",
+      "status": "wip",
+      "is_pinned": false,
+      "portfolio": {
+        "featured": false,
+        "order": 99,
+        "badge": "Project",
+        "category": "ai",
+        "language": "Python",
+        "langColor": "#3572A5",
+        "tags": [
+          "ai-context",
+          "automation",
+          "backup",
+          "cleanup"
+        ]
+      },
+      "full_name": "asad-ali-sajjad/dev-tools-cli",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "Python",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/dev-tools-cli",
+        "live_demo_url": "https://dev-tools-cli.vercel.app",
+        "docs_url": "https://github.com/asad-ali-sajjad/dev-tools-cli#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/dev-tools-cli.git",
+        "has_pages": true
+      },
+      "overview": {
+        "tagline": "",
+        "description": "Zero-dependency Python CLI developer toolkit for snapshots, directory trees, LLM context packing, repo cleanup, and TODO audits—built around Path.cwd() and Windows launchers.",
+        "problem_solved": "",
+        "target_users": ""
+      },
+      "tech_stack": {
+        "primary_language": "Python",
+        "languages": [
+          "Python"
+        ],
+        "frameworks_and_libraries": [
+          "ai-context",
+          "automation",
+          "backup",
+          "cleanup",
+          "cli",
+          "command-line"
+        ],
+        "databases_and_storage": [],
+        "apis_and_services": [],
+        "tools_and_deployment": [
+          "Git"
+        ],
+        "language_breakdown": {
+          "Python": {
+            "bytes": 227087,
+            "pct": 65.0
+          },
+          "HTML": {
+            "bytes": 82285,
+            "pct": 23.6
+          },
+          "JavaScript": {
+            "bytes": 24205,
+            "pct": 6.9
+          },
+          "CSS": {
+            "bytes": 13208,
+            "pct": 3.8
+          },
+          "Batchfile": {
+            "bytes": 1281,
+            "pct": 0.4
+          },
+          "PowerShell": {
+            "bytes": 1219,
+            "pct": 0.3
+          }
+        }
+      },
+      "key_features": [],
+      "architecture": {
+        "pattern": "",
+        "folder_structure": [],
+        "entry_points": [],
+        "database_models_or_schema": []
+      },
+      "setup_and_usage": {
+        "prerequisites": [],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/dev-tools-cli.git"
+        ],
+        "run_commands": []
+      },
+      "github_metadata": {
+        "github_id": 1512395792,
+        "node_id": "R_kgDOWiVUEA",
+        "full_name": "asad-ali-sajjad/dev-tools-cli",
+        "aliases": [],
+        "default_branch": "main",
+        "topics": [
+          "ai-context",
+          "automation",
+          "backup",
+          "cleanup",
+          "cli",
+          "command-line",
+          "developer-tools",
+          "devtools",
+          "directory-tree",
+          "llm",
+          "powershell",
+          "productivity",
+          "python",
+          "todo-scan",
+          "windows",
+          "zero-dependencies"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 204,
+        "license": "MIT",
+        "latest_release": null,
+        "created_at": "2026-12-26",
+        "last_updated": "2026-12-27"
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [],
+        "resume_bullets": []
+      },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 4,
+        "days_since_push": 2,
         "status": "active"
       }
     },
@@ -2440,8 +2579,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 499,
-        "days_since_push": 497,
+        "age_days": 516,
+        "days_since_push": 514,
         "status": "dormant"
       }
     },
@@ -2603,14 +2742,14 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 551,
-        "days_since_push": 535,
+        "age_days": 568,
+        "days_since_push": 553,
         "status": "dormant"
       }
     },
     {
       "name": "fittrack-app",
-      "status": "wip",
+      "status": "completed",
       "is_pinned": false,
       "portfolio": {
         "featured": false,
@@ -2710,8 +2849,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 190,
-        "days_since_push": 183,
+        "age_days": 207,
+        "days_since_push": 201,
         "status": "dormant"
       }
     },
@@ -2848,8 +2987,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 499,
-        "days_since_push": 496,
+        "age_days": 517,
+        "days_since_push": 514,
         "status": "dormant"
       }
     },
@@ -3012,8 +3151,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 558,
-        "days_since_push": 495,
+        "age_days": 575,
+        "days_since_push": 513,
         "status": "dormant"
       }
     },
@@ -3177,8 +3316,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 568,
-        "days_since_push": 556,
+        "age_days": 585,
+        "days_since_push": 573,
         "status": "dormant"
       }
     },
@@ -3346,13 +3485,252 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 584,
-        "days_since_push": 496,
+        "age_days": 601,
+        "days_since_push": 513,
         "status": "dormant"
       }
     }
   ],
   "sync_history": [
+    {
+      "timestamp": "2026-12-30T17:19:53+05:00",
+      "date": "2026-12-30",
+      "time": "17:19:53",
+      "day": "Wednesday",
+      "status": "success",
+      "mode": "standard",
+      "auth": ".env (GITHUB_TOKEN)",
+      "token_expires_at": "2027-01-29 11:56:03 UTC",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 2.88,
+      "api_calls": 2,
+      "api_retries": 0,
+      "rate_limit_remaining": 4959,
+      "tracked_repos": 20,
+      "featured_repos": 11,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-30T17:03:24+05:00",
+      "date": "2026-12-30",
+      "time": "17:03:24",
+      "day": "Wednesday",
+      "status": "success",
+      "mode": "deep",
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 30.89,
+      "api_calls": 42,
+      "api_retries": 0,
+      "rate_limit_remaining": 4965,
+      "tracked_repos": 20,
+      "featured_repos": 11,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-30T17:02:27+05:00",
+      "date": "2026-12-30",
+      "time": "17:02:27",
+      "day": "Wednesday",
+      "status": "success",
+      "mode": "standard",
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 2.0,
+      "api_calls": 2,
+      "api_retries": 0,
+      "rate_limit_remaining": 4986,
+      "tracked_repos": 20,
+      "featured_repos": 11,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [
+        "dev-tools-cli"
+      ],
+      "renamed": [],
+      "updated_repos": [
+        "plant-disease-diagnostic-system",
+        "rnn-vs-bilstm-tweet-sentiment",
+        "asad-ali-sajjad.github.io"
+      ],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-30T16:56:52+05:00",
+      "date": "2026-12-30",
+      "time": "16:56:52",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.91,
+      "api_calls": 1,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 19,
+      "featured_repos": 11,
+      "active_repos": 6,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": [
+        "Network error: HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "timestamp": "2026-12-30T16:40:39+05:00",
+      "date": "2026-12-30",
+      "time": "16:40:39",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.95,
+      "api_calls": 1,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 19,
+      "featured_repos": 11,
+      "active_repos": 6,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": [
+        "Network error: HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "timestamp": "2026-12-30T16:39:47+05:00",
+      "date": "2026-12-30",
+      "time": "16:39:47",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.82,
+      "api_calls": 1,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 19,
+      "featured_repos": 11,
+      "active_repos": 6,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": [
+        "Network error: HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "timestamp": "2026-12-30T16:39:28+05:00",
+      "date": "2026-12-30",
+      "time": "16:39:28",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "GITHUB_TOKEN",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.91,
+      "api_calls": 1,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 19,
+      "featured_repos": 11,
+      "active_repos": 6,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": [
+        "Network error: HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "timestamp": "2026-12-30T16:39:10+05:00",
+      "date": "2026-12-30",
+      "time": "16:39:10",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "offline",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.38,
+      "api_calls": 0,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 19,
+      "featured_repos": 11,
+      "active_repos": 6,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
     {
       "timestamp": "2026-12-13T00:28:59+05:00",
       "date": "2026-12-13",
@@ -3408,232 +3786,7 @@
       "removed_orphans": [],
       "unmatched_local": [],
       "warnings": []
-    },
-    {
-      "timestamp": "2026-12-12T23:13:07+05:00",
-      "date": "2026-12-12",
-      "time": "23:13:07",
-      "day": "Saturday",
-      "status": "success",
-      "mode": "deep",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 27.06,
-      "api_calls": 39,
-      "api_retries": 0,
-      "rate_limit_remaining": 4979,
-      "tracked_repos": 19,
-      "featured_repos": 10,
-      "active_repos": 6,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [
-        "rnn-vs-bilstm-tweet-sentiment"
-      ],
-      "renamed": [],
-      "updated_repos": [
-        "mediai-care",
-        "reviseloop",
-        "asad-ali-sajjad.github.io"
-      ],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-11-30T23:14:43+05:00",
-      "date": "2026-11-30",
-      "time": "23:14:43",
-      "day": "Monday",
-      "status": "success",
-      "mode": "deep",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 25.06,
-      "api_calls": 38,
-      "api_retries": 0,
-      "rate_limit_remaining": 4977,
-      "tracked_repos": 18,
-      "featured_repos": 10,
-      "active_repos": 5,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-11-30T23:14:02+05:00",
-      "date": "2026-11-30",
-      "time": "23:14:02",
-      "day": "Monday",
-      "status": "offline",
-      "mode": "offline",
-      "auth": "offline",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 0.07,
-      "api_calls": 0,
-      "api_retries": 0,
-      "rate_limit_remaining": null,
-      "tracked_repos": 18,
-      "featured_repos": 10,
-      "active_repos": 5,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-11-30T23:06:21+05:00",
-      "date": "2026-11-30",
-      "time": "23:06:21",
-      "day": "Monday",
-      "status": "partial",
-      "mode": "standard",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 67.52,
-      "api_calls": 13,
-      "rate_limit_remaining": 4995,
-      "tracked_repos": 18,
-      "featured_repos": 10,
-      "active_repos": 5,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": [
-        "Deep enrichment paused at docs: <urlopen error _ssl.c:1063: The handshake operation timed out>"
-      ]
-    },
-    {
-      "timestamp": "2026-11-30T22:55:20+05:00",
-      "date": "2026-11-30",
-      "time": "22:55:20",
-      "day": "Monday",
-      "status": "success",
-      "mode": "deep",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 37.37,
-      "api_calls": 38,
-      "rate_limit_remaining": 4964,
-      "tracked_repos": 18,
-      "featured_repos": 0,
-      "active_repos": 5,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-11-30T22:05:30+05:00",
-      "date": "2026-11-30",
-      "time": "22:05:30",
-      "day": "Monday",
-      "status": "success",
-      "mode": "deep",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 34.38,
-      "api_calls": 38,
-      "rate_limit_remaining": 4982,
-      "tracked_repos": 18,
-      "featured_repos": 10,
-      "active_repos": 5,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-11-30T21:48:01+05:00",
-      "date": "2026-11-30",
-      "time": "21:48:01",
-      "day": "Monday",
-      "status": "success",
-      "mode": "deep",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 56.1,
-      "api_calls": 38,
-      "rate_limit_remaining": 4929,
-      "tracked_repos": 18,
-      "active_repos": 5,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-11-30T21:20:10+05:00",
-      "date": "2026-11-30",
-      "time": "21:20:10",
-      "day": "Monday",
-      "status": "success",
-      "mode": "deep",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 29.95,
-      "api_calls": 38,
-      "rate_limit_remaining": 4947,
-      "tracked_repos": 18,
-      "active_repos": 5,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
     }
   ],
-  "last_synced_at": "2026-12-13T00:28:59+05:00"
+  "last_synced_at": "2026-12-30T17:19:53+05:00"
 }

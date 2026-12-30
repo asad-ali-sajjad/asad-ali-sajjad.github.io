@@ -1,5 +1,6 @@
-import { $, $$, escapeHtml, ext, fmtDate, reduce } from '../utils/dom.js';
+import { $, $$, escapeHtml, ext, fmtDate, reduce, toast } from '../utils/dom.js';
 import { ALL_REPOS } from '../data/portfolio-data.js';
+import { LANG_PALETTE } from '../data/ui-config.js';
 
 const REPO_CATEGORIES = {
   ai: 'AI and ML',
@@ -41,6 +42,7 @@ export function initRepos() {
     repoGrid.innerHTML = visible
       .map((repo, idx) => {
         const summary = repo.description || repo.tagline || 'In-progress repository on GitHub.';
+        const langColor = LANG_PALETTE[repo.language] || 'var(--accent)';
         const badge = repo.featured
           ? '<span class="badge">Featured</span>'
           : repo.projectStatus === 'wip'
@@ -49,8 +51,11 @@ export function initRepos() {
         const updated = repo.updatedAt || '';
 
         return `
-          <article class="repo" style="--c:var(--${escapeHtml(accentVar(repo.category))});animation-delay:${(idx % 6) * 60}ms">
-            <small>${escapeHtml(repo.language || 'Code')} · updated <time datetime="${escapeHtml(updated)}">${escapeHtml(fmtDate(updated))}</time></small>
+          <article
+            class="repo ${repo.featured ? 'is-featured' : ''}"
+            style="--c:var(--${escapeHtml(accentVar(repo.category))});--lang:${escapeHtml(langColor)};animation-delay:${(idx % 6) * 50}ms"
+          >
+            <small><i class="repo-dot" aria-hidden="true"></i>${escapeHtml(repo.language || 'Code')} · updated <time datetime="${escapeHtml(updated)}">${escapeHtml(fmtDate(updated))}</time></small>
             <h3>${escapeHtml(repo.slug)}</h3>
             ${badge}
             <p>${escapeHtml(summary)}</p>
@@ -58,6 +63,7 @@ export function initRepos() {
               ${repo.featured ? `<button type="button" data-open="${escapeHtml(repo.slug)}">Details</button>` : ''}
               ${ext(repo.repoUrl, 'Code')}
               ${repo.demoUrl ? ext(repo.demoUrl, 'Live demo') : ''}
+              ${repo.repoUrl ? `<button type="button" class="repo-copy" data-copy-url="${escapeHtml(repo.repoUrl)}">Copy URL</button>` : ''}
             </div>
           </article>
         `;
@@ -70,6 +76,20 @@ export function initRepos() {
       showReposBtn.setAttribute('aria-expanded', String(expanded));
     }
   }
+
+  repoGrid.addEventListener('click', async (e) => {
+    const copyBtn = e.target.closest('[data-copy-url]');
+    if (!copyBtn) return;
+    try {
+      await navigator.clipboard.writeText(copyBtn.dataset.copyUrl);
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = 'Copied';
+      toast?.('Repo URL copied');
+      setTimeout(() => { copyBtn.textContent = prev; }, 1200);
+    } catch {
+      toast?.('Copy failed');
+    }
+  });
 
   repoFilter.innerHTML = [['all', 'All'], ...Object.entries(REPO_CATEGORIES)]
     .map(

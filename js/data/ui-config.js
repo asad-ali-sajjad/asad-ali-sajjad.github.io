@@ -11,44 +11,44 @@ export const UI_PROFILE = {
 };
 
 export const LANG_PALETTE = {
-  JavaScript: '#ffca3a',
-  HTML: '#ff7ab8',
-  'Jupyter Notebook': '#ff7059',
-  PHP: '#7658ff',
-  CSS: '#55b8ff',
-  TypeScript: '#2866cf',
-  Python: '#3ed6a8',
-  'C++': '#bd6cff',
-  Java: '#b8753e',
-  TSQL: '#f08b20',
-  PLpgSQL: '#18a8b8',
-  Shell: '#77728f'
+  JavaScript: '#f4b400',
+  HTML: '#ec5fa3',
+  'Jupyter Notebook': '#f05d44',
+  PHP: '#6847f5',
+  CSS: '#2f9cf0',
+  TypeScript: '#1f58c7',
+  Python: '#18b88a',
+  'C++': '#a855f7',
+  Java: '#a4622b',
+  TSQL: '#e07a12',
+  PLpgSQL: '#0e94a8',
+  Shell: '#64607d'
 };
 
 export const TOOLBOX_GROUPS = [
-  ['Frontend', '#e7e1ff', ['TypeScript', 'JavaScript', 'React', 'Next.js 15', 'Vite', 'Tailwind CSS', 'Bootstrap 5', 'HTML', 'CSS']],
-  ['AI and ML', '#d3f6e9', ['Python', 'PyTorch', 'Torchvision', 'TensorFlow', 'Keras', 'Streamlit', 'Jupyter Notebook', 'FastAPI']],
-  ['Backend and data', '#ffded7', ['Node.js', 'Express', 'Socket.IO', 'PHP 8', 'PostgreSQL', 'Prisma 6', 'MySQL 8', 'MongoDB', 'T-SQL']],
-  ['Systems and delivery', '#ffefb8', ['C++', 'Data Structures', 'localStorage', 'GitHub Pages']],
-  ['Other tools', '#d9efff', ['Git', 'GitHub', 'VS Code', 'Linux', 'Windows']]
+  ['Frontend', '#e2dafc', ['TypeScript', 'JavaScript', 'React', 'Next.js 15', 'Vite', 'Tailwind CSS', 'Bootstrap 5', 'HTML', 'CSS']],
+  ['AI and ML', '#c9f2e3', ['Python', 'PyTorch', 'Torchvision', 'TensorFlow', 'Keras', 'Streamlit', 'Jupyter Notebook', 'FastAPI']],
+  ['Backend and data', '#ffd6ce', ['Node.js', 'Express', 'Socket.IO', 'PHP 8', 'PostgreSQL', 'Prisma 6', 'MySQL 8', 'MongoDB', 'T-SQL']],
+  ['Systems and delivery', '#fae5a6', ['C++', 'Data Structures', 'localStorage', 'GitHub Pages']],
+  ['Other tools', '#cfe8fc', ['Git', 'GitHub', 'VS Code', 'Linux', 'Windows']]
 ];
 
 export const VALUES = [
   {
-    bg: '#e9e4ff',
-    dot: '#7658ff',
+    bg: '#e4defc',
+    dot: '#6847f5',
     title: 'Make it useful',
     desc: 'Start from a real problem, from clinic queues to exam revision.'
   },
   {
-    bg: '#d6f7eb',
-    dot: '#35cf9f',
+    bg: '#cbf2e4',
+    dot: '#18b88a',
     title: 'Protect the data',
     desc: 'Put the important rules in constraints, triggers and transactions.'
   },
   {
-    bg: '#ffe0da',
-    dot: '#ff7059',
+    bg: '#ffd7cf',
+    dot: '#f05d44',
     title: 'Make it clear',
     desc: 'Build interfaces that show people what’s happening and why.'
   }
@@ -60,6 +60,7 @@ export const PROJECT_UI = {
     title: 'MediAI Care',
     color: 'violet',
     art: 'booking',
+    artBadge: 'DB Lock',
     demoLabel: 'Live app',
     path: [
       'Patient requests a slot',
@@ -71,6 +72,7 @@ export const PROJECT_UI = {
     title: 'FloraScan AI',
     color: 'mint',
     art: 'scan',
+    artBadge: '65% Gate',
     demoLabel: 'Project site',
     path: [
       'Upload a leaf photo',
@@ -82,6 +84,7 @@ export const PROJECT_UI = {
     title: 'RNN vs. BiLSTM Sentiment',
     color: 'sky',
     art: 'sentiment',
+    artBadge: 'Float32',
     demoLabel: 'Live studio',
     path: [
       'Type or pick a tweet in browser',
@@ -93,6 +96,7 @@ export const PROJECT_UI = {
     title: 'ReviseLoop',
     color: 'sun',
     art: 'quiz',
+    artBadge: 'Active Recall',
     demoLabel: 'Live app',
     path: [
       'Pick a subject',
@@ -104,6 +108,7 @@ export const PROJECT_UI = {
     title: 'Clinic Appointments',
     color: 'coral',
     art: 'ticket',
+    artBadge: 'Slots + Cron',
     path: [
       'Patient picks a doctor',
       'The engine finds free slots',
@@ -114,6 +119,7 @@ export const PROJECT_UI = {
     title: 'Bank Management',
     color: 'violet',
     art: 'tree',
+    artBadge: 'BST + C++',
     path: [
       'Admin or user signs in',
       'Linked list, BST and stack do the work',
@@ -124,6 +130,7 @@ export const PROJECT_UI = {
     title: 'JSON Reader',
     color: 'sky',
     art: 'json',
+    artBadge: 'Zero-Upload',
     demoLabel: 'Live app',
     path: [
       'Paste or drop raw JSON',
@@ -135,6 +142,7 @@ export const PROJECT_UI = {
     title: 'Library Database',
     color: 'pink',
     art: 'tables',
+    artBadge: 'ACID Tx',
     path: [
       'Member borrows a book',
       'Procedure and trigger apply the rules',
@@ -145,6 +153,7 @@ export const PROJECT_UI = {
     title: 'Dev Tools CLI',
     color: 'sun',
     art: 'cli',
+    artBadge: '0 Deps',
     demoLabel: 'Docs site',
     path: [
       'Run from Path.cwd() or Windows shims',
@@ -156,6 +165,7 @@ export const PROJECT_UI = {
     title: 'Glimpse',
     color: 'mint',
     art: 'feed',
+    artBadge: 'RLS Feed',
     demoLabel: 'Live app',
     path: [
       'Sign in with Supabase Auth',
@@ -167,6 +177,7 @@ export const PROJECT_UI = {
     title: 'Business Nexus',
     color: 'sky',
     art: 'chat',
+    artBadge: 'Live Match',
     demoLabel: 'Live app',
     path: [
       'Investor discovers a startup',
@@ -178,6 +189,7 @@ export const PROJECT_UI = {
     title: 'Business Nexus API',
     color: 'coral',
     art: 'api',
+    artBadge: 'REST + WS',
     path: [
       'Client authenticates via REST',
       'Mongoose validates roles & requests',
@@ -189,9 +201,11 @@ export const PROJECT_UI = {
 const FALLBACK_COLORS = ['violet', 'mint', 'sun', 'sky', 'coral', 'pink'];
 
 export function getProjectUI(project, index = 0) {
-  const custom = PROJECT_UI[project.slug] || {};
-  const fallbackTitle = project.slug
+  const slug = String(project?.slug || project?.name || `project-${index}`);
+  const custom = PROJECT_UI[slug] || {};
+  const fallbackTitle = slug
     .split('-')
+    .filter(Boolean)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
 
@@ -199,6 +213,7 @@ export function getProjectUI(project, index = 0) {
     title: custom.title || fallbackTitle,
     color: custom.color || FALLBACK_COLORS[index % FALLBACK_COLORS.length],
     art: custom.art || 'tables',
+    artBadge: custom.artBadge || '',
     demoLabel: custom.demoLabel || 'Live demo',
     path: custom.path || []
   };

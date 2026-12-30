@@ -13,7 +13,7 @@ export const PROFILE_META = {
   "activeRepos": 7,
   "totalStars": 0,
   "totalForks": 0,
-  "lastSynced": "2026-12-30"
+  "lastSynced": "2026-12-31"
 };
 
 export const TECH_SUMMARY = {
@@ -27,31 +27,31 @@ export const TECH_SUMMARY = {
       "name": "Jupyter Notebook",
       "color": "#da5b0b",
       "bytes": 1138502,
-      "pct": 25.9
+      "pct": 25.8
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "bytes": 955049,
-      "pct": 21.8
+      "bytes": 971564,
+      "pct": 22.0
     },
     {
       "name": "HTML",
       "color": "#e34c26",
       "bytes": 632847,
-      "pct": 14.4
+      "pct": 14.3
     },
     {
       "name": "TypeScript",
       "color": "#3178c6",
       "bytes": 630181,
-      "pct": 14.4
+      "pct": 14.3
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "bytes": 336334,
-      "pct": 7.7
+      "bytes": 344520,
+      "pct": 7.8
     },
     {
       "name": "PHP",
@@ -817,6 +817,20 @@ export const PROJECTS = [
 
 export const ALL_REPOS = [
   {
+    "slug": "asad-ali-sajjad.github.io",
+    "featured": false,
+    "projectStatus": "active",
+    "category": "web",
+    "language": "JavaScript",
+    "tagline": "Modular developer portfolio with interactive guardrail simulations, curated case studies, and Python-automated GitHub sync.",
+    "description": "A modular static portfolio web application built with semantic HTML5, layered CSS tokens/modules, and ES-module JavaScript, paired with Python scripts and GitHub Actions for repository data syncing and hosted on GitHub Pages with custom domain routing (asad-ali-sajjad.me).",
+    "stars": 0,
+    "updatedAt": "2026-12-30",
+    "activityStatus": "active",
+    "repoUrl": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
+    "demoUrl": "https://asad-ali-sajjad.me/"
+  },
+  {
     "slug": "dev-tools-cli",
     "featured": true,
     "projectStatus": "wip",
@@ -857,20 +871,6 @@ export const ALL_REPOS = [
     "activityStatus": "active",
     "repoUrl": "https://github.com/asad-ali-sajjad/rnn-vs-bilstm-tweet-sentiment",
     "demoUrl": "https://rnn-vs-bilstm-tweet-sentiment.vercel.app"
-  },
-  {
-    "slug": "asad-ali-sajjad.github.io",
-    "featured": false,
-    "projectStatus": "active",
-    "category": "web",
-    "language": "HTML",
-    "tagline": "Personal developer portfolio website showcasing full-stack web, AI/ML, and database projects.",
-    "description": "A responsive personal developer portfolio website built with HTML5, Tailwind CSS (CDN), and Vanilla JavaScript, hosted on GitHub Pages with automated HTTPS and a custom domain (asad-ali-sajjad.me) to showcase 8 flagship projects across AI/ML, full-stack web, C++, and SQL.",
-    "stars": 0,
-    "updatedAt": "2026-12-19",
-    "activityStatus": "active",
-    "repoUrl": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
-    "demoUrl": "https://asad-ali-sajjad.me/"
   },
   {
     "slug": "mediai-care",

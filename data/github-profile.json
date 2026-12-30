@@ -1,6 +1,6 @@
 {
   "schema_version": "2.2.0",
-  "last_synced": "2026-12-30",
+  "last_synced": "2026-12-31",
   "profile": {
     "username": "asad-ali-sajjad",
     "display_name": "Asad Ali Sajjad",
@@ -287,7 +287,7 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 55,
+        "age_days": 56,
         "days_since_push": 18,
         "status": "active"
       }
@@ -492,8 +492,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 64,
-        "days_since_push": 10,
+        "age_days": 65,
+        "days_since_push": 11,
         "status": "active"
       }
     },
@@ -679,8 +679,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 28,
-        "days_since_push": 10,
+        "age_days": 29,
+        "days_since_push": 11,
         "status": "active"
       }
     },
@@ -1081,8 +1081,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 404,
-        "days_since_push": 384,
+        "age_days": 405,
+        "days_since_push": 385,
         "status": "dormant"
       }
     },
@@ -1252,7 +1252,7 @@
         "is_archived": false,
         "is_template": false,
         "age_days": 539,
-        "days_since_push": 518,
+        "days_since_push": 519,
         "status": "dormant"
       }
     },
@@ -1385,8 +1385,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 31,
-        "days_since_push": 30,
+        "age_days": 32,
+        "days_since_push": 31,
         "status": "active"
       }
     },
@@ -1548,7 +1548,7 @@
         "is_archived": false,
         "is_template": false,
         "age_days": 563,
-        "days_since_push": 561,
+        "days_since_push": 562,
         "status": "dormant"
       }
     },
@@ -1740,7 +1740,7 @@
         "is_archived": false,
         "is_template": false,
         "age_days": 4,
-        "days_since_push": 2,
+        "days_since_push": 3,
         "status": "active"
       }
     },
@@ -2139,7 +2139,7 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 540,
+        "age_days": 541,
         "days_since_push": 523,
         "status": "dormant"
       }
@@ -2341,12 +2341,16 @@
           "Tailwind CSS",
           "Vanilla JS"
         ],
-        "highlights": []
+        "highlights": [
+          "Modular ES-module architecture with zero-build static deployment",
+          "Interactive Guardrail Lab simulations (confidence gate, booking lock, BST)",
+          "Python-backed GitHub sync pipeline and privacy-safe visit telemetry"
+        ]
       },
       "full_name": "asad-ali-sajjad/asad-ali-sajjad.github.io",
       "owner": "asad-ali-sajjad",
       "visibility": "public",
-      "category": "Personal Portfolio / Frontend Web Application",
+      "category": "Personal Portfolio / Modular Frontend Web Application",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
         "live_demo_url": "https://asad-ali-sajjad.me/",
@@ -2355,77 +2359,96 @@
         "has_pages": true
       },
       "overview": {
-        "tagline": "Personal developer portfolio website showcasing full-stack web, AI/ML, and database projects.",
-        "description": "A responsive personal developer portfolio website built with HTML5, Tailwind CSS (CDN), and Vanilla JavaScript, hosted on GitHub Pages with automated HTTPS and a custom domain (asad-ali-sajjad.me) to showcase 8 flagship projects across AI/ML, full-stack web, C++, and SQL.",
-        "problem_solved": "Centralizes flagship engineering projects across multiple technical domains into an interactive, filterable portfolio hub with one-click contact actions and direct GitHub source links.",
-        "target_users": "Recruiters, hiring managers, technical collaborators, and freelance clients.",
-        "highlights": []
+        "tagline": "Modular developer portfolio with interactive guardrail simulations, curated case studies, and Python-automated GitHub sync.",
+        "description": "A modular static portfolio web application built with semantic HTML5, layered CSS tokens/modules, and ES-module JavaScript, paired with Python scripts and GitHub Actions for repository data syncing and hosted on GitHub Pages with custom domain routing (asad-ali-sajjad.me).",
+        "problem_solved": "Presents full-stack web, applied AI, SQL, and C++ repositories in one searchable hub while letting visitors test key engineering guardrails directly in the browser.",
+        "target_users": "Recruiters, hiring managers, engineering leads, collaborators, and clients.",
+        "highlights": [
+          "Interactive card deck, category/keyword filtering, and Ctrl+K command palette",
+          "Browser simulations for confidence abstention, PostgreSQL slot locking, and BST traversal",
+          "Decoupled repo metadata and visual presentation layers"
+        ]
       },
       "tech_stack": {
-        "primary_language": "HTML",
+        "primary_language": "JavaScript",
         "languages": [
-          "HTML5",
-          "JavaScript",
-          "CSS3"
+          "JavaScript (ES Modules)",
+          "Python",
+          "CSS3",
+          "HTML5"
         ],
         "frameworks_and_libraries": [
-          "Tailwind CSS (CDN)",
-          "Vanilla JavaScript"
+          "Vanilla JavaScript",
+          "CSS Custom Properties & Layers",
+          "SVG / Canvas Cover Art"
         ],
-        "databases_and_storage": [],
+        "databases_and_storage": [
+          "localStorage",
+          "sessionStorage",
+          "Static JSON Manifests"
+        ],
         "apis_and_services": [
           "GitHub Pages",
-          "Namecheap Education (Custom DNS/Domain)",
-          "Google Fonts (Inter & JetBrains Mono)",
-          "Browser Clipboard API"
+          "GitHub Actions",
+          "Cloudflare Workers (Telemetry)",
+          "Google Fonts (Bricolage Grotesque, Figtree, JetBrains Mono)",
+          "Browser Clipboard & IntersectionObserver APIs"
         ],
         "tools_and_deployment": [
           "GitHub Pages (Automated HTTPS)",
           "Custom Domain (CNAME)",
-          "Git"
+          "GitHub Actions (sync-portfolio.yml)",
+          "Python Sync & Verification Scripts"
         ],
         "language_breakdown": {
           "JavaScript": {
-            "bytes": 97166,
-            "pct": 37.3
+            "bytes": 113681,
+            "pct": 39.8
           },
           "Python": {
-            "bytes": 57874,
-            "pct": 22.2
+            "bytes": 66060,
+            "pct": 23.1
           },
           "CSS": {
             "bytes": 52921,
-            "pct": 20.3
+            "pct": 18.5
           },
           "HTML": {
             "bytes": 52867,
-            "pct": 20.3
+            "pct": 18.5
           }
         }
       },
       "key_features": [
-        "Modern dark-mode developer UI built with Tailwind CSS, glassmorphism navigation, Inter & JetBrains Mono typography, and a mobile-first responsive layout",
-        "Interactive project category filtering allowing visitors to dynamically filter featured repositories across AI & ML, Full-Stack Web, and C++ & SQL",
-        "Animated role typewriter cycling through core software engineering roles in real time",
-        "Curated showcase of 8 flagship projects (medai-care, plant-disease-diagnostic-system, reviseloop, clinic-appointment-system, bank-management-system, library-management-system-sql, glimpse, business-nexus) with tech-stack tags and direct repository links",
-        "One-click email copy button (imasad789@gmail.com) alongside direct GitHub and portfolio navigation links",
-        "Custom domain deployment (asad-ali-sajjad.me) configured via CNAME on GitHub Pages with automated SSL/HTTPS"
+        "Modular ES-module frontend with dedicated CSS layers (tokens, base, controls, navigation, hero, sections, overlays) and light/night theming",
+        "Interactive Guardrail Lab featuring confidence-gate thresholding, PostgreSQL partial-index booking-lock simulation, and binary search tree traversal",
+        "Filterable project showcase, swipeable featured deck, language byte-share toolkit, and Ctrl+K command palette",
+        "Repository explorer with category filters, newest/A-Z sorting, language-tinted accents, modal detail sheets, and one-click URL copy",
+        "Automated Python GitHub sync and verification scripts (.github/workflows/sync-portfolio.yml) maintaining per-repo JSON records alongside ui-config.js",
+        "SEO and social readiness (JSON-LD, Open Graph/Twitter cards, robots.txt, sitemap.xml, security.txt) plus session-scoped telemetry"
       ],
       "architecture": {
-        "pattern": "Single-File Static Portfolio Web Application (HTML5 + Tailwind CSS CDN + Embedded Vanilla JavaScript)",
+        "pattern": "Modular Static Web Application (Layered CSS + ES Modules + Python JSON Sync Pipeline)",
         "folder_structure": [
-          "index.html (Complete responsive portfolio markup, Tailwind styling, project cards, interactive category filters, typewriter animation, and clipboard scripts)",
-          "CNAME (Custom domain configuration pointing to asad-ali-sajjad.me)",
-          "README.md (Portfolio documentation, live deployment badges, and featured projects table)"
+          "index.html (Main layout, JSON-LD, dialogs, telemetry hook, and ES-module entry)",
+          "css/ (tokens.css, base.css, controls.css, navigation.css, hero.css, sections.css, overlays.css)",
+          "js/ (main.js, data/portfolio-data.js, data/ui-config.js, modules/*, utils/dom.js)",
+          "data/ (portfolio-config.json, github-profile.json, individual-repos/*.json)",
+          "scripts/ (sync_github.py, check_github_sync.py)",
+          ".github/workflows/ (sync-portfolio.yml)",
+          "assets/ & CNAME (Icons, OG assets, custom domain config)"
         ],
         "entry_points": [
-          "index.html"
+          "index.html",
+          "js/main.js",
+          "scripts/sync_github.py"
         ],
         "database_models_or_schema": []
       },
       "setup_and_usage": {
         "prerequisites": [
-          "Any modern desktop or mobile web browser"
+          "Any modern desktop or mobile web browser",
+          "Python 3 (for running sync_github.py and check_github_sync.py)"
         ],
         "env_variables": [],
         "install_commands": [
@@ -2433,7 +2456,8 @@
           "cd asad-ali-sajjad.github.io"
         ],
         "run_commands": [
-          "Open index.html directly in a web browser or serve via GitHub Pages"
+          "Serve locally with any static server (e.g., python -m http.server) or deploy via GitHub Pages",
+          "python scripts/check_github_sync.py"
         ]
       },
       "github_metadata": {
@@ -2441,49 +2465,40 @@
         "topics": [
           "developer-portfolio",
           "github-pages",
-          "javascript",
-          "mobile-responsive",
+          "vanilla-javascript",
+          "es-modules",
+          "css-architecture",
+          "interactive-demos",
           "personal-portfolio",
-          "personal-portfolio-website",
-          "personal-portfolio-website-using-html-and-css",
-          "personal-website",
-          "portfolio",
-          "portfolio-design",
-          "portfolio-developer",
-          "portfolio-project",
-          "portfolio-site",
-          "portfolio-template",
-          "portfolio-website",
-          "python",
+          "responsive-design",
           "python-automation",
-          "python-script",
-          "responsive-web-design",
-          "vanilla-javascript"
+          "seo"
         ],
         "license": null,
         "stars": 0,
         "forks": 0,
         "commits_count": 4,
         "latest_version": null,
-        "last_updated": "2026-12-19",
+        "last_updated": "2026-12-30",
         "github_id": 1468493960,
         "aliases": [],
         "node_id": "R_kgDOV4dwiA",
         "full_name": "asad-ali-sajjad/asad-ali-sajjad.github.io",
         "watchers": 0,
         "open_issues": 0,
-        "size_kb": 1686,
+        "size_kb": 1716,
         "created_at": "2026-11-23",
         "latest_release": null
       },
       "portfolio_highlights": {
         "challenges_solved": [
-          "Delivered a zero-build, single-page developer portfolio featuring dynamic multi-domain project filtering, real-time typewriter animations, and one-click clipboard contact actions",
-          "Configured custom domain routing (asad-ali-sajjad.me) with automated SSL/HTTPS via GitHub Pages and CNAME DNS records"
+          "Refactored from a single-file Tailwind CDN layout into a modular CSS + ES-module architecture with decoupled repo data and UI presentation layers",
+          "Built interactive browser guardrails and a command palette without sacrificing accessibility, reduced-motion support, or static hosting",
+          "Configured custom domain routing (asad-ali-sajjad.me) with automated SSL/HTTPS via GitHub Pages and CNAME"
         ],
         "resume_bullets": [
-          "Designed and deployed a responsive personal developer portfolio (asad-ali-sajjad.me) using HTML5, Tailwind CSS, and Vanilla JavaScript on GitHub Pages with custom domain SSL/HTTPS.",
-          "Engineered interactive project category filtering (AI & ML, Full-Stack Web, C++ & SQL), glassmorphism navigation, real-time role typewriter animations, and one-click email copy utilities showcasing 8 end-to-end engineering projects."
+          "Architected and deployed a modular personal developer portfolio (asad-ali-sajjad.me) using ES-module JavaScript, layered CSS, and Python sync automation on GitHub Pages with custom HTTPS routing.",
+          "Engineered interactive Guardrail Lab simulations, Ctrl+K search, language-share visualizations, and an automated GitHub JSON sync pipeline."
         ]
       },
       "lifecycle": {
@@ -2491,7 +2506,7 @@
         "is_archived": false,
         "is_template": false,
         "age_days": 37,
-        "days_since_push": 11,
+        "days_since_push": 0,
         "status": "active"
       }
     },
@@ -2632,8 +2647,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 516,
-        "days_since_push": 514,
+        "age_days": 517,
+        "days_since_push": 515,
         "status": "dormant"
       }
     },
@@ -2795,7 +2810,7 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 568,
+        "age_days": 569,
         "days_since_push": 553,
         "status": "dormant"
       }
@@ -2905,8 +2920,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 207,
-        "days_since_push": 201,
+        "age_days": 208,
+        "days_since_push": 202,
         "status": "dormant"
       }
     },
@@ -3047,7 +3062,7 @@
         "is_archived": false,
         "is_template": false,
         "age_days": 517,
-        "days_since_push": 514,
+        "days_since_push": 515,
         "status": "dormant"
       }
     },
@@ -3210,7 +3225,7 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 575,
+        "age_days": 576,
         "days_since_push": 513,
         "status": "dormant"
       }
@@ -3375,8 +3390,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 585,
-        "days_since_push": 573,
+        "age_days": 586,
+        "days_since_push": 574,
         "status": "dormant"
       }
     },
@@ -3544,13 +3559,131 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 601,
-        "days_since_push": 513,
+        "age_days": 602,
+        "days_since_push": 514,
         "status": "dormant"
       }
     }
   ],
   "sync_history": [
+    {
+      "timestamp": "2026-12-31T00:07:34+05:00",
+      "date": "2026-12-31",
+      "time": "00:07:34",
+      "day": "Thursday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "offline",
+      "token_expires_at": null,
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.07,
+      "api_calls": 0,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-30T23:43:23+05:00",
+      "date": "2026-12-30",
+      "time": "23:43:23",
+      "day": "Wednesday",
+      "status": "success",
+      "mode": "deep",
+      "auth": ".env (GITHUB_TOKEN)",
+      "token_expires_at": "2027-01-29 11:56:03 UTC",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 45.86,
+      "api_calls": 42,
+      "api_retries": 0,
+      "rate_limit_remaining": 4944,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-30T23:40:50+05:00",
+      "date": "2026-12-30",
+      "time": "23:40:50",
+      "day": "Wednesday",
+      "status": "success",
+      "mode": "deep",
+      "auth": ".env (GITHUB_TOKEN)",
+      "token_expires_at": "2027-01-29 11:56:03 UTC",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 31.87,
+      "api_calls": 42,
+      "api_retries": 0,
+      "rate_limit_remaining": 4964,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [
+        "asad-ali-sajjad.github.io"
+      ],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-30T19:59:58+05:00",
+      "date": "2026-12-30",
+      "time": "19:59:58",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "offline",
+      "token_expires_at": null,
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.09,
+      "api_calls": 0,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
     {
       "timestamp": "2026-12-30T18:55:36+05:00",
       "date": "2026-12-30",
@@ -3724,128 +3857,7 @@
       "removed_orphans": [],
       "unmatched_local": [],
       "warnings": []
-    },
-    {
-      "timestamp": "2026-12-30T17:19:53+05:00",
-      "date": "2026-12-30",
-      "time": "17:19:53",
-      "day": "Wednesday",
-      "status": "success",
-      "mode": "standard",
-      "auth": ".env (GITHUB_TOKEN)",
-      "token_expires_at": "2027-01-29 11:56:03 UTC",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 2.88,
-      "api_calls": 2,
-      "api_retries": 0,
-      "rate_limit_remaining": 4959,
-      "tracked_repos": 20,
-      "featured_repos": 11,
-      "active_repos": 7,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-12-30T17:03:24+05:00",
-      "date": "2026-12-30",
-      "time": "17:03:24",
-      "day": "Wednesday",
-      "status": "success",
-      "mode": "deep",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 30.89,
-      "api_calls": 42,
-      "api_retries": 0,
-      "rate_limit_remaining": 4965,
-      "tracked_repos": 20,
-      "featured_repos": 11,
-      "active_repos": 7,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-12-30T17:02:27+05:00",
-      "date": "2026-12-30",
-      "time": "17:02:27",
-      "day": "Wednesday",
-      "status": "success",
-      "mode": "standard",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 2.0,
-      "api_calls": 2,
-      "api_retries": 0,
-      "rate_limit_remaining": 4986,
-      "tracked_repos": 20,
-      "featured_repos": 11,
-      "active_repos": 7,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [
-        "dev-tools-cli"
-      ],
-      "renamed": [],
-      "updated_repos": [
-        "plant-disease-diagnostic-system",
-        "rnn-vs-bilstm-tweet-sentiment",
-        "asad-ali-sajjad.github.io"
-      ],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-12-30T16:56:52+05:00",
-      "date": "2026-12-30",
-      "time": "16:56:52",
-      "day": "Wednesday",
-      "status": "offline",
-      "mode": "offline",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 0.91,
-      "api_calls": 1,
-      "api_retries": 0,
-      "rate_limit_remaining": null,
-      "tracked_repos": 19,
-      "featured_repos": 11,
-      "active_repos": 6,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": [
-        "Network error: HTTP Error 401: Unauthorized"
-      ]
     }
   ],
-  "last_synced_at": "2026-12-30T18:55:36+05:00"
+  "last_synced_at": "2026-12-31T00:07:34+05:00"
 }

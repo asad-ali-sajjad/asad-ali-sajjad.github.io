@@ -794,45 +794,81 @@ input[type="range"] {
 }
 
 .repo {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
   min-width: 0;
+  overflow: hidden;
   padding: 1.35rem;
   background: var(--card);
   border: 1.5px solid var(--line);
   border-radius: 26px;
   box-shadow: inset 0 1px 0 var(--card-edge);
-  transition: transform 0.35s var(--spring), border-color 0.3s var(--ease), box-shadow 0.35s var(--ease);
+  transition: transform 220ms var(--spring), border-color 180ms ease, box-shadow 220ms ease;
   animation: fade 0.45s var(--ease) both;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .repo:hover {
-    transform: translate3d(0, -6px, 0);
-    border-color: var(--c);
-    box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 45%, var(--bg)), 0 18px 36px -16px color-mix(in srgb, var(--c) 42%, transparent);
-  }
+.repo::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--lang, var(--c));
+  opacity: 0.65;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: opacity 180ms ease, transform 280ms var(--spring);
+}
+
+.repo:hover,
+.repo:focus-within {
+  transform: translate3d(0, -4px, 0);
+  border-color: color-mix(in srgb, var(--lang, var(--c)) 52%, var(--line));
+  box-shadow:
+    0 6px 0 color-mix(in srgb, var(--lang, var(--c)) 32%, transparent),
+    0 18px 34px -18px color-mix(in srgb, var(--lang, var(--c)) 38%, rgba(15, 23, 42, 0.35));
+}
+
+.repo:hover::before,
+.repo:focus-within::before {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .repo small {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   color: var(--soft);
   font-weight: 600;
 }
 
-.repo small::before {
-  content: '';
+.repo-dot {
   display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--c);
-  margin-right: 0.45rem;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--lang, var(--c));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--lang, var(--c)) 20%, transparent);
+  transition: transform 220ms var(--spring), box-shadow 220ms ease;
+}
+
+.repo:hover .repo-dot,
+.repo:focus-within .repo-dot {
+  transform: scale(1.22);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lang, var(--c)) 24%, transparent);
 }
 
 .repo h3 {
   font-size: 1.08rem;
   overflow-wrap: anywhere;
+  transition: color 160ms ease;
+}
+
+.repo:hover h3 {
+  color: var(--ink);
 }
 
 .repo p {
@@ -846,13 +882,19 @@ input[type="range"] {
   font: 700 0.72rem var(--mono);
   background: var(--raised);
   border-radius: 99px;
-  padding: 0.1rem 0.55rem;
+  padding: 0.14rem 0.6rem;
+  transition: transform 200ms var(--spring), background-color 160ms ease;
+}
+
+.repo:hover .badge {
+  transform: translate3d(2px, 0, 0);
 }
 
 .repo-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem 1.25rem;
+  align-items: center;
+  gap: 0.3rem 1.15rem;
   font-weight: 700;
   font-size: 0.92rem;
   border-top: 1px solid var(--line);
@@ -861,24 +903,52 @@ input[type="range"] {
 
 .repo-links a,
 .repo-links button {
+  position: relative;
   background: none;
   border: 0;
   padding: 0.3rem 0;
   font-weight: 700;
   text-underline-offset: 4px;
-  transition: color 0.2s var(--ease), transform 0.28s var(--spring);
+  border-radius: 6px;
+  transition: color 160ms ease, opacity 160ms ease, transform 240ms var(--spring);
+}
+
+.repo-links a:focus-visible,
+.repo-links button:focus-visible {
+  outline: 2px solid var(--lang, var(--c));
+  outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .repo-links a:hover,
   .repo-links button:hover {
-    color: var(--c);
-    transform: translate3d(4px, 0, 0);
+    color: var(--lang, var(--c));
+    transform: translate3d(3px, 0, 0);
   }
 }
 
 .repo-links button {
   text-decoration: underline;
+}
+
+.repo-copy {
+  margin-left: auto;
+  font-size: 0.85em;
+  opacity: 0.72;
+  cursor: pointer;
+}
+
+.repo-copy:hover,
+.repo-copy:focus-visible {
+  opacity: 1;
+  transform: none !important;
+}
+
+.repo-copy[data-copied="true"],
+.repo-copy.is-copied {
+  color: #16996e;
+  opacity: 1;
+  text-decoration: none;
 }
 
 /* ===== About ===== */
@@ -1267,5 +1337,22 @@ html.night .note-form {
 
   .segment button {
     font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .repo,
+  .repo::before,
+  .repo-dot,
+  .repo h3,
+  .badge,
+  .repo-links a,
+  .repo-links button {
+    transition: none;
+  }
+
+  .repo:hover,
+  .repo:focus-within {
+    transform: none;
   }
 }

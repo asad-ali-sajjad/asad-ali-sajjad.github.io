@@ -1,9 +1,9 @@
 {
   "_comment": "Single source of truth for portfolio curation. Edit this file and run `python scripts/sync_github.py --offline` (or online) to sync.",
   "summary": {
-    "last_updated": "2026-12-30T17:19:53+05:00",
+    "last_updated": "2026-12-30T18:05:02+05:00",
     "total_repos": 20,
-    "featured_count": 11,
+    "featured_count": 12,
     "completed_count": 17,
     "total_stars": 0,
     "total_forks": 0,
@@ -27,6 +27,7 @@
     "bank-management-system",
     "json-reader",
     "library-management-system-sql",
+    "dev-tools-cli",
     "glimpse",
     "business-nexus-frontend",
     "business-nexus-backend"
@@ -48,11 +49,11 @@
       "status": "active",
       "is_pinned": true,
       "badge": "Pinned",
-      "category": "AI",
+      "category": "ai",
       "language": "TypeScript",
       "tags": [
-        "Next.js 15 (App Router)",
-        "React (Server Components & Server Actions)",
+        "Next.js 15",
+        "React Actions",
         "Tailwind CSS",
         "Prisma 6"
       ],
@@ -97,7 +98,7 @@
         "Interactive Quiz",
         "Study Guide"
       ],
-      "live_demo_url": "http://asad-ali-sajjad.me/reviseloop/"
+      "live_demo_url": "https://asad-ali-sajjad.me/reviseloop/"
     },
     "clinic-appointment-system": {
       "status": "completed",
@@ -134,12 +135,12 @@
       "category": "systems",
       "language": "JavaScript",
       "tags": [
-        "data-visualization",
-        "developer-tools",
-        "github-pages",
-        "json"
+        "Data Visualization",
+        "Developer Tools",
+        "GitHub Pages",
+        "JSON"
       ],
-      "live_demo_url": "http://asad-ali-sajjad.me/json-reader/"
+      "live_demo_url": "https://asad-ali-sajjad.me/json-reader/"
     },
     "library-management-system-sql": {
       "status": "completed",
@@ -154,6 +155,20 @@
         "Stored Procedures"
       ],
       "live_demo_url": null
+    },
+    "dev-tools-cli": {
+      "status": "wip",
+      "is_pinned": false,
+      "badge": "CLI Toolkit",
+      "category": "ai",
+      "language": "Python",
+      "tags": [
+        "Python CLI",
+        "AI Context",
+        "Snapshots",
+        "Windows"
+      ],
+      "live_demo_url": "https://dev-tools-cli.vercel.app"
     },
     "glimpse": {
       "status": "completed",
@@ -201,24 +216,10 @@
       "category": "web",
       "language": "HTML",
       "tags": [
-        "Tailwind CSS (CDN)",
-        "Vanilla JavaScript"
+        "Tailwind CSS",
+        "Vanilla JS"
       ],
       "live_demo_url": "https://asad-ali-sajjad.me/"
-    },
-    "dev-tools-cli": {
-      "status": "wip",
-      "is_pinned": false,
-      "badge": "Project",
-      "category": "ai",
-      "language": "Python",
-      "tags": [
-        "ai-context",
-        "automation",
-        "backup",
-        "cleanup"
-      ],
-      "live_demo_url": "https://dev-tools-cli.vercel.app"
     },
     "docs": {
       "status": "completed",
@@ -226,7 +227,10 @@
       "badge": "Project",
       "category": "web",
       "language": "Markdown",
-      "tags": [],
+      "tags": [
+        "Documentation",
+        "Markdown"
+      ],
       "live_demo_url": null
     },
     "ecommerce-frontend-design": {
@@ -236,8 +240,8 @@
       "category": "web",
       "language": "JavaScript",
       "tags": [
-        "Vanilla JavaScript (ES6+)",
-        "Bootstrap (Minimal layout helpers)"
+        "Vanilla JS ES6+",
+        "Bootstrap"
       ],
       "live_demo_url": "https://asad-ali-sajjad.github.io/ecommerce-frontend-design/"
     },
@@ -247,7 +251,10 @@
       "badge": "Project",
       "category": "web",
       "language": "Java",
-      "tags": [],
+      "tags": [
+        "Java",
+        "Fitness"
+      ],
       "live_demo_url": null
     },
     "git-guide": {
@@ -256,7 +263,10 @@
       "badge": "Project",
       "category": "web",
       "language": "Markdown",
-      "tags": [],
+      "tags": [
+        "Git",
+        "Workflow Guide"
+      ],
       "live_demo_url": null
     },
     "recipe-app": {
@@ -266,7 +276,7 @@
       "category": "web",
       "language": "JavaScript",
       "tags": [
-        "Vanilla JavaScript (ES6+)"
+        "Vanilla JS ES6+"
       ],
       "live_demo_url": "https://asad-ali-sajjad.github.io/recipe-app/"
     },
@@ -277,7 +287,7 @@
       "category": "web",
       "language": "JavaScript",
       "tags": [
-        "Vanilla JavaScript"
+        "Vanilla JS"
       ],
       "live_demo_url": "https://asad-ali-sajjad.github.io/todo-app/"
     },
@@ -288,7 +298,7 @@
       "category": "web",
       "language": "JavaScript",
       "tags": [
-        "Vanilla JavaScript"
+        "Vanilla JS"
       ],
       "live_demo_url": "https://asad-ali-sajjad.github.io/weather-app-vanilla-js/"
     }

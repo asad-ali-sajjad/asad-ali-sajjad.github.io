@@ -89,7 +89,7 @@ export const PROJECT_UI = {
       'Compare BiLSTM, LSTM & RNN scores'
     ]
   },
-  reviseloop: {
+  'reviseloop': {
     title: 'ReviseLoop',
     color: 'sun',
     art: 'quiz',
@@ -141,7 +141,18 @@ export const PROJECT_UI = {
       'Transaction commits or rolls back'
     ]
   },
-  glimpse: {
+  'dev-tools-cli': {
+    title: 'Dev Tools CLI',
+    color: 'sun',
+    art: 'cli',
+    demoLabel: 'Docs site',
+    path: [
+      'Run from Path.cwd() or Windows shims',
+      'Core guards block unsafe roots & secrets',
+      'Output zips, trees, bundles & audits'
+    ]
+  },
+  'glimpse': {
     title: 'Glimpse',
     color: 'mint',
     art: 'feed',

@@ -9,7 +9,7 @@ export const PROFILE_META = {
   "followers": 0,
   "publicRepos": 20,
   "trackedRepos": 20,
-  "featuredCount": 11,
+  "featuredCount": 12,
   "activeRepos": 7,
   "totalStars": 0,
   "totalForks": 0,
@@ -173,8 +173,8 @@ export const PROJECTS = [
       "Implemented Edge-enforced Role-Based Access Control (Auth.js v5) supporting 5 distinct clinical roles, dual email/E.164-phone authentication, brute-force lockouts, and a FastAPI sidecar architecture for human-in-the-loop AI skin-lesion screening."
     ],
     "tags": [
-      "Next.js 15 (App Router)",
-      "React (Server Components & Server Actions)",
+      "Next.js 15",
+      "React Actions",
       "Tailwind CSS",
       "Prisma 6"
     ],
@@ -367,7 +367,7 @@ export const PROJECTS = [
       "Study Guide"
     ],
     "repoUrl": "https://github.com/asad-ali-sajjad/reviseloop",
-    "demoUrl": "http://asad-ali-sajjad.me/reviseloop/",
+    "demoUrl": "https://asad-ali-sajjad.me/reviseloop/",
     "stars": 0,
     "forks": 0,
     "license": null,
@@ -512,13 +512,13 @@ export const PROJECTS = [
     "challengesSolved": [],
     "resumeBullets": [],
     "tags": [
-      "data-visualization",
-      "developer-tools",
-      "github-pages",
-      "json"
+      "Data Visualization",
+      "Developer Tools",
+      "GitHub Pages",
+      "JSON"
     ],
     "repoUrl": "https://github.com/asad-ali-sajjad/json-reader",
-    "demoUrl": "http://asad-ali-sajjad.me/json-reader/",
+    "demoUrl": "https://asad-ali-sajjad.me/json-reader/",
     "stars": 0,
     "forks": 0,
     "license": "MIT",
@@ -577,6 +577,78 @@ export const PROJECTS = [
     "createdAt": "2025-06-15",
     "updatedAt": "2025-06-16",
     "activityStatus": "dormant"
+  },
+  {
+    "id": 1512395792,
+    "slug": "dev-tools-cli",
+    "title": "dev-tools-cli",
+    "aliases": [],
+    "badge": "CLI Toolkit",
+    "projectStatus": "wip",
+    "category": "ai",
+    "language": "Python",
+    "langColor": "#3572A5",
+    "languageBreakdown": {
+      "Python": {
+        "bytes": 227087,
+        "pct": 65.0
+      },
+      "HTML": {
+        "bytes": 82285,
+        "pct": 23.6
+      },
+      "JavaScript": {
+        "bytes": 24205,
+        "pct": 6.9
+      },
+      "CSS": {
+        "bytes": 13208,
+        "pct": 3.8
+      },
+      "Batchfile": {
+        "bytes": 1281,
+        "pct": 0.4
+      },
+      "PowerShell": {
+        "bytes": 1219,
+        "pct": 0.3
+      }
+    },
+    "tagline": "Zero-dependency Python CLI toolkit for snapshots, trees, LLM context packing, and repo hygiene",
+    "description": "Zero-dependency Python CLI developer toolkit for snapshots, directory trees, LLM context packing, repo cleanup, and TODO audits—built around Path.cwd() and Windows launchers.",
+    "problemSolved": "Replaces scattered ad-hoc scripts and manual copy-pasting with a packaged, zero-dependency CLI that guards unsafe roots, avoids secret leaks, and produces consistent snapshots, directory trees, and LLM bundles.",
+    "keyFeatures": [
+      "8 CLI utilities (snap, tree-md, ctx, clean-repo, todo, grab, bundle, split) routed through dev-tools",
+      "Zero runtime dependencies with shared _core safety, ignore, formatting, and UI helpers",
+      "Versioned zip snapshots (snap) with secret scanning and .env.example key syncing",
+      "LLM context bundling (ctx) and interactive file selection (grab)",
+      "Directory tree & HTML history generator (tree-md) plus repository cache cleanup (clean-repo)",
+      "Windows .bat shims and PowerShell installer alongside a Vercel-hosted docs site"
+    ],
+    "challengesSolved": [
+      "Prevented accidental snapshots or deletions on unsafe roots (Home, Desktop, drive roots) via shared safety guards",
+      "Consolidated duplicated CLI formatting, ignore rules, and Windows launchers into a single src/dev_tools package",
+      "Shipped a documented static showcase on Vercel alongside automated lint and smoke-test workflows"
+    ],
+    "resumeBullets": [
+      "Built and packaged dev-tools-cli, a zero-dependency Python CLI suite (8 commands) for snapshots, directory trees, LLM context packing, and repo cleanup.",
+      "Engineered shared _core safety and ignore utilities, pytest smoke tests, Ruff quality gates, and a Vercel-deployed documentation site."
+    ],
+    "tags": [
+      "Python CLI",
+      "AI Context",
+      "Snapshots",
+      "Windows"
+    ],
+    "repoUrl": "https://github.com/asad-ali-sajjad/dev-tools-cli",
+    "demoUrl": "https://dev-tools-cli.vercel.app",
+    "stars": 0,
+    "forks": 0,
+    "license": "MIT",
+    "latestRelease": null,
+    "createdAt": "2026-12-26",
+    "updatedAt": "2026-12-27",
+    "activityStatus": "active"
   },
   {
     "id": 1351337838,
@@ -746,11 +818,11 @@ export const PROJECTS = [
 export const ALL_REPOS = [
   {
     "slug": "dev-tools-cli",
-    "featured": false,
+    "featured": true,
     "projectStatus": "wip",
     "category": "ai",
     "language": "Python",
-    "tagline": "",
+    "tagline": "Zero-dependency Python CLI toolkit for snapshots, trees, LLM context packing, and repo hygiene",
     "description": "Zero-dependency Python CLI developer toolkit for snapshots, directory trees, LLM context packing, repo cleanup, and TODO audits—built around Path.cwd() and Windows launchers.",
     "stars": 0,
     "updatedAt": "2026-12-27",
@@ -826,7 +898,7 @@ export const ALL_REPOS = [
     "updatedAt": "2026-11-30",
     "activityStatus": "active",
     "repoUrl": "https://github.com/asad-ali-sajjad/reviseloop",
-    "demoUrl": "http://asad-ali-sajjad.me/reviseloop/"
+    "demoUrl": "https://asad-ali-sajjad.me/reviseloop/"
   },
   {
     "slug": "json-reader",
@@ -840,7 +912,7 @@ export const ALL_REPOS = [
     "updatedAt": "2026-11-29",
     "activityStatus": "active",
     "repoUrl": "https://github.com/asad-ali-sajjad/json-reader",
-    "demoUrl": "http://asad-ali-sajjad.me/json-reader/"
+    "demoUrl": "https://asad-ali-sajjad.me/json-reader/"
   },
   {
     "slug": "glimpse",

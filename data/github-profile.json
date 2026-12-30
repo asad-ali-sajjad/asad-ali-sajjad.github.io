@@ -40,11 +40,11 @@
       "bank-management-system",
       "json-reader",
       "library-management-system-sql",
+      "dev-tools-cli",
       "glimpse",
       "business-nexus-frontend",
       "business-nexus-backend",
       "asad-ali-sajjad.github.io",
-      "dev-tools-cli",
       "docs",
       "ecommerce-frontend-design",
       "fittrack-app",
@@ -69,12 +69,12 @@
         "featured": true,
         "order": 1,
         "badge": "Pinned",
-        "category": "AI",
+        "category": "ai",
         "language": "TypeScript",
         "langColor": "#3178c6",
         "tags": [
-          "Next.js 15 (App Router)",
-          "React (Server Components & Server Actions)",
+          "Next.js 15",
+          "React Actions",
           "Tailwind CSS",
           "Prisma 6"
         ],
@@ -708,7 +708,7 @@
       "category": "EdTech / Web Application / Exam Preparation",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/reviseloop",
-        "live_demo_url": "http://asad-ali-sajjad.me/reviseloop/",
+        "live_demo_url": "https://asad-ali-sajjad.me/reviseloop/",
         "docs_url": "https://github.com/asad-ali-sajjad/reviseloop#readme",
         "clone_url": "https://github.com/asad-ali-sajjad/reviseloop.git",
         "has_pages": true
@@ -1268,10 +1268,10 @@
         "language": "JavaScript",
         "langColor": "#f1e05a",
         "tags": [
-          "data-visualization",
-          "developer-tools",
-          "github-pages",
-          "json"
+          "Data Visualization",
+          "Developer Tools",
+          "GitHub Pages",
+          "JSON"
         ]
       },
       "full_name": "asad-ali-sajjad/json-reader",
@@ -1280,7 +1280,7 @@
       "category": "JavaScript",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/json-reader",
-        "live_demo_url": "http://asad-ali-sajjad.me/json-reader/",
+        "live_demo_url": "https://asad-ali-sajjad.me/json-reader/",
         "docs_url": "https://github.com/asad-ali-sajjad/json-reader#readme",
         "clone_url": "https://github.com/asad-ali-sajjad/json-reader.git",
         "has_pages": true
@@ -1553,12 +1553,204 @@
       }
     },
     {
+      "name": "dev-tools-cli",
+      "status": "wip",
+      "is_pinned": false,
+      "portfolio": {
+        "featured": true,
+        "order": 9,
+        "badge": "CLI Toolkit",
+        "category": "ai",
+        "language": "Python",
+        "langColor": "#3572A5",
+        "tags": [
+          "Python CLI",
+          "AI Context",
+          "Snapshots",
+          "Windows"
+        ]
+      },
+      "full_name": "asad-ali-sajjad/dev-tools-cli",
+      "owner": "asad-ali-sajjad",
+      "visibility": "public",
+      "category": "Python",
+      "links": {
+        "repo_url": "https://github.com/asad-ali-sajjad/dev-tools-cli",
+        "live_demo_url": "https://dev-tools-cli.vercel.app",
+        "docs_url": "https://github.com/asad-ali-sajjad/dev-tools-cli#readme",
+        "clone_url": "https://github.com/asad-ali-sajjad/dev-tools-cli.git",
+        "has_pages": true
+      },
+      "overview": {
+        "tagline": "Zero-dependency Python CLI toolkit for snapshots, trees, LLM context packing, and repo hygiene",
+        "description": "Zero-dependency Python CLI developer toolkit for snapshots, directory trees, LLM context packing, repo cleanup, and TODO audits—built around Path.cwd() and Windows launchers.",
+        "problem_solved": "Replaces scattered ad-hoc scripts and manual copy-pasting with a packaged, zero-dependency CLI that guards unsafe roots, avoids secret leaks, and produces consistent snapshots, directory trees, and LLM bundles.",
+        "target_users": "Solo developers, AI/ML builders, and Windows power users working across local repositories"
+      },
+      "tech_stack": {
+        "primary_language": "Python",
+        "languages": [
+          "Python",
+          "HTML",
+          "JavaScript",
+          "CSS",
+          "PowerShell",
+          "Batchfile"
+        ],
+        "frameworks_and_libraries": [
+          "argparse / stdlib CLI",
+          "pytest",
+          "ruff"
+        ],
+        "databases_and_storage": [],
+        "apis_and_services": [
+          "Vercel"
+        ],
+        "tools_and_deployment": [
+          "Git",
+          "PowerShell",
+          "Batchfile",
+          "GitHub Actions",
+          "Vercel"
+        ],
+        "language_breakdown": {
+          "Python": {
+            "bytes": 227087,
+            "pct": 65.0
+          },
+          "HTML": {
+            "bytes": 82285,
+            "pct": 23.6
+          },
+          "JavaScript": {
+            "bytes": 24205,
+            "pct": 6.9
+          },
+          "CSS": {
+            "bytes": 13208,
+            "pct": 3.8
+          },
+          "Batchfile": {
+            "bytes": 1281,
+            "pct": 0.4
+          },
+          "PowerShell": {
+            "bytes": 1219,
+            "pct": 0.3
+          }
+        }
+      },
+      "key_features": [
+        "8 CLI utilities (snap, tree-md, ctx, clean-repo, todo, grab, bundle, split) routed through dev-tools",
+        "Zero runtime dependencies with shared _core safety, ignore, formatting, and UI helpers",
+        "Versioned zip snapshots (snap) with secret scanning and .env.example key syncing",
+        "LLM context bundling (ctx) and interactive file selection (grab)",
+        "Directory tree & HTML history generator (tree-md) plus repository cache cleanup (clean-repo)",
+        "Windows .bat shims and PowerShell installer alongside a Vercel-hosted docs site"
+      ],
+      "architecture": {
+        "pattern": "Packaged src-layout CLI with central router and shared _core helpers",
+        "folder_structure": [
+          "src/dev_tools/cli.py",
+          "src/dev_tools/_core/",
+          "src/dev_tools/commands/",
+          "bin/",
+          "site/",
+          "tests/"
+        ],
+        "entry_points": [
+          "dev-tools",
+          "snap",
+          "tree-md",
+          "ctx",
+          "clean-repo",
+          "todo",
+          "grab",
+          "bundle",
+          "split"
+        ],
+        "database_models_or_schema": []
+      },
+      "setup_and_usage": {
+        "prerequisites": [
+          "Python 3.10+",
+          "Git (optional, for Git-aware diffs and ignore checks)"
+        ],
+        "env_variables": [],
+        "install_commands": [
+          "git clone https://github.com/asad-ali-sajjad/dev-tools-cli.git",
+          "cd dev-tools-cli",
+          "pip install -e ."
+        ],
+        "run_commands": [
+          "snap v2 -y",
+          "tree-md -p",
+          "ctx -g -n",
+          "clean-repo -d",
+          "todo --strict"
+        ]
+      },
+      "github_metadata": {
+        "github_id": 1512395792,
+        "node_id": "R_kgDOWiVUEA",
+        "full_name": "asad-ali-sajjad/dev-tools-cli",
+        "aliases": [],
+        "default_branch": "main",
+        "topics": [
+          "ai-context",
+          "automation",
+          "backup",
+          "cleanup",
+          "cli",
+          "command-line",
+          "developer-tools",
+          "devtools",
+          "directory-tree",
+          "llm",
+          "powershell",
+          "productivity",
+          "python",
+          "todo-scan",
+          "windows",
+          "zero-dependencies"
+        ],
+        "stars": 0,
+        "forks": 0,
+        "watchers": 0,
+        "open_issues": 0,
+        "size_kb": 204,
+        "license": "MIT",
+        "latest_release": null,
+        "created_at": "2026-12-26",
+        "last_updated": "2026-12-27"
+      },
+      "portfolio_highlights": {
+        "challenges_solved": [
+          "Prevented accidental snapshots or deletions on unsafe roots (Home, Desktop, drive roots) via shared safety guards",
+          "Consolidated duplicated CLI formatting, ignore rules, and Windows launchers into a single src/dev_tools package",
+          "Shipped a documented static showcase on Vercel alongside automated lint and smoke-test workflows"
+        ],
+        "resume_bullets": [
+          "Built and packaged dev-tools-cli, a zero-dependency Python CLI suite (8 commands) for snapshots, directory trees, LLM context packing, and repo cleanup.",
+          "Engineered shared _core safety and ignore utilities, pytest smoke tests, Ruff quality gates, and a Vercel-deployed documentation site."
+        ]
+      },
+      "lifecycle": {
+        "is_fork": false,
+        "is_archived": false,
+        "is_template": false,
+        "age_days": 4,
+        "days_since_push": 2,
+        "status": "active"
+      }
+    },
+    {
       "name": "glimpse",
       "status": "completed",
       "is_pinned": false,
       "portfolio": {
         "featured": true,
-        "order": 9,
+        "order": 10,
         "badge": "Full-Stack",
         "category": "web",
         "language": "JavaScript",
@@ -1752,7 +1944,7 @@
       "is_pinned": false,
       "portfolio": {
         "featured": true,
-        "order": 10,
+        "order": 11,
         "badge": "Full-Stack",
         "category": "web",
         "language": "JavaScript",
@@ -1958,7 +2150,7 @@
       "is_pinned": false,
       "portfolio": {
         "featured": true,
-        "order": 11,
+        "order": 12,
         "badge": "Backend API",
         "category": "web",
         "language": "JavaScript",
@@ -2146,8 +2338,8 @@
         "language": "HTML",
         "langColor": "#e34c26",
         "tags": [
-          "Tailwind CSS (CDN)",
-          "Vanilla JavaScript"
+          "Tailwind CSS",
+          "Vanilla JS"
         ],
         "highlights": []
       },
@@ -2304,148 +2496,6 @@
       }
     },
     {
-      "name": "dev-tools-cli",
-      "status": "wip",
-      "is_pinned": false,
-      "portfolio": {
-        "featured": false,
-        "order": 99,
-        "badge": "Project",
-        "category": "ai",
-        "language": "Python",
-        "langColor": "#3572A5",
-        "tags": [
-          "ai-context",
-          "automation",
-          "backup",
-          "cleanup"
-        ]
-      },
-      "full_name": "asad-ali-sajjad/dev-tools-cli",
-      "owner": "asad-ali-sajjad",
-      "visibility": "public",
-      "category": "Python",
-      "links": {
-        "repo_url": "https://github.com/asad-ali-sajjad/dev-tools-cli",
-        "live_demo_url": "https://dev-tools-cli.vercel.app",
-        "docs_url": "https://github.com/asad-ali-sajjad/dev-tools-cli#readme",
-        "clone_url": "https://github.com/asad-ali-sajjad/dev-tools-cli.git",
-        "has_pages": true
-      },
-      "overview": {
-        "tagline": "",
-        "description": "Zero-dependency Python CLI developer toolkit for snapshots, directory trees, LLM context packing, repo cleanup, and TODO audits—built around Path.cwd() and Windows launchers.",
-        "problem_solved": "",
-        "target_users": ""
-      },
-      "tech_stack": {
-        "primary_language": "Python",
-        "languages": [
-          "Python"
-        ],
-        "frameworks_and_libraries": [
-          "ai-context",
-          "automation",
-          "backup",
-          "cleanup",
-          "cli",
-          "command-line"
-        ],
-        "databases_and_storage": [],
-        "apis_and_services": [],
-        "tools_and_deployment": [
-          "Git"
-        ],
-        "language_breakdown": {
-          "Python": {
-            "bytes": 227087,
-            "pct": 65.0
-          },
-          "HTML": {
-            "bytes": 82285,
-            "pct": 23.6
-          },
-          "JavaScript": {
-            "bytes": 24205,
-            "pct": 6.9
-          },
-          "CSS": {
-            "bytes": 13208,
-            "pct": 3.8
-          },
-          "Batchfile": {
-            "bytes": 1281,
-            "pct": 0.4
-          },
-          "PowerShell": {
-            "bytes": 1219,
-            "pct": 0.3
-          }
-        }
-      },
-      "key_features": [],
-      "architecture": {
-        "pattern": "",
-        "folder_structure": [],
-        "entry_points": [],
-        "database_models_or_schema": []
-      },
-      "setup_and_usage": {
-        "prerequisites": [],
-        "env_variables": [],
-        "install_commands": [
-          "git clone https://github.com/asad-ali-sajjad/dev-tools-cli.git"
-        ],
-        "run_commands": []
-      },
-      "github_metadata": {
-        "github_id": 1512395792,
-        "node_id": "R_kgDOWiVUEA",
-        "full_name": "asad-ali-sajjad/dev-tools-cli",
-        "aliases": [],
-        "default_branch": "main",
-        "topics": [
-          "ai-context",
-          "automation",
-          "backup",
-          "cleanup",
-          "cli",
-          "command-line",
-          "developer-tools",
-          "devtools",
-          "directory-tree",
-          "llm",
-          "powershell",
-          "productivity",
-          "python",
-          "todo-scan",
-          "windows",
-          "zero-dependencies"
-        ],
-        "stars": 0,
-        "forks": 0,
-        "watchers": 0,
-        "open_issues": 0,
-        "size_kb": 204,
-        "license": "MIT",
-        "latest_release": null,
-        "created_at": "2026-12-26",
-        "last_updated": "2026-12-27"
-      },
-      "portfolio_highlights": {
-        "challenges_solved": [],
-        "resume_bullets": []
-      },
-      "lifecycle": {
-        "is_fork": false,
-        "is_archived": false,
-        "is_template": false,
-        "age_days": 4,
-        "days_since_push": 2,
-        "status": "active"
-      }
-    },
-    {
       "name": "docs",
       "status": "completed",
       "is_pinned": false,
@@ -2456,7 +2506,10 @@
         "category": "web",
         "language": "Markdown",
         "langColor": "#083fa1",
-        "tags": [],
+        "tags": [
+          "Documentation",
+          "Markdown"
+        ],
         "highlights": []
       },
       "full_name": "asad-ali-sajjad/docs",
@@ -2596,8 +2649,8 @@
         "language": "JavaScript",
         "langColor": "#f1e05a",
         "tags": [
-          "Vanilla JavaScript (ES6+)",
-          "Bootstrap (Minimal layout helpers)"
+          "Vanilla JS ES6+",
+          "Bootstrap"
         ],
         "highlights": []
       },
@@ -2758,7 +2811,10 @@
         "category": "web",
         "language": "Java",
         "langColor": "#b07219",
-        "tags": [],
+        "tags": [
+          "Java",
+          "Fitness"
+        ],
         "highlights": []
       },
       "full_name": "asad-ali-sajjad/fittrack-app",
@@ -2865,7 +2921,10 @@
         "category": "web",
         "language": "Markdown",
         "langColor": "#083fa1",
-        "tags": [],
+        "tags": [
+          "Git",
+          "Workflow Guide"
+        ],
         "highlights": []
       },
       "full_name": "asad-ali-sajjad/git-guide",
@@ -3004,7 +3063,7 @@
         "language": "JavaScript",
         "langColor": "#f1e05a",
         "tags": [
-          "Vanilla JavaScript (ES6+)"
+          "Vanilla JS ES6+"
         ],
         "highlights": []
       },
@@ -3168,7 +3227,7 @@
         "language": "JavaScript",
         "langColor": "#f1e05a",
         "tags": [
-          "Vanilla JavaScript"
+          "Vanilla JS"
         ],
         "highlights": []
       },
@@ -3333,7 +3392,7 @@
         "language": "JavaScript",
         "langColor": "#f1e05a",
         "tags": [
-          "Vanilla JavaScript"
+          "Vanilla JS"
         ],
         "highlights": []
       },
@@ -3493,6 +3552,151 @@
   ],
   "sync_history": [
     {
+      "timestamp": "2026-12-30T18:05:02+05:00",
+      "date": "2026-12-30",
+      "time": "18:05:02",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "offline",
+      "token_expires_at": null,
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.21,
+      "api_calls": 0,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-30T18:04:53+05:00",
+      "date": "2026-12-30",
+      "time": "18:04:53",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "offline",
+      "token_expires_at": null,
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.24,
+      "api_calls": 0,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-30T18:04:35+05:00",
+      "date": "2026-12-30",
+      "time": "18:04:35",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "offline",
+      "token_expires_at": null,
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.51,
+      "api_calls": 0,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-30T18:03:59+05:00",
+      "date": "2026-12-30",
+      "time": "18:03:59",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "offline",
+      "token_expires_at": null,
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.21,
+      "api_calls": 0,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-30T17:48:15+05:00",
+      "date": "2026-12-30",
+      "time": "17:48:15",
+      "day": "Wednesday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "offline",
+      "token_expires_at": null,
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.19,
+      "api_calls": 0,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
       "timestamp": "2026-12-30T17:19:53+05:00",
       "date": "2026-12-30",
       "time": "17:19:53",
@@ -3642,151 +3846,7 @@
       "warnings": [
         "Network error: HTTP Error 401: Unauthorized"
       ]
-    },
-    {
-      "timestamp": "2026-12-30T16:39:47+05:00",
-      "date": "2026-12-30",
-      "time": "16:39:47",
-      "day": "Wednesday",
-      "status": "offline",
-      "mode": "offline",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 0.82,
-      "api_calls": 1,
-      "api_retries": 0,
-      "rate_limit_remaining": null,
-      "tracked_repos": 19,
-      "featured_repos": 11,
-      "active_repos": 6,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": [
-        "Network error: HTTP Error 401: Unauthorized"
-      ]
-    },
-    {
-      "timestamp": "2026-12-30T16:39:28+05:00",
-      "date": "2026-12-30",
-      "time": "16:39:28",
-      "day": "Wednesday",
-      "status": "offline",
-      "mode": "offline",
-      "auth": "GITHUB_TOKEN",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 0.91,
-      "api_calls": 1,
-      "api_retries": 0,
-      "rate_limit_remaining": null,
-      "tracked_repos": 19,
-      "featured_repos": 11,
-      "active_repos": 6,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": [
-        "Network error: HTTP Error 401: Unauthorized"
-      ]
-    },
-    {
-      "timestamp": "2026-12-30T16:39:10+05:00",
-      "date": "2026-12-30",
-      "time": "16:39:10",
-      "day": "Wednesday",
-      "status": "offline",
-      "mode": "offline",
-      "auth": "offline",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 0.38,
-      "api_calls": 0,
-      "api_retries": 0,
-      "rate_limit_remaining": null,
-      "tracked_repos": 19,
-      "featured_repos": 11,
-      "active_repos": 6,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-12-13T00:28:59+05:00",
-      "date": "2026-12-13",
-      "time": "00:28:59",
-      "day": "Sunday",
-      "status": "offline",
-      "mode": "offline",
-      "auth": "offline",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 0.07,
-      "api_calls": 0,
-      "api_retries": 0,
-      "rate_limit_remaining": null,
-      "tracked_repos": 19,
-      "featured_repos": 11,
-      "active_repos": 6,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-12-13T00:12:42+05:00",
-      "date": "2026-12-13",
-      "time": "00:12:42",
-      "day": "Sunday",
-      "status": "offline",
-      "mode": "offline",
-      "auth": "offline",
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 0.09,
-      "api_calls": 0,
-      "api_retries": 0,
-      "rate_limit_remaining": null,
-      "tracked_repos": 19,
-      "featured_repos": 11,
-      "active_repos": 6,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
     }
   ],
-  "last_synced_at": "2026-12-30T17:19:53+05:00"
+  "last_synced_at": "2026-12-30T18:05:02+05:00"
 }

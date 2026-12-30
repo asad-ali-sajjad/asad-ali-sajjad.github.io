@@ -614,15 +614,15 @@ export const PROJECTS = [
         "pct": 0.3
       }
     },
-    "tagline": "Zero-dependency Python CLI toolkit for snapshots, trees, LLM context packing, and repo hygiene",
-    "description": "Zero-dependency Python CLI developer toolkit for snapshots, directory trees, LLM context packing, repo cleanup, and TODO audits—built around Path.cwd() and Windows launchers.",
-    "problemSolved": "Replaces scattered ad-hoc scripts and manual copy-pasting with a packaged, zero-dependency CLI that guards unsafe roots, avoids secret leaks, and produces consistent snapshots, directory trees, and LLM bundles.",
+    "tagline": "Zero-dependency Python CLI toolkit for snapshots, trees, LLM context packing, repo hygiene, and HTML utilities",
+    "description": "Zero-dependency Python CLI developer toolkit for versioned snapshots, directory trees, LLM context bundling, repo cleanup, TODO audits, file grabbing, and HTML bundle/split workflows—built around Path.cwd() and Windows launchers.",
+    "problemSolved": "Replaces scattered ad-hoc scripts and manual copy-pasting with a packaged, zero-dependency CLI that guards unsafe roots, reduces secret leaks, and produces consistent snapshots, directory trees, and LLM bundles.",
     "keyFeatures": [
       "8 CLI utilities (snap, tree-md, ctx, clean-repo, todo, grab, bundle, split) routed through dev-tools",
       "Zero runtime dependencies with shared _core safety, ignore, formatting, and UI helpers",
       "Versioned zip snapshots (snap) with secret scanning and .env.example key syncing",
-      "LLM context bundling (ctx) and interactive file selection (grab)",
-      "Directory tree & HTML history generator (tree-md) plus repository cache cleanup (clean-repo)",
+      "LLM context bundling (ctx) and targeted file selection (grab)",
+      "Directory tree & HTML history generator (tree-md), HTML bundle/split helpers, and cache cleanup (clean-repo)",
       "Windows .bat shims and PowerShell installer alongside a Vercel-hosted docs site"
     ],
     "challengesSolved": [
@@ -631,7 +631,7 @@ export const PROJECTS = [
       "Shipped a documented static showcase on Vercel alongside automated lint and smoke-test workflows"
     ],
     "resumeBullets": [
-      "Built and packaged dev-tools-cli, a zero-dependency Python CLI suite (8 commands) for snapshots, directory trees, LLM context packing, and repo cleanup.",
+      "Built and packaged dev-tools-cli, a zero-dependency Python CLI suite (8 commands) for snapshots, directory trees, LLM context packing, repo cleanup, and HTML utilities.",
       "Engineered shared _core safety and ignore utilities, pytest smoke tests, Ruff quality gates, and a Vercel-deployed documentation site."
     ],
     "tags": [
@@ -825,7 +825,7 @@ export const ALL_REPOS = [
     "tagline": "Modular developer portfolio with interactive guardrail simulations, curated case studies, and Python-automated GitHub sync.",
     "description": "A modular static portfolio web application built with semantic HTML5, layered CSS tokens/modules, and ES-module JavaScript, paired with Python scripts and GitHub Actions for repository data syncing and hosted on GitHub Pages with custom domain routing (asad-ali-sajjad.me).",
     "stars": 0,
-    "updatedAt": "2026-12-30",
+    "updatedAt": "2026-12-31",
     "activityStatus": "active",
     "repoUrl": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
     "demoUrl": "https://asad-ali-sajjad.me/"
@@ -836,8 +836,8 @@ export const ALL_REPOS = [
     "projectStatus": "wip",
     "category": "ai",
     "language": "Python",
-    "tagline": "Zero-dependency Python CLI toolkit for snapshots, trees, LLM context packing, and repo hygiene",
-    "description": "Zero-dependency Python CLI developer toolkit for snapshots, directory trees, LLM context packing, repo cleanup, and TODO audits—built around Path.cwd() and Windows launchers.",
+    "tagline": "Zero-dependency Python CLI toolkit for snapshots, trees, LLM context packing, repo hygiene, and HTML utilities",
+    "description": "Zero-dependency Python CLI developer toolkit for versioned snapshots, directory trees, LLM context bundling, repo cleanup, TODO audits, file grabbing, and HTML bundle/split workflows—built around Path.cwd() and Windows launchers.",
     "stars": 0,
     "updatedAt": "2026-12-27",
     "activityStatus": "active",

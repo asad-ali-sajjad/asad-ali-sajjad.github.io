@@ -493,7 +493,7 @@
         "is_archived": false,
         "is_template": false,
         "age_days": 65,
-        "days_since_push": 11,
+        "days_since_push": 12,
         "status": "active"
       }
     },
@@ -679,8 +679,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 29,
-        "days_since_push": 11,
+        "age_days": 30,
+        "days_since_push": 12,
         "status": "active"
       }
     },
@@ -700,7 +700,10 @@
           "Interactive Quiz",
           "Study Guide"
         ],
-        "highlights": []
+        "highlights": [
+          "Migrated from GitHub Pages to Vercel (https://reviseloop.vercel.app/) with clean URLs, rewrites, and Service Worker v4 cache invalidation",
+          "808 MCQs across 3 active banks and 1 upcoming placeholder with zero-dependency CLI validation and answer-key rebalancing"
+        ]
       },
       "full_name": "asad-ali-sajjad/reviseloop",
       "owner": "asad-ali-sajjad",
@@ -708,17 +711,25 @@
       "category": "EdTech / Web Application / Exam Preparation",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/reviseloop",
-        "live_demo_url": "https://asad-ali-sajjad.me/reviseloop/",
+        "live_demo_url": "https://reviseloop.vercel.app/",
+        "legacy_demo_urls": [
+          "https://asad-ali-sajjad.github.io/reviseloop/",
+          "https://asad-ali-sajjad.me/reviseloop/"
+        ],
         "docs_url": "https://github.com/asad-ali-sajjad/reviseloop#readme",
         "clone_url": "https://github.com/asad-ali-sajjad/reviseloop.git",
         "has_pages": true
       },
       "overview": {
-        "tagline": "Study Smarter. Revise Faster. An interactive, offline-friendly MCQ workspace for Computer Science exam preparation.",
-        "description": "A fast, zero-backend interactive MCQ practice, mock exam, and mistake-review platform built with vanilla HTML, CSS, and JavaScript, designed to run seamlessly both locally (file://) and on static hosts like GitHub Pages.",
-        "problem_solved": "Eliminates backend and CORS friction in Computer Science exam revision by providing an offline-capable, browser-based testing, mock exam, and mistake-tracking workspace.",
+        "tagline": "Close the gap between studying and knowing. An interactive, offline-capable MCQ practice and exam revision workspace for Computer Science exam preparation.",
+        "description": "A fast, zero-backend interactive MCQ practice, mock exam, and mistake-review platform built with vanilla HTML5, modular CSS3, and classic non-module JavaScript, migrated from GitHub Pages to Vercel with offline PWA support.",
+        "problem_solved": "Eliminates backend and CORS friction in Computer Science exam revision by providing an offline-capable, browser-based testing, mock exam, mistake-tracking, and CLI-validated bank workspace.",
         "target_users": "Computer Science students preparing for semester exams and technical assessments.",
-        "highlights": []
+        "highlights": [
+          "Zero-build modular CSS (18 focused stylesheets + compatibility @import manifests)",
+          "Service Worker (reviseloop-shell-v4) with Network-First 3s timeout, cache fallback, and ignoreSearch offline routing",
+          "Automated Node.js schema/quality validator (scripts/validate-banks.js) and deterministic answer-key rebalancer (scripts/rebalance-answers.js)"
+        ]
       },
       "tech_stack": {
         "primary_language": "JavaScript",
@@ -728,87 +739,109 @@
           "CSS3"
         ],
         "frameworks_and_libraries": [
-          "Vanilla JavaScript (classic scripts, zero external runtime dependencies)"
+          "Vanilla JavaScript (classic non-module scripts, zero external runtime dependencies)",
+          "Node.js CLI tooling (zero-dependency validation and answer-key rebalancing)"
         ],
         "databases_and_storage": [
-          "Browser localStorage (isolated per-subject state)",
+          "Browser localStorage (isolated per-subject state: reviseloop_<id>_v1)",
+          "Cache Storage API (reviseloop-shell-v4)",
           "Static JS/JSON question banks"
         ],
         "apis_and_services": [
           "Web Storage API",
-          "FileReader API (custom bank upload)"
+          "Service Worker & Cache API",
+          "FileReader API (custom bank upload)",
+          "GitHub Actions CI (.github/workflows/validate-banks.yml)"
         ],
         "tools_and_deployment": [
+          "Vercel",
+          "GitHub Actions",
           "GitHub Pages",
           "Git"
         ],
         "language_breakdown": {
           "JavaScript": {
-            "bytes": 518112,
-            "pct": 79.1
+            "bytes": 518097,
+            "pct": 79.2
           },
           "CSS": {
             "bytes": 85969,
             "pct": 13.1
           },
           "HTML": {
-            "bytes": 51212,
-            "pct": 7.8
+            "bytes": 50323,
+            "pct": 7.7
           }
         }
       },
       "key_features": [
         "Dynamic URL-driven multi-subject loading (quiz.html?subject=<id>) via classic script injection without CORS errors",
-        "Isolated per-subject localStorage persistence for progress, missed answers, and bookmarked questions",
-        "In-browser custom .json and .js question bank uploader with schema validation, syntax checking, and downloadable starter templates",
-        "Five study and exam modes: Study Bank, Sequential Quiz (with option shuffling and undoable reset), Mock Exam (10/25/50/100 questions, Instant Feedback vs. Exam Mode), Missed/Wrong Review (auto-clearing on retry), and Saved Review",
-        "Automatic difficulty classification (Easy, Medium, Hard) based on computational/structural complexity when explicit tags are omitted",
-        "Structured explanation callouts normalizing exp, explanation, and feedback fields",
-        "Comprehensive keyboard shortcuts (N/J/Down, K/Up, A-D/1-4, T, S, E, /, [, ?, Esc) and mobile floating quick-nav dock",
-        "Responsive collapsible sidebar with live completion/accuracy telemetry and persistent Light/Dark theme switching"
+        "Isolated per-subject localStorage persistence for progress, missed answers, bookmarks, and stats snapshots",
+        "In-browser custom .json and .js question bank uploader (up to 10 MB) with schema validation, syntax checking, and downloadable starter templates",
+        "Five study and exam modes: Study Bank, Sequential Quiz (with option shuffling and 6-second undoable reset), Mock Exam (10/25/50/100 questions, Instant Feedback vs. Exam Mode), Missed/Wrong Review (auto-clearing on retry), and Saved Review",
+        "Portable JSON progress export/import with 6-second undo rollback and one-click GitHub issue reporting per question card",
+        "3-tier structural difficulty classification (Easy, Medium, Hard) and normalized explanation callouts (exp, explanation, feedback)",
+        "Offline PWA support via Service Worker (reviseloop-shell-v4) with Network-First 3s timeout, cache fallback, and no-cache /sw.js header on Vercel",
+        "Comprehensive keyboard shortcuts (N/J/Down, K/Up, A-D/1-4, T, S, E, /, [, ?, Esc), native <dialog> modals, mobile floating quick-nav dock, and persistent Light/Dark theme switching"
       ],
       "architecture": {
-        "pattern": "Zero-backend Multi-Page Application (MPA) with centralized global configuration (window.SITE_CONFIG) and dynamic script injection",
+        "pattern": "Zero-backend Multi-Page Application (MPA) with centralized global configuration (window.SITE_CONFIG), modular zero-build CSS, and dynamic script injection",
         "folder_structure": [
-          "index.html (Subject catalog & semester filter hub)",
+          "index.html (Landing page, 3-question live sampler, resume banner, telemetry & subject catalog)",
           "quiz.html (Universal interactive quiz, mock exam & review workspace)",
-          "coming-soon.html (Placeholder view for upcoming subjects)",
-          "README.md (Project documentation)",
-          "assets/css/global.css (Shared design tokens, typography, themes & ambient background)",
-          "assets/css/home.css (Subject catalog grid & card styles)",
-          "assets/css/quiz.css (Sidebar, MCQ cards, modals & floating dock styles)",
-          "assets/css/coming-soon.css (Coming-soon page styles)",
-          "assets/js/config.js (Central site branding, links, catalog & quiz settings)",
-          "assets/js/subjects-data.js (Central subject registry with IDs, metadata, readiness & file paths)",
-          "assets/js/home.js (Catalog rendering, search & semester filtering)",
+          "coming-soon.html (Dynamic status and readiness resolver for upcoming subjects)",
+          "manifest.webmanifest (PWA Web App Manifest with inline SVG loop icons)",
+          "sw.js (Service Worker — reviseloop-shell-v4)",
+          "vercel.json (cleanUrls, /quiz and /coming-soon rewrites, /sw.js no-cache, security headers)",
+          "STRUCTURE.md (Auto-generated repository structure snapshot)",
+          "package.json (v5.2.0 metadata and test/check/check:strict/rebalance CLI scripts)",
+          "README.md (Repository documentation updated for Vercel)",
+          ".github/workflows/validate-banks.yml (GitHub Actions CI bank validation)",
+          "scripts/validate-banks.js (Zero-dependency CLI validator v3.0)",
+          "scripts/rebalance-answers.js (Deterministic Mulberry32 A/B/C/D answer-key rebalancer)",
+          "docs/ (Historical archives, portfolio showcase & versioned context JSON snapshots)",
+          "assets/css/global.css, home.css, quiz.css, coming-soon.css (Compatibility @import manifests & status styles)",
+          "assets/css/base/ (tokens.css, reset.css, navbar.css, buttons-and-footer.css)",
+          "assets/css/home/ (hero-sampler, continue-and-stats, catalog-controls, subject-cards, revision-features, faq-and-cta, modals)",
+          "assets/css/quiz/ (layout-and-topbar, sidebar, hero-and-controls, mcq-cards, mock-exam, modals, floating-and-responsive)",
+          "assets/js/config.js (Central site branding, links, catalog tracks & DOM hydration)",
+          "assets/js/subjects-data.js (Central subject registry)",
+          "assets/js/home.js (Catalog rendering, resume tracking, telemetry, search & track filters)",
+          "assets/js/landing.js (Interactive hero sampler & native <dialog> modals)",
           "assets/js/quiz-engine.js (Universal quiz engine, mock generator, upload validator & shortcuts)",
-          "assets/js/coming-soon.js (Dynamic metadata loader for unreleased subjects)",
+          "assets/js/coming-soon.js (Subject readiness resolver)",
           "assets/js/theme.js (Persistent Light/Dark theme switcher)",
+          "assets/js/pwa.js (file://-safe Service Worker registration)",
           "data/core-cs/ (Core Computer Science subject banks)",
-          "data/sem-7/ (automata.js, cloud-computing.js, deep-learning.js, pdc.js)",
+          "data/sem-7/ (automata.js [82 MCQs], deep-learning.js [200 MCQs], pdc.js [526 MCQs], cloud-computing.js [upcoming])",
           "data/sem-8/ (8th Semester subject banks)"
         ],
         "entry_points": [
           "index.html",
           "quiz.html",
           "coming-soon.html",
-          "assets/js/config.js"
+          "assets/js/config.js",
+          "sw.js",
+          "vercel.json"
         ],
         "database_models_or_schema": [
-          "Subject Registry Item: { id, title, semester, status, icon, description, ready, dataFile }",
-          "MCQ Question Item: { num, q, A, B, C, D, ans, exp, difficulty?, topic?, week? }"
+          "Subject Registry Item: { id, title, courseCode, track, status, icon, description, ready, questionCount, dataFile }",
+          "MCQ Question Item: { num, q, A, B, C, D, ans, exp?, difficulty?, topic?, week? }",
+          "localStorage Progress Schema (reviseloop_<subjectId>_v1): { answers, missed, bookmarked, stats, updatedAt }"
         ]
       },
       "setup_and_usage": {
         "prerequisites": [
-          "Any modern web browser (no build tools, server, or runtime dependencies required)"
+          "Any modern web browser (no build tools, server, or runtime dependencies required for usage)",
+          "Node.js (for running scripts/validate-banks.js and scripts/rebalance-answers.js)"
         ],
         "env_variables": [],
         "install_commands": [
           "git clone https://github.com/asad-ali-sajjad/reviseloop.git"
         ],
         "run_commands": [
-          "Open index.html directly in a browser (file://) or host statically via GitHub Pages"
+          "Open index.html directly in a browser (file://) or deploy statically on Vercel (https://reviseloop.vercel.app/)",
+          "npm run check:strict"
         ]
       },
       "github_metadata": {
@@ -839,15 +872,15 @@
         "stars": 0,
         "forks": 0,
         "commits_count": 9,
-        "latest_version": null,
-        "last_updated": "2026-11-30",
+        "latest_version": "5.2.0",
+        "last_updated": "2026-12-31",
         "github_id": 1467953458,
         "aliases": [],
         "node_id": "R_kgDOV38xMg",
         "full_name": "asad-ali-sajjad/reviseloop",
         "watchers": 0,
         "open_issues": 0,
-        "size_kb": 383,
+        "size_kb": 404,
         "created_at": "2026-11-22",
         "latest_release": null
       },
@@ -855,20 +888,21 @@
         "challenges_solved": [
           "Eliminated browser file:// CORS issues without a bundler or server by using classic script injection and a global window.SITE_CONFIG registry",
           "Prevented cross-course state collisions in browser storage via versioned, per-subject localStorage namespacing",
-          "Built heuristic auto-difficulty tagging to classify untagged MCQ banks into Easy, Medium, and Hard tiers"
+          "Built heuristic auto-difficulty tagging, CLI schema/quality validation, and deterministic answer-key rebalancing across 808 MCQs",
+          "Migrated static hosting to Vercel with cleanUrls, rewrites, security headers, and Service Worker v4 cache invalidation"
         ],
         "resume_bullets": [
-          "Engineered a zero-backend, offline-compatible Computer Science MCQ and mock exam web platform using vanilla JavaScript, HTML5, and CSS3, deployed on GitHub Pages.",
+          "Engineered a zero-backend, offline-capable Computer Science MCQ and mock exam web platform using vanilla JavaScript, HTML5, and CSS3, deployed on Vercel with PWA caching.",
           "Architected a dynamic script-injection loader and schema-validated local file uploader supporting custom .json and .js question banks without CORS dependencies.",
-          "Built five interactive study workflows—including timed mock exams, mistake-tracking review, keyboard-driven navigation, and isolated localStorage persistence—for multi-semester CS coursework."
+          "Built five interactive study workflows, CLI bank validation/rebalancing tooling, keyboard-driven navigation, and isolated localStorage persistence across 808 MCQs."
         ]
       },
       "lifecycle": {
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 37,
-        "days_since_push": 29,
+        "age_days": 38,
+        "days_since_push": 0,
         "status": "active"
       }
     },
@@ -1081,7 +1115,7 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 405,
+        "age_days": 406,
         "days_since_push": 385,
         "status": "dormant"
       }
@@ -1251,8 +1285,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 539,
-        "days_since_push": 519,
+        "age_days": 540,
+        "days_since_push": 520,
         "status": "dormant"
       }
     },
@@ -1280,55 +1314,76 @@
       "category": "JavaScript",
       "links": {
         "repo_url": "https://github.com/asad-ali-sajjad/json-reader",
-        "live_demo_url": "https://asad-ali-sajjad.me/json-reader/",
+        "live_demo_url": "https://json-reader-web.vercel.app/",
         "docs_url": "https://github.com/asad-ali-sajjad/json-reader#readme",
         "clone_url": "https://github.com/asad-ali-sajjad/json-reader.git",
         "has_pages": true
       },
       "overview": {
-        "tagline": "",
+        "tagline": "Read any JSON file cleanly — zero-dependency, 100% client-side interactive document viewer.",
         "description": "Schema-adaptive, 100% client-side JSON document viewer that turns raw JSON into KPI cards, responsive tables, filterable accordions, and semantic views—zero dependencies, zero server uploads.",
-        "problem_solved": "",
-        "target_users": ""
+        "problem_solved": "Eliminates bracket-heavy syntax viewers by adapting arbitrary JSON schemas into scannable UI components with JSONPath inspection and cleaned exports.",
+        "target_users": "Developers, data analysts, and engineers inspecting local or remote JSON payloads."
       },
       "tech_stack": {
         "primary_language": "JavaScript",
         "languages": [
-          "JavaScript"
+          "JavaScript",
+          "CSS",
+          "HTML"
         ],
         "frameworks_and_libraries": [
           "data-visualization",
           "developer-tools",
-          "github-pages",
           "json",
           "json-parse",
           "json-parser"
         ],
-        "databases_and_storage": [],
-        "apis_and_services": [],
+        "databases_and_storage": [
+          "localStorage"
+        ],
+        "apis_and_services": [
+          "Vercel"
+        ],
         "tools_and_deployment": [
-          "Git"
+          "Git",
+          "Vercel"
         ],
         "language_breakdown": {
           "JavaScript": {
-            "bytes": 46033,
-            "pct": 46.7
+            "bytes": 41873,
+            "pct": 44.8
           },
           "CSS": {
             "bytes": 37348,
-            "pct": 37.9
+            "pct": 40.0
           },
           "HTML": {
-            "bytes": 15218,
-            "pct": 15.4
+            "bytes": 14236,
+            "pct": 15.2
           }
         }
       },
-      "key_features": [],
+      "key_features": [
+        "Adaptive KPI stat cards, responsive tables, and filterable accordion cards",
+        "Live search with <mark> substring highlighting and JSONPath breadcrumbs",
+        "Cleaned and raw JSON export via Blob downloads"
+      ],
       "architecture": {
-        "pattern": "",
-        "folder_structure": [],
-        "entry_points": [],
+        "pattern": "Modular client-side static web app (HTML5 + CSS3 + IIFE JavaScript)",
+        "folder_structure": [
+          "index.html",
+          "styles.css",
+          "app.js",
+          "sample.json",
+          "README.md",
+          "LICENSE",
+          "docs/"
+        ],
+        "entry_points": [
+          "index.html",
+          "app.js"
+        ],
         "database_models_or_schema": []
       },
       "setup_and_usage": {
@@ -1337,7 +1392,9 @@
         "install_commands": [
           "git clone https://github.com/asad-ali-sajjad/json-reader.git"
         ],
-        "run_commands": []
+        "run_commands": [
+          "npx serve ."
+        ]
       },
       "github_metadata": {
         "github_id": 1475875683,
@@ -1371,22 +1428,26 @@
         "forks": 0,
         "watchers": 0,
         "open_issues": 0,
-        "size_kb": 60,
+        "size_kb": 80,
         "license": "MIT",
         "latest_release": null,
         "created_at": "2026-11-28",
-        "last_updated": "2026-11-29"
+        "last_updated": "2026-12-30"
       },
       "portfolio_highlights": {
-        "challenges_solved": [],
-        "resume_bullets": []
+        "challenges_solved": [
+          "Migrated static deployment to Vercel and removed hardcoded sample payloads in favor of external sample.json loading."
+        ],
+        "resume_bullets": [
+          "Built JSONReader, a zero-dependency client-side JSON viewer with adaptive rendering, JSONPath inspection, and cleaned exports."
+        ]
       },
       "lifecycle": {
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
         "age_days": 32,
-        "days_since_push": 31,
+        "days_since_push": 0,
         "status": "active"
       }
     },
@@ -1547,8 +1608,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 563,
-        "days_since_push": 562,
+        "age_days": 564,
+        "days_since_push": 563,
         "status": "dormant"
       }
     },
@@ -1743,8 +1804,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 4,
-        "days_since_push": 3,
+        "age_days": 5,
+        "days_since_push": 4,
         "status": "active"
       }
     },
@@ -1937,7 +1998,7 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 122,
+        "age_days": 123,
         "days_since_push": 122,
         "status": "maintained"
       }
@@ -2144,7 +2205,7 @@
         "is_archived": false,
         "is_template": false,
         "age_days": 541,
-        "days_since_push": 523,
+        "days_since_push": 524,
         "status": "dormant"
       }
     },
@@ -2325,8 +2386,8 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 534,
-        "days_since_push": 522,
+        "age_days": 535,
+        "days_since_push": 523,
         "status": "dormant"
       }
     },
@@ -2406,20 +2467,20 @@
         ],
         "language_breakdown": {
           "JavaScript": {
-            "bytes": 113681,
-            "pct": 39.8
+            "bytes": 115200,
+            "pct": 39.5
           },
           "Python": {
             "bytes": 66060,
-            "pct": 23.1
+            "pct": 22.7
           },
           "CSS": {
-            "bytes": 52921,
-            "pct": 18.5
+            "bytes": 57208,
+            "pct": 19.6
           },
           "HTML": {
             "bytes": 52867,
-            "pct": 18.5
+            "pct": 18.1
           }
         }
       },
@@ -2493,14 +2554,14 @@
         "forks": 0,
         "commits_count": 4,
         "latest_version": null,
-        "last_updated": "2026-12-31",
+        "last_updated": "2026-12-30",
         "github_id": 1468493960,
         "aliases": [],
         "node_id": "R_kgDOV4dwiA",
         "full_name": "asad-ali-sajjad/asad-ali-sajjad.github.io",
         "watchers": 0,
         "open_issues": 0,
-        "size_kb": 1716,
+        "size_kb": 1731,
         "created_at": "2026-11-23",
         "latest_release": null
       },
@@ -2519,7 +2580,7 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 37,
+        "age_days": 38,
         "days_since_push": 0,
         "status": "active"
       }
@@ -3075,7 +3136,7 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 517,
+        "age_days": 518,
         "days_since_push": 515,
         "status": "dormant"
       }
@@ -3239,7 +3300,7 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 576,
+        "age_days": 577,
         "days_since_push": 514,
         "status": "dormant"
       }
@@ -3573,13 +3634,107 @@
         "is_fork": false,
         "is_archived": false,
         "is_template": false,
-        "age_days": 602,
-        "days_since_push": 514,
+        "age_days": 603,
+        "days_since_push": 515,
         "status": "dormant"
       }
     }
   ],
   "sync_history": [
+    {
+      "timestamp": "2026-12-31T21:40:50+05:00",
+      "date": "2026-12-31",
+      "time": "21:40:50",
+      "day": "Thursday",
+      "status": "success",
+      "mode": "standard",
+      "auth": ".env (GITHUB_TOKEN)",
+      "token_expires_at": "2027-01-29 11:56:03 UTC",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 4.07,
+      "api_calls": 2,
+      "api_retries": 0,
+      "rate_limit_remaining": 4994,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "url_updates": [
+        "reviseloop: https://asad-ali-sajjad.me/reviseloop/ -> https://reviseloop.vercel.app/",
+        "json-reader: https://asad-ali-sajjad.me/json-reader/ -> https://json-reader-web.vercel.app/"
+      ],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-31T20:13:32+05:00",
+      "date": "2026-12-31",
+      "time": "20:13:32",
+      "day": "Thursday",
+      "status": "success",
+      "mode": "deep",
+      "auth": ".env (GITHUB_TOKEN)",
+      "token_expires_at": "2027-01-29 11:56:03 UTC",
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 24.92,
+      "api_calls": 42,
+      "api_retries": 0,
+      "rate_limit_remaining": 4966,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [
+        "json-reader",
+        "asad-ali-sajjad.github.io"
+      ],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
+    {
+      "timestamp": "2026-12-31T20:12:10+05:00",
+      "date": "2026-12-31",
+      "time": "20:12:10",
+      "day": "Thursday",
+      "status": "offline",
+      "mode": "offline",
+      "auth": "offline",
+      "token_expires_at": null,
+      "trigger": "manual",
+      "host": "DESKTOP-TL6SS4T",
+      "duration_sec": 0.09,
+      "api_calls": 0,
+      "api_retries": 0,
+      "rate_limit_remaining": null,
+      "tracked_repos": 20,
+      "featured_repos": 12,
+      "active_repos": 7,
+      "total_stars": 0,
+      "star_delta": 0,
+      "total_forks": 0,
+      "fork_delta": 0,
+      "added": [],
+      "renamed": [],
+      "updated_repos": [],
+      "removed_orphans": [],
+      "unmatched_local": [],
+      "warnings": []
+    },
     {
       "timestamp": "2026-12-31T00:58:22+05:00",
       "date": "2026-12-31",
@@ -3784,94 +3939,7 @@
       "removed_orphans": [],
       "unmatched_local": [],
       "warnings": []
-    },
-    {
-      "timestamp": "2026-12-30T18:55:36+05:00",
-      "date": "2026-12-30",
-      "time": "18:55:36",
-      "day": "Wednesday",
-      "status": "offline",
-      "mode": "offline",
-      "auth": "offline",
-      "token_expires_at": null,
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 0.13,
-      "api_calls": 0,
-      "api_retries": 0,
-      "rate_limit_remaining": null,
-      "tracked_repos": 20,
-      "featured_repos": 12,
-      "active_repos": 7,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-12-30T18:05:02+05:00",
-      "date": "2026-12-30",
-      "time": "18:05:02",
-      "day": "Wednesday",
-      "status": "offline",
-      "mode": "offline",
-      "auth": "offline",
-      "token_expires_at": null,
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 0.21,
-      "api_calls": 0,
-      "api_retries": 0,
-      "rate_limit_remaining": null,
-      "tracked_repos": 20,
-      "featured_repos": 12,
-      "active_repos": 7,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
-    },
-    {
-      "timestamp": "2026-12-30T18:04:53+05:00",
-      "date": "2026-12-30",
-      "time": "18:04:53",
-      "day": "Wednesday",
-      "status": "offline",
-      "mode": "offline",
-      "auth": "offline",
-      "token_expires_at": null,
-      "trigger": "manual",
-      "host": "DESKTOP-TL6SS4T",
-      "duration_sec": 0.24,
-      "api_calls": 0,
-      "api_retries": 0,
-      "rate_limit_remaining": null,
-      "tracked_repos": 20,
-      "featured_repos": 12,
-      "active_repos": 7,
-      "total_stars": 0,
-      "star_delta": 0,
-      "total_forks": 0,
-      "fork_delta": 0,
-      "added": [],
-      "renamed": [],
-      "updated_repos": [],
-      "removed_orphans": [],
-      "unmatched_local": [],
-      "warnings": []
     }
   ],
-  "last_synced_at": "2026-12-31T00:58:22+05:00"
+  "last_synced_at": "2026-12-31T21:40:50+05:00"
 }

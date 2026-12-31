@@ -1,7 +1,7 @@
 {
   "_comment": "Single source of truth for portfolio curation. Edit this file and run `python scripts/sync_github.py --offline` (or online) to sync.",
   "summary": {
-    "last_updated": "2026-12-31T00:58:22+05:00",
+    "last_updated": "2026-12-31T21:40:50+05:00",
     "total_repos": 20,
     "featured_count": 12,
     "completed_count": 17,
@@ -98,7 +98,7 @@
         "Interactive Quiz",
         "Study Guide"
       ],
-      "live_demo_url": "https://asad-ali-sajjad.me/reviseloop/"
+      "live_demo_url": "https://reviseloop.vercel.app/"
     },
     "clinic-appointment-system": {
       "status": "completed",
@@ -140,7 +140,7 @@
         "GitHub Pages",
         "JSON"
       ],
-      "live_demo_url": "https://asad-ali-sajjad.me/json-reader/"
+      "live_demo_url": "https://json-reader-web.vercel.app/"
     },
     "library-management-system-sql": {
       "status": "completed",

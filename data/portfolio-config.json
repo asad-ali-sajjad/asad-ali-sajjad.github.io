@@ -1,7 +1,7 @@
 {
   "_comment": "Single source of truth for portfolio curation. Edit this file and run `python scripts/sync_github.py --offline` (or online) to sync.",
   "summary": {
-    "last_updated": "2026-12-31T22:16:41+05:00",
+    "last_updated": "2027-01-01T04:49:02+00:00",
     "total_repos": 20,
     "featured_count": 12,
     "completed_count": 17,

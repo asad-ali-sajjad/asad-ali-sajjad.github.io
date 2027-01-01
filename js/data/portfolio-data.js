@@ -13,7 +13,7 @@ export const PROFILE_META = {
   "activeRepos": 7,
   "totalStars": 0,
   "totalForks": 0,
-  "lastSynced": "2026-12-31"
+  "lastSynced": "2027-01-01"
 };
 
 export const TECH_SUMMARY = {
@@ -32,7 +32,7 @@ export const TECH_SUMMARY = {
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "bytes": 968908,
+      "bytes": 970132,
       "pct": 22.0
     },
     {
@@ -50,7 +50,7 @@ export const TECH_SUMMARY = {
     {
       "name": "Python",
       "color": "#3572A5",
-      "bytes": 344520,
+      "bytes": 346127,
       "pct": 7.8
     },
     {

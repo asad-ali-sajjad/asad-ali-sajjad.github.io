@@ -826,6 +826,20 @@ export const PROJECTS = [
 
 export const ALL_REPOS = [
   {
+    "slug": "asad-ali-sajjad.github.io",
+    "featured": false,
+    "projectStatus": "active",
+    "category": "web",
+    "language": "JavaScript",
+    "tagline": "Modular developer portfolio with interactive guardrail simulations, curated case studies, and Python-automated GitHub sync.",
+    "description": "A modular static portfolio web application built with semantic HTML5, layered CSS tokens/modules, and ES-module JavaScript, paired with Python scripts and GitHub Actions for repository data syncing and hosted on GitHub Pages with custom domain routing (asad-ali-sajjad.me).",
+    "stars": 0,
+    "updatedAt": "2027-01-01",
+    "activityStatus": "active",
+    "repoUrl": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
+    "demoUrl": "https://asad-ali-sajjad.me/"
+  },
+  {
     "slug": "reviseloop",
     "featured": true,
     "projectStatus": "completed",
@@ -838,20 +852,6 @@ export const ALL_REPOS = [
     "activityStatus": "active",
     "repoUrl": "https://github.com/asad-ali-sajjad/reviseloop",
     "demoUrl": "https://reviseloop.vercel.app/"
-  },
-  {
-    "slug": "asad-ali-sajjad.github.io",
-    "featured": false,
-    "projectStatus": "active",
-    "category": "web",
-    "language": "JavaScript",
-    "tagline": "Modular developer portfolio with interactive guardrail simulations, curated case studies, and Python-automated GitHub sync.",
-    "description": "A modular static portfolio web application built with semantic HTML5, layered CSS tokens/modules, and ES-module JavaScript, paired with Python scripts and GitHub Actions for repository data syncing and hosted on GitHub Pages with custom domain routing (asad-ali-sajjad.me).",
-    "stars": 0,
-    "updatedAt": "2026-12-31",
-    "activityStatus": "active",
-    "repoUrl": "https://github.com/asad-ali-sajjad/asad-ali-sajjad.github.io",
-    "demoUrl": "https://asad-ali-sajjad.me/"
   },
   {
     "slug": "json-reader",

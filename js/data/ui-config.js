@@ -22,7 +22,10 @@ export const LANG_PALETTE = {
   Java: '#a4622b',
   TSQL: '#e07a12',
   PLpgSQL: '#0e94a8',
-  Shell: '#64607d'
+  Batchfile: '#7c8594',
+  PowerShell: '#3b82f6',
+  Shell: '#64607d',
+  Other: '#8b85a8'
 };
 
 export const TOOLBOX_GROUPS = [

@@ -20,7 +20,6 @@
     border-color 0.25s var(--ease),
     background-color 0.25s var(--ease),
     color 0.25s var(--ease);
-  will-change: transform;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -93,13 +92,18 @@
 }
 
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   border: 1.5px solid var(--line);
   background: var(--card);
+  color: var(--ink);
   border-radius: 99px;
-  min-height: 42px;
-  padding: 0.4rem 1rem;
+  min-height: 40px;
+  padding: 0.38rem 0.95rem;
   font-weight: 700;
-  font-size: 0.93rem;
+  font-size: 0.92rem;
+  text-decoration: none;
   transform: translate3d(0, 0, 0);
   transition:
     transform 0.28s var(--spring),
@@ -109,9 +113,17 @@
     border-color 0.25s var(--ease);
 }
 
+.chip > i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(20, 16, 56, 0.16);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .chip:hover {
-    transform: translate3d(0, -3px, 0) scale(1.03);
+    transform: translate3d(0, -2px, 0) scale(1.02);
     border-color: color-mix(in srgb, var(--violet) 65%, var(--line));
     box-shadow: 0 5px 0 var(--shadow-tint), 0 10px 22px -10px color-mix(in srgb, var(--violet) 38%, transparent);
   }
@@ -178,4 +190,39 @@
   outline: none;
   border-color: #8b72ff;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--violet) 18%, transparent);
+}
+
+/* Toolkit workflow note card */
+.note-card {
+  background: color-mix(in srgb, var(--t, var(--raised)) 38%, var(--card));
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 1rem 1.15rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.note-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.note-badge {
+  font: 600 0.76rem var(--mono);
+  padding: 0.18rem 0.6rem;
+  border-radius: 99px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.note-meta {
+  font-size: 0.88rem;
+  color: var(--soft);
+}
+
+.note-jump {
+  background: var(--raised);
 }

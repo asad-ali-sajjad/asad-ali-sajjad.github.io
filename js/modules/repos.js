@@ -42,7 +42,7 @@ export function initRepos() {
     repoGrid.innerHTML = visible
       .map((repo, idx) => {
         const summary = repo.description || repo.tagline || 'In-progress repository on GitHub.';
-        const langColor = LANG_PALETTE[repo.language] || 'var(--accent)';
+        const langColor = LANG_PALETTE[repo.language] || 'var(--violet)';
         const badge = repo.featured
           ? '<span class="badge">Featured</span>'
           : repo.projectStatus === 'wip'

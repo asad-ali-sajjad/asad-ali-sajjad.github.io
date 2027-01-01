@@ -13,14 +13,13 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0 8px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, var(--line));
   border-radius: 99px;
-  background: color-mix(in srgb, var(--card) 88%, transparent);
+  background: color-mix(in srgb, var(--card) 90%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--shadow);
   transition: transform 0.38s var(--ease), opacity 0.3s var(--ease), background-color 0.3s var(--ease), border-color 0.3s var(--ease);
-  will-change: transform, opacity;
 }
 
 .top.nav-hidden {
@@ -45,7 +44,6 @@
   transform-origin: left;
   transform: scaleX(0);
   background: linear-gradient(90deg, var(--violet), var(--pink), var(--sun), var(--mint));
-  will-change: transform;
 }
 
 .brand {
@@ -72,7 +70,6 @@
   overflow: hidden;
   box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--violet) 45%, transparent);
   transition: transform 0.45s var(--spring), box-shadow 0.35s var(--ease);
-  will-change: transform;
 }
 
 .mark svg {
@@ -200,27 +197,26 @@ kbd {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 2px;
+    gap: 3px;
     position: fixed;
     z-index: 30;
     left: 0;
     right: 0;
     margin-inline: auto;
     bottom: var(--dock-bottom);
-    width: min(460px, calc(100% - 1rem));
+    width: min(468px, calc(100% - 1.25rem));
     height: var(--dock-height);
     padding: 0 6px;
-    background: color-mix(in srgb, var(--card) 92%, transparent);
+    background: color-mix(in srgb, var(--card) 94%, transparent);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--line);
+    border: 1.5px solid color-mix(in srgb, var(--ink) 12%, var(--line));
     border-radius: 99px;
     box-shadow: var(--shadow);
-    transform: translate3d(0, calc(100% + var(--dock-bottom) + 16px), 0);
+    transform: translate3d(0, calc(100% + var(--dock-bottom) + 18px), 0);
     opacity: 0;
     pointer-events: none;
     transition: transform 0.38s var(--ease), opacity 0.3s var(--ease), background-color 0.3s var(--ease), border-color 0.3s var(--ease);
-    will-change: transform, opacity;
   }
 
   .dock.dock-visible,
@@ -247,7 +243,7 @@ kbd {
   }
 
   body {
-    padding-bottom: calc(var(--dock-height) + var(--dock-bottom) + 14px);
+    padding-bottom: calc(var(--dock-height) + var(--dock-bottom) + 18px);
   }
 }
 

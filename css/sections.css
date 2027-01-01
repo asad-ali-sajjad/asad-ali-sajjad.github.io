@@ -91,7 +91,6 @@
   transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0px), 0);
   transition: transform 0.32s var(--ease), box-shadow 0.38s var(--ease), border-color 0.35s var(--ease);
   animation: fade 0.5s var(--ease) both;
-  will-change: transform;
 }
 
 html.night .card {
@@ -135,6 +134,7 @@ html.night .card {
     --lift: -8px;
     box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent);
     border-color: var(--c);
+    will-change: transform;
   }
 
   .card:hover::before,
@@ -860,7 +860,7 @@ input[type="range"] {
 
 .langbar button {
   border: 0;
-  min-width: 6px;
+  min-width: 14px;
   border-radius: 99px;
   transition: flex-grow 0.45s var(--ease), opacity 0.3s var(--ease), filter 0.3s var(--ease);
 }
@@ -876,6 +876,13 @@ input[type="range"] {
   font: 700 1.25rem var(--display);
   margin: 1rem 0 0.75rem;
   min-height: 1.6em;
+  overflow-wrap: anywhere;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
 .key i {
@@ -883,7 +890,8 @@ input[type="range"] {
   width: 10px;
   height: 10px;
   border-radius: 4px;
-  margin-right: 0.4rem;
+  margin-right: 0.1rem;
+  flex-shrink: 0;
 }
 
 .toolbox {
@@ -924,6 +932,8 @@ input[type="range"] {
   border: 2px dashed var(--line);
   border-radius: 28px;
   padding: 1.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .matches .chips {
@@ -1373,6 +1383,10 @@ html.night .note-form {
 
   .langbar {
     height: 46px;
+  }
+
+  .langbar button {
+    min-width: 10px;
   }
 
   .toolcard,

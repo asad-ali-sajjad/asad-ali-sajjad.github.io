@@ -1,4 +1,4 @@
-import { $, $$, share } from '../utils/dom.js';
+import { $, $$, escapeHtml, share } from '../utils/dom.js';
 import { PROJECTS, TECH_SUMMARY } from '../data/portfolio-data.js';
 import { LANG_PALETTE, TOOLBOX_GROUPS, getProjectUI } from '../data/ui-config.js';
 
@@ -90,55 +90,141 @@ function renderProjectChips(items) {
   return items
     .map(({ project, index }) => {
       const ui = getProjectUI(project, index);
-      return `<button class="chip" type="button" data-open="${project.slug}">${ui.title}</button>`;
+      const slug = escapeHtml(project.slug || project.name || '');
+      return `<button class="chip" type="button" data-open="${slug}">${escapeHtml(ui.title)}</button>`;
     })
     .join('');
 }
 
-export function initToolkit() {
-  const languages = TECH_SUMMARY.byLanguage || [];
-  const totalBytes = languages.reduce((sum, item) => sum + item.bytes, 0);
+function buildLanguageSegments(languages, totalBytes, minSharePct = 1.2) {
+  const major = [];
+  const minor = [];
 
-  $('#langbar').innerHTML = languages
-    .map((item, idx) => {
-      const color = LANG_PALETTE[item.name] || item.color;
-      return `<button type="button" data-lang="${idx}" style="flex:${item.bytes} 1 0;background:${color}" aria-label="${item.name}"></button>`;
-    })
-    .join('');
+  languages.forEach((item, idx) => {
+    const bytes = Number(item.bytes) || 0;
+    const pct = totalBytes > 0 ? (bytes / totalBytes) * 100 : 0;
+    const color = LANG_PALETTE[item.name] || item.color || 'var(--violet)';
+    const entry = { item, idx, bytes, pct, color };
+    if (pct >= minSharePct || major.length < 6) {
+      major.push(entry);
+    } else {
+      minor.push(entry);
+    }
+  });
 
-  $('#langKey').innerHTML = languages
-    .map((item, idx) => {
-      const color = LANG_PALETTE[item.name] || item.color;
-      return `<button class="chip" type="button" data-lang="${idx}" aria-pressed="false"><i style="background:${color}"></i>${item.name}</button>`;
-    })
-    .join('');
-
-  function showLanguage(e) {
-    const trigger = e.target.closest('[data-lang]');
-    if (!trigger) return;
-    const idx = Number(trigger.dataset.lang);
-    const item = languages[idx];
-    if (!item) return;
-
-    $('#langInfo').textContent = `${item.name}: ${share(item.bytes, totalBytes)}% of my code (${item.bytes.toLocaleString('en-US')} bytes)`;
-    $$('#langbar button').forEach((barBtn, j) => {
-      barBtn.style.opacity = idx === j ? 1 : 0.3;
+  if (minor.length > 1) {
+    const otherBytes = minor.reduce((sum, e) => sum + e.bytes, 0);
+    major.push({
+      item: {
+        name: 'Other',
+        bytes: otherBytes,
+        isOther: true,
+        members: minor.map((e) => e.item.name)
+      },
+      idx: -1,
+      bytes: otherBytes,
+      pct: totalBytes > 0 ? (otherBytes / totalBytes) * 100 : 0,
+      color: LANG_PALETTE.Other || '#8b85a8'
     });
-    $$('#langKey button').forEach((chipBtn, j) => {
-      chipBtn.setAttribute('aria-pressed', idx === j);
+  } else if (minor.length === 1) {
+    major.push(minor[0]);
+  }
+
+  return major;
+}
+
+export function initToolkit() {
+  const langBar = $('#langbar');
+  const langKey = $('#langKey');
+  const langInfo = $('#langInfo');
+  const toolbox = $('#toolbox');
+  const matches = $('#matches');
+
+  if (!langBar || !langKey || !toolbox) return;
+
+  const languages = Array.isArray(TECH_SUMMARY?.byLanguage) ? TECH_SUMMARY.byLanguage : [];
+  const totalBytes = languages.reduce((sum, item) => sum + (Number(item.bytes) || 0), 0);
+  const segments = buildLanguageSegments(languages, totalBytes, 1.2);
+
+  langBar.innerHTML = segments
+    .map((seg, segIdx) => {
+      const flexBasis = Math.max(seg.bytes, totalBytes * 0.015 || 1);
+      const label = seg.item.isOther
+        ? `Other (${seg.item.members.join(', ')})`
+        : seg.item.name;
+      return `<button type="button" data-seg="${segIdx}" style="flex:${flexBasis} 1 0;background:${escapeHtml(seg.color)}" aria-label="${escapeHtml(label)}"></button>`;
+    })
+    .join('');
+
+  langKey.innerHTML = languages
+    .map((item, idx) => {
+      const color = LANG_PALETTE[item.name] || item.color || 'var(--violet)';
+      return `<button class="chip" type="button" data-lang="${idx}" aria-pressed="false"><i style="background:${escapeHtml(color)}"></i>${escapeHtml(item.name)}</button>`;
+    })
+    .join('');
+
+  let activeLangIdx = -1;
+  let activeSegIdx = -1;
+
+  function setLanguageSelection(langIdx, segIdx = -1) {
+    activeLangIdx = langIdx;
+    activeSegIdx = segIdx;
+
+    if (langIdx >= 0 && languages[langIdx]) {
+      const item = languages[langIdx];
+      const bytes = Number(item.bytes) || 0;
+      if (langInfo) {
+        langInfo.textContent = `${item.name}: ${share(bytes, totalBytes)}% of my code (${bytes.toLocaleString('en-US')} bytes)`;
+      }
+      const matchedSeg = segments.findIndex((s) => s.idx === langIdx || (s.item.isOther && s.item.members?.includes(item.name)));
+      activeSegIdx = matchedSeg;
+    } else if (segIdx >= 0 && segments[segIdx]) {
+      const seg = segments[segIdx];
+      if (langInfo) {
+        langInfo.textContent = seg.item.isOther
+          ? `Other (${seg.item.members.join(', ')}): ${share(seg.bytes, totalBytes)}% of my code (${seg.bytes.toLocaleString('en-US')} bytes)`
+          : `${seg.item.name}: ${share(seg.bytes, totalBytes)}% of my code (${seg.bytes.toLocaleString('en-US')} bytes)`;
+      }
+    }
+
+    $$('button', langBar).forEach((barBtn, j) => {
+      const hasSelection = activeSegIdx >= 0;
+      barBtn.style.opacity = !hasSelection || activeSegIdx === j ? '1' : '0.32';
+    });
+
+    $$('button', langKey).forEach((chipBtn, j) => {
+      const seg = segments[activeSegIdx];
+      const isSelected =
+        activeLangIdx === j ||
+        (seg?.item?.isOther && seg.item.members?.includes(languages[j]?.name));
+      chipBtn.setAttribute('aria-pressed', String(Boolean(isSelected)));
     });
   }
 
-  $('#langbar').onclick = showLanguage;
-  $('#langKey').onclick = showLanguage;
+  langBar.onclick = (e) => {
+    const trigger = e.target.closest('[data-seg]');
+    if (!trigger) return;
+    const segIdx = Number(trigger.dataset.seg);
+    if (Number.isNaN(segIdx) || !segments[segIdx]) return;
+    const seg = segments[segIdx];
+    setLanguageSelection(seg.idx, segIdx);
+  };
 
-  $('#toolbox').innerHTML = TOOLBOX_GROUPS.map(
+  langKey.onclick = (e) => {
+    const trigger = e.target.closest('[data-lang]');
+    if (!trigger) return;
+    const langIdx = Number(trigger.dataset.lang);
+    if (Number.isNaN(langIdx) || !languages[langIdx]) return;
+    setLanguageSelection(langIdx, -1);
+  };
+
+  toolbox.innerHTML = TOOLBOX_GROUPS.map(
     ([groupName, bg, tools]) => `
-      <div class="toolcard" style="--t:${bg}">
-        <h3>${groupName}</h3>
+      <div class="toolcard" style="--t:${escapeHtml(bg)}">
+        <h3>${escapeHtml(groupName)}</h3>
         <div class="chips">
           ${tools
-            .map((tool) => `<button class="chip" type="button" data-tool="${tool}" aria-pressed="false">${tool}</button>`)
+            .map((tool) => `<button class="chip" type="button" data-tool="${escapeHtml(tool)}" aria-pressed="false">${escapeHtml(tool)}</button>`)
             .join('')}
         </div>
       </div>
@@ -151,17 +237,17 @@ export function initToolkit() {
     tokens: getProjectTokens(project)
   }));
 
-  $('#toolbox').onclick = (e) => {
+  toolbox.onclick = (e) => {
     const trigger = e.target.closest('[data-tool]');
     if (!trigger) return;
 
-    const tool = trigger.dataset.tool;
+    const tool = trigger.dataset.tool || '';
     const wasActive = trigger.getAttribute('aria-pressed') === 'true';
     const cardAccent = trigger.closest('.toolcard')?.style.getPropertyValue('--t') || '#e9e4ff';
 
     $$('[data-tool]').forEach((btn) => btn.setAttribute('aria-pressed', 'false'));
     if (wasActive) {
-      $('#matches').innerHTML = 'Select a tool to see the projects that use it.';
+      if (matches) matches.innerHTML = 'Select a tool to see the projects that use it.';
       return;
     }
     trigger.setAttribute('aria-pressed', 'true');
@@ -184,20 +270,22 @@ export function initToolkit() {
             ? `${tokenMatches.length} tagged featured ${tokenMatches.length === 1 ? 'project' : 'projects'}`
             : 'Workspace-level tool';
 
-      $('#matches').innerHTML = `
-        <div class="note-card" style="--t:${cardAccent}">
-          <div class="note-head">
-            <strong>${tool}</strong>
-            <span class="note-badge">${mode.badge}</span>
-            <span class="note-meta">${countLabel}</span>
+      if (matches) {
+        matches.innerHTML = `
+          <div class="note-card" style="--t:${escapeHtml(cardAccent)}">
+            <div class="note-head">
+              <strong>${escapeHtml(tool)}</strong>
+              <span class="note-badge">${escapeHtml(mode.badge)}</span>
+              <span class="note-meta">${escapeHtml(countLabel)}</span>
+            </div>
+            <p>${escapeHtml(mode.summary)}</p>
+            <div class="chips">
+              ${renderProjectChips(tokenMatches)}
+              <a class="chip note-jump" href="${escapeHtml(mode.jumpHref)}">${escapeHtml(mode.jumpLabel)}</a>
+            </div>
           </div>
-          <p>${mode.summary}</p>
-          <div class="chips">
-            ${renderProjectChips(tokenMatches)}
-            <a class="chip note-jump" href="${mode.jumpHref}">${mode.jumpLabel}</a>
-          </div>
-        </div>
-      `;
+        `;
+      }
       return;
     }
 
@@ -209,15 +297,17 @@ export function initToolkit() {
       return false;
     });
 
-    $('#matches').innerHTML = `
-      <strong>${tool} appears in ${matched.length} featured ${matched.length === 1 ? 'project' : 'projects'}</strong>
-      <div class="chips">
-        ${
-          matched.length
-            ? renderProjectChips(matched)
-            : '<span class="note-meta">No featured tags yet — check Repositories for newer builds.</span>'
-        }
-      </div>
-    `;
+    if (matches) {
+      matches.innerHTML = `
+        <strong>${escapeHtml(tool)} appears in ${matched.length} featured ${matched.length === 1 ? 'project' : 'projects'}</strong>
+        <div class="chips">
+          ${
+            matched.length
+              ? renderProjectChips(matched)
+              : '<span class="note-meta">No featured tags yet — check Repositories for newer builds.</span>'
+          }
+        </div>
+      `;
+    }
   };
 }
